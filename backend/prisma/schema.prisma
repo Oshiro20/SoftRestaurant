@@ -1,0 +1,230 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Rol {
+  ADMIN
+  MOZO
+  COCINERO
+  CAJERO
+}
+
+enum EstadoMesa {
+  LIBRE
+  PRE_OCUPADA
+  OCUPADA
+  PENDIENTE_PAGO
+  MANTENIMIENTO
+}
+
+enum OrigenPedido {
+  MOZO
+  QR_AUTOGESTION
+  DELIVERY
+  LLEVAR
+}
+
+enum EstadoPedido {
+  BORRADOR
+  CONFIRMADO
+  EN_PREPARACION
+  LISTO
+  ENTREGADO
+  CERRADO
+  CANCELADO
+}
+
+enum EstadoDetalle {
+  EN_COLA
+  PREPARANDO
+  LISTO
+  ENTREGADO
+  CANCELADO
+}
+
+enum CategoriaPlato {
+  ENTRADAS
+  FONDOS
+  BEBIDAS
+  POSTRES
+  OTROS
+}
+
+enum TipoMovimiento {
+  ENTRADA
+  SALIDA_VENTA
+  MERMA
+  AJUSTE
+}
+
+enum MetodoPago {
+  EFECTIVO
+  TARJETA
+  YAPE
+  PLIN
+}
+
+model Usuario {
+  id           Int                    @id @default(autoincrement())
+  nombre       String
+  email        String                 @unique
+  pinCode      String?                @map("pin_code")
+  passwordHash String                 @map("password_hash")
+  rol          Rol
+  activo       Boolean                @default(true)
+  createdAt    DateTime               @default(now()) @map("created_at")
+  updatedAt    DateTime               @updatedAt @map("updated_at")
+  pedidos      Pedido[]               @relation("MozoPedidos")
+  detalles     DetallePedido[]        @relation("CocineroDetalles")
+  movimientos  MovimientoInventario[]
+  cierresCaja  CierreCaja[]
+  pagos        Pago[]
+
+  @@map("usuarios")
+}
+
+model Mesa {
+  id        Int        @id @default(autoincrement())
+  numero    Int        @unique
+  capacidad Int
+  estado    EstadoMesa @default(LIBRE)
+  pedidos   Pedido[]
+
+  @@map("mesas")
+}
+
+model Pedido {
+  id              Int             @id @default(autoincrement())
+  mesaId          Int             @map("mesa_id")
+  mozoId          Int?            @map("mozo_id")
+  clienteNombre   String?         @map("cliente_nombre")
+  clienteTelefono String?         @map("cliente_telefono")
+  origen          OrigenPedido    @default(MOZO)
+  estado          EstadoPedido    @default(BORRADOR)
+  fechaApertura   DateTime        @default(now()) @map("fecha_apertura")
+  fechaCierre     DateTime?       @map("fecha_cierre")
+  mesa            Mesa            @relation(fields: [mesaId], references: [id])
+  mozo            Usuario?        @relation("MozoPedidos", fields: [mozoId], references: [id])
+  detalles        DetallePedido[]
+  pagos           Pago[]
+  boleta          Boleta?
+
+  @@map("pedidos")
+}
+
+model DetallePedido {
+  id                Int           @id @default(autoincrement())
+  pedidoId          Int           @map("pedido_id")
+  platoId           Int           @map("plato_id")
+  cocineroId        Int?          @map("cocinero_id")
+  cantidad          Int
+  estado            EstadoDetalle @default(EN_COLA)
+  observaciones     String?
+  motivoCancelacion String?       @map("motivo_cancelacion")
+  horaPedido        DateTime      @default(now()) @map("hora_pedido")
+  horaListo         DateTime?     @map("hora_listo")
+  horaEntregado     DateTime?     @map("hora_entregado")
+  pedido            Pedido        @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  plato             Plato         @relation(fields: [platoId], references: [id])
+  cocinero          Usuario?      @relation("CocineroDetalles", fields: [cocineroId], references: [id])
+
+  @@map("detalles_pedido")
+}
+
+model Plato {
+  id         Int             @id @default(autoincrement())
+  nombre     String
+  precio     Decimal         @db.Decimal(10, 2)
+  categoria  CategoriaPlato
+  disponible Boolean         @default(true)
+  estacion   String          @default("cocina_caliente")
+  detalles   DetallePedido[]
+  recetas    Receta[]
+
+  @@map("platos")
+}
+
+model Receta {
+  id               Int         @id @default(autoincrement())
+  platoId          Int         @map("plato_id")
+  ingredienteId    Int         @map("ingrediente_id")
+  cantidad         Decimal     @db.Decimal(10, 3)
+  unidadMedida     String      @map("unidad_medida")
+  factorConversion Decimal     @default(1.0) @map("factor_conversion") @db.Decimal(10, 4)
+  plato            Plato       @relation(fields: [platoId], references: [id], onDelete: Cascade)
+  ingrediente      Ingrediente @relation(fields: [ingredienteId], references: [id])
+
+  @@map("recetas")
+}
+
+model Ingrediente {
+  id           Int                    @id @default(autoincrement())
+  nombre       String
+  unidadMedida String                 @map("unidad_medida")
+  stockActual  Decimal                @default(0) @map("stock_actual") @db.Decimal(10, 3)
+  stockMinimo  Decimal                @default(0) @map("stock_minimo") @db.Decimal(10, 3)
+  recetas      Receta[]
+  movimientos  MovimientoInventario[]
+
+  @@map("ingredientes")
+}
+
+model MovimientoInventario {
+  id            Int            @id @default(autoincrement())
+  ingredienteId Int            @map("ingrediente_id")
+  usuarioId     Int            @map("usuario_id")
+  tipo          TipoMovimiento
+  cantidad      Decimal        @db.Decimal(10, 3)
+  motivo        String
+  fecha         DateTime       @default(now())
+  ingrediente   Ingrediente    @relation(fields: [ingredienteId], references: [id])
+  usuario       Usuario        @relation(fields: [usuarioId], references: [id])
+
+  @@map("movimientos_inventario")
+}
+
+model Pago {
+  id        Int        @id @default(autoincrement())
+  pedidoId  Int        @map("pedido_id")
+  usuarioId Int        @map("usuario_id")
+  metodo    MetodoPago
+  monto     Decimal    @db.Decimal(10, 2)
+  vuelto    Decimal    @default(0) @db.Decimal(10, 2)
+  fecha     DateTime   @default(now())
+  pedido    Pedido     @relation(fields: [pedidoId], references: [id])
+  usuario   Usuario    @relation(fields: [usuarioId], references: [id])
+
+  @@map("pagos")
+}
+
+model Boleta {
+  id       Int      @id @default(autoincrement())
+  pedidoId Int      @unique @map("pedido_id")
+  numero   String   @unique
+  total    Decimal  @db.Decimal(10, 2)
+  pdfUrl   String?  @map("pdf_url")
+  fecha    DateTime @default(now())
+  pedido   Pedido   @relation(fields: [pedidoId], references: [id])
+
+  @@map("boletas")
+}
+
+model CierreCaja {
+  id            Int      @id @default(autoincrement())
+  usuarioId     Int      @map("usuario_id")
+  montoApertura Decimal  @map("monto_apertura") @db.Decimal(10, 2)
+  montoCierre   Decimal? @map("monto_cierre") @db.Decimal(10, 2)
+  totalEfectivo Decimal  @default(0) @map("total_efectivo") @db.Decimal(10, 2)
+  totalTarjeta  Decimal  @default(0) @map("total_tarjeta") @db.Decimal(10, 2)
+  totalYapePlin Decimal  @default(0) @map("total_yape_plin") @db.Decimal(10, 2)
+  diferencia    Decimal? @db.Decimal(10, 2)
+  fecha         DateTime @default(now())
+  usuario       Usuario  @relation(fields: [usuarioId], references: [id])
+
+  @@map("cierres_caja")
+}

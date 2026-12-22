@@ -1,0 +1,550 @@
+¡Perfecto! Vamos con el **PROCESO 8: GESTIÓN DE RESERVAS Y DELIVERY**. Este proceso completa la operación del restaurante, abarcando tanto la atención presencial como los pedidos fuera del local.
+
+---
+
+# PROCESO 8: GESTIÓN DE RESERVAS Y DELIVERY
+
+## 1. Objetivo del Proceso
+Gestionar eficientemente las reservas de mesas (presenciales y online) y los pedidos de delivery (propio o a través de apps), asegurando una experiencia fluida para el cliente y una operación optimizada en el restaurante.
+
+---
+
+## 2. Diagrama de Flujo (Completo)
+
+```mermaid
+graph TD
+    %% RESERVAS %%
+    A[Cliente solicita reserva] --> B{¿Canal de solicitud?}
+    B -->|WhatsApp| C[Administrador recibe mensaje]
+    B -->|Teléfono| D[Hostess recibe llamada]
+    B -->|Web / App| E[Sistema registra solicitud]
+    B -->|Presencial| F[Hostess toma solicitud]
+    
+    C --> G[Administrador verifica disponibilidad]
+    D --> G
+    E --> G
+    F --> G
+    
+    G --> H{¿Hay mesa disponible?}
+    H -->|Sí| I[Administrador confirma reserva]
+    H -->|No| J[Administrador ofrece alternativas]
+    J --> K{¿Cliente acepta?}
+    K -->|Sí| I
+    K -->|No| L[Cliente cancela solicitud]
+    
+    I --> M[Sistema registra reserva]
+    M --> N[Sistema envía confirmación al cliente]
+    N --> O[Cliente recibe confirmación]
+    O --> P[Sistema programa recordatorio]
+    P --> Q[Sistema envía recordatorio 24h antes]
+    Q --> R[Cliente confirma o modifica reserva]
+    R --> S{¿Confirmó?}
+    S -->|Sí| T[Reserva confirmada]
+    S -->|No| U[Administrador contacta al cliente]
+    U --> V{¿Cliente responde?}
+    V -->|Sí| T
+    V -->|No| W[Reserva cancelada automáticamente]
+    
+    T --> X[Cliente llega el día de la reserva]
+    X --> Y[Hostess valida reserva]
+    Y --> Z{¿Cliente está en lista?}
+    Z -->|Sí| AA[Asignar mesa reservada]
+    Z -->|No| AB[Verificar disponibilidad]
+    AB --> AC{¿Hay mesa libre?}
+    AC -->|Sí| AD[Asignar mesa disponible]
+    AC -->|No| AE[Cliente espera o se retira]
+    
+    AA --> AF[Cliente se sienta y es atendido]
+    AD --> AF
+    
+    %% DELIVERY %%
+    BA[Cliente solicita delivery] --> BB{¿Canal de pedido?}
+    BB -->|WhatsApp| BC[Administrador recibe pedido]
+    BB -->|Teléfono| BD[Hostess recibe llamada]
+    BB -->|App Delivery| BE[Sistema recibe pedido automático]
+    BB -->|Web / App propia| BF[Sistema recibe pedido]
+    
+    BC --> BG[Administrador registra pedido en sistema]
+    BD --> BG
+    BE --> BG
+    BF --> BG
+    
+    BG --> BH[Sistema verifica stock de ingredientes]
+    BH --> BI{¿Hay stock suficiente?}
+    BI -->|Sí| BJ[Pedido confirmado]
+    BI -->|No| BK[Pedido rechazado automáticamente]
+    BK --> BL[Sistema notifica al cliente]
+    BL --> BM[Cliente elige otro plato o cancela]
+    BM --> BG
+    
+    BJ --> BN[Sistema asigna número de pedido]
+    BN --> BO[Sistema envía confirmación al cliente]
+    BO --> BP[Cliente recibe confirmación]
+    BP --> BQ[Sistema calcula tiempo estimado de entrega]
+    BQ --> BR[Sistema notifica a cocina]
+    
+    BR --> BS[Cocina recibe pedido]
+    BS --> BT[Cocina prepara pedido]
+    BT --> BU{¿Es delivery propio?}
+    BU -->|Sí| BV[Encargado de delivery empaqueta pedido]
+    BU -->|No| BW[App delivery recoge pedido]
+    
+    BV --> BX[Sistema asigna repartidor]
+    BX --> BY[Repartidor recoge pedido]
+    BY --> BZ[Repartidor entrega pedido al cliente]
+    BZ --> CA[Sistema registra entrega]
+    
+    BW --> CB[Repartidor de app recoge pedido]
+    CB --> CC[Repartidor entrega pedido al cliente]
+    CC --> CA
+    
+    CA --> CD[Sistema actualiza estado del pedido]
+    CD --> CE[Cliente confirma recepción]
+    CE --> CF[Sistema registra pedido completado]
+    CF --> CG[Sistema envía encuesta de satisfacción]
+    CG --> CH[Cliente responde encuesta]
+    CH --> CI[Sistema registra feedback]
+    
+    %% GESTIÓN DE INCIDENCIAS %%
+    CJ[Ocurre incidencia en reserva/delivery] --> CK[Sistema registra incidencia]
+    CK --> CL{¿Tipo de incidencia?}
+    CL -->|Cliente no llegó| CM[Reserva cancelada]
+    CL -->|Demora en delivery| CN[Administrador contacta al cliente]
+    CL -->|Pedido incompleto| CO[Administrador ofrece compensación]
+    CL -->|Cliente insatisfecho| CP[Administrador contacta al cliente]
+    
+    CN --> CQ[Administrador explica demora]
+    CQ --> CR{¿Cliente acepta?}
+    CR -->|Sí| CS[Sistema registra solución]
+    CR -->|No| CT[Administrador ofrece compensación]
+    CT --> CS
+    
+    CO --> CU[Administrador ofrece descuento o reembolso]
+    CU --> CV{¿Cliente acepta?}
+    CV -->|Sí| CS
+    CV -->|No| CW[Sistema registra queja]
+    
+    CP --> CX[Administrador escucha al cliente]
+    CX --> CY{¿Se resolvió?}
+    CY -->|Sí| CS
+    CY -->|No| CW
+    
+    CS --> CZ[Sistema actualiza estado de incidencia]
+    CW --> CZ
+    CM --> CZ
+    CZ --> DA[Fin de incidencia]
+```
+
+---
+
+## 3. Detalle de Actividades y Responsables
+
+| N° | Actividad | Responsable | Herramienta / Sistema |
+| :--- | :--- | :--- | :--- |
+| **RESERVAS** |
+| 1 | Recibir solicitud de reserva | Administrador / Hostess | WhatsApp / Teléfono / Web |
+| 2 | Verificar disponibilidad de mesa | Administrador / Hostess | Sistema de reservas |
+| 3 | Confirmar reserva | Administrador / Hostess | Sistema de reservas |
+| 4 | Registrar reserva en sistema | Administrador / Hostess | Sistema de reservas |
+| 5 | Enviar confirmación al cliente | Sistema | WhatsApp / Correo |
+| 6 | Enviar recordatorio 24h antes | Sistema | WhatsApp / Correo |
+| 7 | Validar reserva al llegar | Hostess | Sistema de reservas |
+| 8 | Asignar mesa al cliente | Hostess | Sistema de reservas |
+| **DELIVERY** |
+| 9 | Recibir pedido de delivery | Administrador / Hostess | WhatsApp / Teléfono / App |
+| 10 | Registrar pedido en sistema | Administrador | Sistema POS |
+| 11 | Verificar stock de ingredientes | Sistema | Inventario digital |
+| 12 | Confirmar pedido | Sistema | Automático |
+| 13 | Enviar confirmación al cliente | Sistema | WhatsApp / Correo |
+| 14 | Notificar a cocina | Sistema | Pantalla de cocina |
+| 15 | Preparar pedido | Cocina | Receta estándar |
+| 16 | Empaquetar pedido | Encargado de delivery | Material de empaque |
+| 17 | Asignar repartidor (delivery propio) | Encargado de delivery | Sistema de delivery |
+| 18 | Entregar pedido al cliente | Repartidor | - |
+| 19 | Registrar entrega | Sistema | App de delivery |
+| **GESTIÓN DE INCIDENCIAS** |
+| 20 | Registrar incidencia | Sistema / Administrador | Sistema CRM |
+| 21 | Contactar al cliente | Administrador | Teléfono / WhatsApp |
+| 22 | Ofrecer compensación | Administrador | Sistema / Políticas |
+| 23 | Registrar solución | Sistema | Sistema CRM |
+
+---
+
+## 4. Gestión de Reservas
+
+### 4.1. Canales de reserva
+
+| Canal | Ventajas | Desventajas | Responsable |
+| :--- | :--- | :--- | :--- |
+| **WhatsApp** | Rápido, directo, con fotos. | Puede saturarse en horas pico. | Administrador / Hostess |
+| **Teléfono** | Personalizado, resuelve dudas. | Ocupa línea, sin registro automático. | Hostess |
+| **Web / App** | Automatizado, 24/7. | Requiere inversión en desarrollo. | Sistema |
+| **Presencial** | Contacto directo, confirmación inmediata. | Ocupa tiempo del personal. | Hostess |
+| **Redes sociales** | Alcance masivo. | Lento, requiere seguimiento. | Community Manager |
+
+### 4.2. Formato de reserva en sistema
+
+```
++------------------------------------------------------------+
+|  REGISTRO DE RESERVA - MESA                               |
++------------------------------------------------------------+
+| N° de reserva: RES-001                                    |
+| Fecha de reserva: 15/01/2026                              |
+| Hora de reserva: 8:00 PM                                 |
++------------------------------------------------------------+
+| DATOS DEL CLIENTE:                                         |
+| Nombre: Juan Pérez                                        |
+| Celular: 987-654-321                                      |
+| Correo: juan@email.com                                    |
+| N° de personas: 4                                        |
+| Ocasión especial: Aniversario                             |
++------------------------------------------------------------+
+| MESA ASIGNADA: Mesa #5 (junto a ventana)                  |
+| ESTADO: Confirmada                                        |
++------------------------------------------------------------+
+| OBSERVACIONES:                                            |
+| - Cliente con alergia al marisco.                        |
+| - Solicita mesa tranquila.                               |
++------------------------------------------------------------+
+```
+
+### 4.3. Políticas de reserva
+
+| Política | Descripción |
+| :--- | :--- |
+| **Tiempo de espera** | El cliente tiene 15 minutos de tolerancia. Si no llega, la reserva se libera. |
+| **Confirmación** | Se confirma por WhatsApp 24 horas antes de la reserva. |
+| **Cancelación** | El cliente puede cancelar sin penalización hasta 1 hora antes. |
+| **Mesa garantizada** | Si el cliente confirma, la mesa se reserva exclusivamente para él. |
+| **Prioridad** | Los clientes con reserva tienen prioridad sobre los que llegan sin reserva. |
+| **Modificación** | El cliente puede modificar la reserva hasta 2 horas antes (sujeto a disponibilidad). |
+| **Grupos grandes** | Reservas de > 8 personas requieren confirmación con 48 horas de anticipación. |
+
+### 4.4. Dashboard de reservas
+
+```
++------------------------------------------------------------------+
+|  📋 DASHBOARD DE RESERVAS - 15/01/2026                          |
++------------------------------------------------------------------+
+| HORA | CLIENTE | PERSONAS | MESA | ESTADO | OBSERVACIONES       |
+|------|---------|----------|------|--------|---------------------|
+| 7:00 | Juan P. | 4        | 5    | ✅ Confirmada | Aniversario   |
+| 7:30 | María G.| 2        | 3    | ⏰ Pendiente | -               |
+| 8:00 | Carlos R.| 6       | 8    | ✅ Confirmada | Alergia mariscos |
+| 8:30 | Ana S.  | 2        | 2    | ❌ Cancelada | -               |
+| 9:00 | Luis M. | 4        | 4    | ✅ Confirmada | -               |
++------------------------------------------------------------------+
+| TOTAL RESERVAS: 5                                               |
+| CONFIRMADAS: 3  |  PENDIENTES: 1  |  CANCELADAS: 1             |
+| OCUPACIÓN ESTIMADA: 60%                                         |
++------------------------------------------------------------------+
+```
+
+---
+
+## 5. Gestión de Delivery
+
+### 5.1. Canales de delivery
+
+| Canal | Ventajas | Desventajas | Comisión |
+| :--- | :--- | :--- | :--- |
+| **Delivery propio** | Control total, sin comisiones. | Mayor inversión, logística compleja. | 0% |
+| **Rappi** | Gran alcance, logística incluida. | Comisión alta (hasta 30%). | 25-30% |
+| **PedidosYa** | Gran alcance, logística incluida. | Comisión alta (hasta 25%). | 20-25% |
+| **WhatsApp** | Sin comisiones, relación directa. | Requiere gestión manual de pedidos. | 0% |
+| **Web / App propia** | Sin comisiones, control total. | Requiere inversión en desarrollo. | 0% |
+
+### 5.2. Formato de pedido de delivery
+
+```
++------------------------------------------------------------+
+|  PEDIDO DE DELIVERY - DEL-001                              |
++------------------------------------------------------------+
+| Fecha: 15/01/2026                                          |
+| Hora: 8:15 PM                                              |
+| Canal: WhatsApp                                            |
++------------------------------------------------------------+
+| DATOS DEL CLIENTE:                                         |
+| Nombre: Pedro Gómez                                        |
+| Celular: 987-654-789                                      |
+| Dirección: Av. Principal 456, Lima                        |
+| Referencia: A una cuadra del parque, frente a la tienda.  |
++------------------------------------------------------------+
+| PEDIDO:                                                    |
+| 2x Lomo Saltado (S/ 30.00 c/u) = S/ 60.00                |
+| 1x Chicha Morada (S/ 8.00) = S/ 8.00                    |
+| 1x Postre Suspiro (S/ 12.00) = S/ 12.00                 |
+| SUBTOTAL: S/ 80.00                                        |
+| DELIVERY: S/ 5.00                                         |
+| TOTAL: S/ 85.00                                           |
++------------------------------------------------------------+
+| MÉTODO DE PAGO: Yape                                       |
+| ESTADO: En preparación                                     |
+| TIEMPO ESTIMADO DE ENTREGA: 30-40 min                    |
++------------------------------------------------------------+
+```
+
+### 5.3. Flujo de delivery propio
+
+```mermaid
+graph TD
+    A[Pedido confirmado] --> B[Cocina prepara pedido]
+    B --> C[Encargado de delivery empaqueta]
+    C --> D[Sistema asigna repartidor]
+    D --> E[Repartidor recoge pedido]
+    E --> F[Repartidor inicia ruta]
+    F --> G[Sistema notifica al cliente]
+    G --> H[Cliente recibe notificación: 'Pedido en camino']
+    H --> I[Repartidor llega al destino]
+    I --> J[Repartidor entrega pedido al cliente]
+    J --> K[Cliente confirma recepción]
+    K --> L[Sistema registra entrega]
+    L --> M[Fin del delivery]
+```
+
+### 5.4. Gestión de repartidores (delivery propio)
+
+| Repartidor | Vehículo | Zona asignada | Pedidos entregados | Calificación | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Carlos | Moto | Zona Norte | 15 | 4.8 ⭐ | Activo |
+| Luis | Moto | Zona Sur | 12 | 4.7 ⭐ | Activo |
+| María | Bicicleta | Zona Centro | 8 | 4.5 ⭐ | Activo |
+| Pedro | Moto | Zona Este | 5 | 4.9 ⭐ | Descanso |
+| **TOTAL** | - | - | **40** | **4.7 ⭐** | - |
+
+### 5.5. Tiempos de entrega (Delivery)
+
+| Tipo de pedido | Tiempo de preparación | Tiempo de traslado | Tiempo total estimado |
+| :--- | :--- | :--- | :--- |
+| **Pequeño (1-2 platos)** | 15-20 min | 15-25 min | 30-45 min |
+| **Mediano (3-4 platos)** | 20-30 min | 15-25 min | 35-55 min |
+| **Grande (> 4 platos)** | 30-45 min | 15-25 min | 45-70 min |
+| **Bebidas y postres** | 5-10 min | 15-25 min | 20-35 min |
+
+---
+
+## 6. Integración con Apps de Delivery
+
+### 6.1. Configuración en apps
+
+| App | Configuración requerida | Responsable |
+| :--- | :--- | :--- |
+| **Rappi** | Menú, precios, horarios, fotos, políticas. | Administrador |
+| **PedidosYa** | Menú, precios, horarios, fotos, políticas. | Administrador |
+| **Glovo** | Menú, precios, horarios, fotos, políticas. | Administrador |
+
+### 6.2. Proceso de pedido en apps
+
+```mermaid
+graph TD
+    A[Cliente pide por app] --> B[App recibe pedido]
+    B --> C[App notifica al restaurante]
+    C --> D[Restaurante confirma pedido]
+    D --> E{¿Confirma?}
+    E -->|Sí| F[Cocina prepara pedido]
+    E -->|No| G[Pedido cancelado]
+    F --> H[Repartidor de app recoge]
+    H --> I[Repartidor entrega al cliente]
+    I --> J[Cliente califica]
+    J --> K[Sistema registra calificación]
+```
+
+### 6.3. Dashboard de delivery
+
+```
++------------------------------------------------------------------+
+|  📊 DASHBOARD DE DELIVERY - 15/01/2026                         |
++------------------------------------------------------------------+
+| CANAL | PEDIDOS | INGRESO | COMISIÓN | NETO | TIEMPO PROMEDIO |
+|-------|---------|---------|----------|------|-----------------|
+| Rappi | 8       | S/ 240  | S/ 72    | S/ 168 | 45 min         |
+| PedidosYa | 5    | S/ 150  | S/ 30    | S/ 120 | 50 min         |
+| WhatsApp | 6     | S/ 180  | S/ 0     | S/ 180 | 40 min         |
+| Web propia | 2   | S/ 60   | S/ 0     | S/ 60  | 35 min         |
+| TOTAL   | 21     | S/ 630  | S/ 102   | S/ 528 | 42.5 min       |
++------------------------------------------------------------------+
+| EFICIENCIA DE ENTREGA: 95% (20 de 21 entregados a tiempo)      |
+| CLIENTES SATISFECHOS: 90% (18 de 20 calificaron 4+ estrellas) |
++------------------------------------------------------------------+
+```
+
+---
+
+## 7. Gestión de Incidencias en Reservas y Delivery
+
+### 7.1. Tipos de incidencias y soluciones
+
+| Incidencia | Causa | Solución | Responsable |
+| :--- | :--- | :--- | :--- |
+| **Cliente no llega a reserva** | Olvido, emergencia, confusión. | Contactar al cliente, liberar mesa después de 15 min. | Hostess |
+| **Demora en delivery** | Tráfico, repartidor perdido, cocina lenta. | Contactar al cliente, ofrecer descuento en próxima compra. | Administrador |
+| **Pedido incompleto** | Error en cocina o empaque. | Enviar plato faltante o reembolsar. | Administrador |
+| **Pedido equivocado** | Error en toma de pedido. | Enviar pedido correcto y ofrecer disculpas. | Administrador |
+| **Cliente insatisfecho** | Comida fría, mal sabor, demora. | Ofrecer compensación (descuento, postre gratis). | Administrador |
+| **Repartidor no llega** | Problemas mecánicos, accidente. | Reasignar pedido a otro repartidor. | Encargado de delivery |
+| **Cliente no recibe pedido** | Dirección incorrecta, repartidor no encuentra. | Contactar al cliente, guiar al repartidor. | Encargado de delivery |
+
+### 7.2. Flujo de gestión de incidencias (Delivery)
+
+```mermaid
+graph TD
+    A[Incidencia detectada] --> B[Administrador contacta al cliente]
+    B --> C[Administrador identifica el problema]
+    C --> D{¿Tipo de incidencia?}
+    D -->|Demora| E[Administrador explica situación]
+    D -->|Pedido equivocado| F[Administrador ofrece reemplazo]
+    D -->|Comida fría| G[Administrador ofrece compensación]
+    
+    E --> H{¿Cliente acepta?}
+    F --> H
+    G --> H
+    H -->|Sí| I[Sistema registra solución]
+    H -->|No| J[Administrador ofrece compensación adicional]
+    J --> K{¿Cliente acepta?}
+    K -->|Sí| I
+    K -->|No| L[Sistema registra queja formal]
+    
+    I --> M[Sistema actualiza estado de incidencia]
+    L --> M
+    M --> N[Fin de incidencia]
+```
+
+### 7.3. Formulario de incidencia
+
+```
++------------------------------------------------------------+
+|  REGISTRO DE INCIDENCIA - DELIVERY/RESERVA                |
++------------------------------------------------------------+
+| N° de incidencia: INC-001                                 |
+| Fecha: 15/01/2026                                         |
+| Hora: 8:45 PM                                             |
++------------------------------------------------------------+
+| TIPO DE INCIDENCIA:                                       |
+| [x] Demora en delivery                                    |
+| [ ] Pedido incompleto                                     |
+| [ ] Pedido equivocado                                     |
+| [ ] Comida fría                                           |
+| [ ] Cliente no llegó a reserva                            |
+| [ ] Otro: _______________                                |
++------------------------------------------------------------+
+| CLIENTE:                                                  |
+| Nombre: Pedro Gómez                                       |
+| Celular: 987-654-789                                      |
+| Pedido: DEL-001 (Lomo Saltado + Chicha)                  |
++------------------------------------------------------------+
+| DESCRIPCIÓN:                                              |
+| El pedido llegó 20 minutos tarde por tráfico en la zona. |
++------------------------------------------------------------+
+| SOLUCIÓN APLICADA:                                        |
+| Se ofreció un descuento del 10% en la próxima compra.   |
++------------------------------------------------------------+
+| ESTADO: Resuelto                                          |
+| Fecha de resolución: 15/01/2026                           |
++------------------------------------------------------------+
+```
+
+---
+
+## 8. Reportes de Reservas y Delivery
+
+### 8.1. Reporte mensual de reservas
+
+| Métrica | Valor | Meta | Estado |
+| :--- | :--- | :--- | :--- |
+| **Total de reservas** | 120 | 100 | ✅ Superada |
+| **Reservas confirmadas** | 105 | 90 | ✅ Superada |
+| **Reservas canceladas** | 10 | < 15 | ✅ OK |
+| **No shows (no llegaron)** | 5 | < 5 | ✅ OK |
+| **Tasa de conversión** | 87.5% | > 85% | ✅ OK |
+| **Antelación promedio** | 2.5 días | > 2 días | ✅ OK |
+| **Clientes frecuentes (reservas)** | 35 | > 30 | ✅ OK |
+
+### 8.2. Reporte mensual de delivery
+
+| Métrica | Valor | Meta | Estado |
+| :--- | :--- | :--- | :--- |
+| **Total de pedidos** | 150 | 120 | ✅ Superada |
+| **Pedidos por canal** | - | - | - |
+| - WhatsApp | 60 | 50 | ✅ Superada |
+| - Rappi | 45 | 40 | ✅ Superada |
+| - PedidosYa | 30 | 25 | ✅ Superada |
+| - Web propia | 15 | 10 | ✅ Superada |
+| **Ingreso total por delivery** | S/ 4,500 | S/ 3,600 | ✅ Superada |
+| **Comisiones pagadas** | S/ 720 | S/ 600 | 🟡 Mayor a lo esperado |
+| **Tiempo promedio de entrega** | 42.5 min | < 45 min | ✅ OK |
+| **Tasa de entrega a tiempo** | 95% | > 90% | ✅ OK |
+| **Satisfacción del cliente** | 4.6 ⭐ | > 4.5 ⭐ | ✅ OK |
+| **Pedidos devueltos** | 3 | < 5 | ✅ OK |
+| **Merma por delivery** | 2% | < 5% | ✅ OK |
+
+### 8.3. Reporte de incidencias
+
+| Tipo de incidencia | Cantidad | % del total | Resueltas | Pendientes |
+| :--- | :--- | :--- | :--- | :--- |
+| Demora en delivery | 8 | 40% | 8 | 0 |
+| Pedido incompleto | 4 | 20% | 3 | 1 |
+| Pedido equivocado | 3 | 15% | 3 | 0 |
+| Comida fría | 2 | 10% | 2 | 0 |
+| Cliente no llegó a reserva | 2 | 10% | 2 | 0 |
+| Otros | 1 | 5% | 1 | 0 |
+| **TOTAL** | **20** | **100%** | **19** | **1** |
+
+---
+
+## 9. KPIs de Reservas y Delivery
+
+| KPI | ¿Qué mide? | Meta | ¿Cómo se calcula? |
+| :--- | :--- | :--- | :--- |
+| **Tasa de conversión de reservas** | % de reservas que se concretan. | > 85% | Reservas confirmadas / Total reservas × 100 |
+| **Tasa de no shows** | % de clientes que no llegan. | < 5% | No shows / Total reservas × 100 |
+| **Tiempo promedio de entrega** | Tiempo desde pedido hasta entrega. | < 45 min | Suma de tiempos / N° de pedidos |
+| **Tasa de entrega a tiempo** | % de pedidos entregados en tiempo estimado. | > 90% | Pedidos a tiempo / Total pedidos × 100 |
+| **Satisfacción en delivery** | Calificación promedio del cliente. | > 4.5 ⭐ | Suma de calificaciones / N° de calificaciones |
+| **Costo de delivery** | Costo promedio por entrega. | < S/ 10 | Costo total de delivery / N° de pedidos |
+| **ROI de delivery** | Rentabilidad del delivery. | > 100% | (Ingreso delivery - Costo delivery) / Costo delivery × 100 |
+| **Tasa de incidencias** | % de pedidos con incidencias. | < 10% | Incidencias / Total pedidos × 100 |
+
+---
+
+## 10. Resumen del Flujo (Versión Simplificada)
+
+| Paso | Responsable | Tiempo estimado |
+| :--- | :--- | :--- |
+| **RESERVAS** |
+| 1. Recibir solicitud de reserva | Hostess / Administrador | 2-5 min |
+| 2. Verificar disponibilidad | Hostess / Administrador | 1-2 min |
+| 3. Confirmar reserva | Hostess / Administrador | 1 min |
+| 4. Enviar confirmación | Sistema | Automático |
+| 5. Enviar recordatorio | Sistema | Automático |
+| 6. Validar reserva al llegar | Hostess | 1-2 min |
+| **DELIVERY** |
+| 7. Recibir pedido de delivery | Administrador / Hostess | 2-5 min |
+| 8. Registrar pedido en sistema | Administrador | 2 min |
+| 9. Verificar stock | Sistema | 1 seg |
+| 10. Confirmar pedido | Sistema | Automático |
+| 11. Preparar pedido | Cocina | 15-45 min |
+| 12. Empaquetar pedido | Encargado de delivery | 2-5 min |
+| 13. Entregar pedido | Repartidor | 15-30 min |
+| **INCIDENCIAS** |
+| 14. Registrar incidencia | Sistema | Automático |
+| 15. Contactar al cliente | Administrador | 5-10 min |
+| 16. Ofrecer compensación | Administrador | 5 min |
+| 17. Registrar solución | Sistema | 2 min |
+
+---
+
+## 11. Preguntas para validar y cerrar este proceso
+
+Antes de pasar al siguiente proceso, confírmame:
+
+1. **¿Actualmente manejas reservas en tu restaurante?** ¿Cómo las gestionas? Por telefono
+
+2. **¿Realizas delivery actualmente?** ¿Con qué apps o con delivery propio? No, no se realiza, pero si se puede hcaerlo
+
+3. **¿Cuál es tu mayor desafío en la gestión de reservas?** (Ej. overbooking, no shows, falta de sistema). Falta de sistema
+
+4. **¿Cuál es tu mayor desafío en la gestión de delivery?** (Ej. tiempos de entrega, calidad de la comida en delivery, comisiones de apps). Tiempos de entrega, calidad.
+
+5. **¿Qué tipo de compensaciones ofreces cuando ocurre una incidencia en delivery o reserva?** Como no se ofrece aún, no se vió ello.
+
+---

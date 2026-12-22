@@ -1,0 +1,631 @@
+¡Excelente! Vamos con el **PROCESO 6: GESTIÓN DE PERSONAL Y TURNOS**. Este proceso es fundamental para asegurar que el restaurante cuente con el equipo adecuado, en el momento correcto, y con las habilidades necesarias para brindar un servicio de calidad.
+
+---
+
+# PROCESO 6: GESTIÓN DE PERSONAL Y TURNOS
+
+## 1. Objetivo del Proceso
+Gestionar el ciclo completo del personal del restaurante: desde su reclutamiento y selección, pasando por la asignación de roles y horarios, hasta su evaluación de desempeño, capacitación y gestión de sueldos y bonos.
+
+---
+
+## 2. Diagrama de Flujo (Completo)
+
+```mermaid
+graph TD
+    %% RECLUTAMIENTO Y SELECCIÓN %%
+    A[Necesidad de personal] --> B[Administrador define perfil del puesto]
+    B --> C[Publicar oferta de trabajo]
+    C --> D[Recibir postulaciones]
+    D --> E[Preseleccionar candidatos]
+    E --> F[Entrevistar candidatos]
+    F --> G{¿Cumple requisitos?}
+    G -->|Sí| H[Seleccionar candidato]
+    G -->|No| I[Descartar candidato]
+    I --> D
+    
+    H --> J[Realizar contrato]
+    J --> K[Registrar empleado en sistema]
+    K --> L[Asignar rol y responsabilidades]
+    L --> M[Programar capacitación inicial]
+    M --> N[Empleado inicia labores]
+    
+    %% GESTIÓN DE HORARIOS Y TURNOS %%
+    O[Administrador define horarios] --> P[Asignar turnos a empleados]
+    P --> Q[Sistema registra horarios]
+    Q --> R[Empleado registra asistencia]
+    R --> S[Sistema registra horas trabajadas]
+    S --> T{¿Horas extras?}
+    T -->|Sí| U[Sistema calcula horas extras]
+    T -->|No| V[Sistema registra horas normales]
+    
+    %% AUSENCIAS Y PERMISOS %%
+    W[Empleado solicita ausencia o permiso] --> X[Administrador revisa solicitud]
+    X --> Y{¿Aprueba?}
+    Y -->|Sí| Z[Sistema registra ausencia]
+    Y -->|No| AA[Empleado debe asistir]
+    Z --> AB[Sistema reprograma turnos si es necesario]
+    
+    %% EVALUACIÓN DE DESEMPEÑO %%
+    AC[Administrador inicia evaluación] --> AD[Sistema genera formulario de evaluación]
+    AD --> AE[Administrador evalúa al empleado]
+    AE --> AF{¿Cumple expectativas?}
+    AF -->|Sí| AG[Empleado calificado como 'Buen desempeño']
+    AF -->|No| AH[Empleado calificado como 'Bajo desempeño']
+    AH --> AI[Administrador programa plan de mejora]
+    AI --> AJ[Empleado recibe retroalimentación y capacitación]
+    AJ --> AK[Re-evaluar en 30 días]
+    AK --> AL{¿Mejoró?}
+    AL -->|Sí| AG
+    AL -->|No| AM[Administrador considera despido o reubicación]
+    
+    %% SUELDOS Y BONOS %%
+    AN[Fin de mes] --> AO[Sistema calcula sueldo base]
+    AO --> AP[Sistema suma horas extras]
+    AP --> AQ[Sistema suma bonos y comisiones]
+    AQ --> AR[Sistema descuenta faltas y tardanzas]
+    AR --> AS[Sistema calcula sueldo neto]
+    AS --> AT[Administrador revisa y aprueba planilla]
+    AT --> AU[Sistema genera boleta de pago]
+    AU --> AV[Realizar pago a empleados]
+    AV --> AW[Empleado recibe boleta de pago]
+    
+    %% CAPACITACIÓN %%
+    AX[Administrador identifica necesidades de capacitación] --> AY[Programar capacitación]
+    AY --> AZ[Empleado asiste a capacitación]
+    AZ --> BA[Empleado aprueba capacitación]
+    BA --> BB[Sistema registra capacitación completada]
+    BB --> BC[Empleado mejora su desempeño]
+```
+
+---
+
+## 3. Detalle de Actividades y Responsables
+
+| N° | Actividad | Responsable | Herramienta / Sistema |
+| :--- | :--- | :--- | :--- |
+| **RECLUTAMIENTO Y SELECCIÓN** |
+| 1 | Definir perfil del puesto | Administrador | Ficha de puesto |
+| 2 | Publicar oferta de trabajo | Administrador | Portales de empleo / Redes sociales |
+| 3 | Recibir postulaciones | Administrador | Correo / WhatsApp / Portal |
+| 4 | Preseleccionar candidatos | Administrador | Sistema / Entrevista |
+| 5 | Entrevistar candidatos | Administrador | Presencial / Virtual |
+| 6 | Seleccionar candidato | Administrador | Decisión final |
+| 7 | Realizar contrato | Administrador | Contrato físico / digital |
+| 8 | Registrar empleado en sistema | Administrador | Módulo de personal |
+| 9 | Asignar rol y responsabilidades | Administrador | Manual de funciones |
+| 10 | Programar capacitación inicial | Administrador | Calendario de capacitaciones |
+| **GESTIÓN DE HORARIOS Y TURNOS** |
+| 11 | Definir horarios | Administrador | Sistema de turnos |
+| 12 | Asignar turnos a empleados | Administrador | Sistema de turnos |
+| 13 | Registrar asistencia | Empleado | Sistema / Reloj biometrico / App |
+| 14 | Registrar horas trabajadas | Sistema | Automático |
+| 15 | Calcular horas extras | Sistema | Automático |
+| **AUSENCIAS Y PERMISOS** |
+| 16 | Solicitar ausencia o permiso | Empleado | Sistema / Formulario / WhatsApp |
+| 17 | Revisar solicitud | Administrador | Sistema |
+| 18 | Aprobar o rechazar solicitud | Administrador | Sistema |
+| 19 | Reprogramar turnos (si aplica) | Administrador | Sistema |
+| **EVALUACIÓN DE DESEMPEÑO** |
+| 20 | Iniciar evaluación | Administrador | Sistema / Formulario |
+| 21 | Generar formulario de evaluación | Sistema | Automático |
+| 22 | Evaluar al empleado | Administrador | Sistema |
+| 23 | Calificar desempeño | Administrador | Sistema |
+| 24 | Programar plan de mejora | Administrador | Sistema / Plan de acción |
+| 25 | Re-evaluar en 30 días | Administrador | Sistema |
+| **SUELDOS Y BONOS** |
+| 26 | Calcular sueldo base | Sistema | Automático |
+| 27 | Sumar horas extras | Sistema | Automático |
+| 28 | Sumar bonos y comisiones | Sistema | Automático |
+| 29 | Descontar faltas y tardanzas | Sistema | Automático |
+| 30 | Calcular sueldo neto | Sistema | Automático |
+| 31 | Revisar y aprobar planilla | Administrador | Sistema |
+| 32 | Generar boleta de pago | Sistema | Automático |
+| 33 | Realizar pago a empleados | Administrador | Transferencia / Efectivo |
+| **CAPACITACIÓN** |
+| 34 | Identificar necesidades de capacitación | Administrador | Sistema / Evaluaciones |
+| 35 | Programar capacitación | Administrador | Calendario |
+| 36 | Asistir a capacitación | Empleado | Presencial / Virtual |
+| 37 | Registrar capacitación completada | Sistema | Automático |
+
+---
+
+## 4. Roles y Responsabilidades en el Restaurante
+
+### 4.1. Organigrama del restaurante
+
+```mermaid
+graph TD
+    A[Dueño / Gerente General] --> B[Administrador]
+    A --> C[Jefe de Cocina]
+    A --> D[Jefe de Sala]
+    
+    B --> E[Cajero]
+    B --> F[Encargado de Almacén]
+    B --> G[Community Manager / Marketing]
+    
+    C --> H[Cocinero 1]
+    C --> I[Cocinero 2]
+    C --> J[Cocinero 3]
+    C --> K[Ayudante de Cocina]
+    
+    D --> L[Mozo 1]
+    D --> M[Mozo 2]
+    D --> N[Mozo 3]
+    D --> O[Hostess / Recepcionista]
+    D --> P[Encargado de Limpieza]
+```
+
+### 4.2. Ficha de puesto (ejemplo: Mozo)
+
+```
++------------------------------------------------------------+
+|  FICHA DE PUESTO                                           |
++------------------------------------------------------------+
+| Puesto: Mozo / Mesero                                      |
+| Código: ROL-001                                            |
+| Departamento: Sala                                         |
+| Jefe directo: Jefe de Sala                                 |
++------------------------------------------------------------+
+| OBJETIVO DEL PUESTO:                                       |
+| Brindar un servicio de atención excelente a los clientes, |
+| asegurando que su experiencia en el restaurante sea       |
+| satisfactoria desde su llegada hasta su salida.           |
++------------------------------------------------------------+
+| FUNCIONES Y RESPONSABILIDADES:                             |
+| 1. Recibir a los clientes y llevarlos a su mesa.          |
+| 2. Tomar pedidos de bebidas y alimentos.                  |
+| 3. Ingresar pedidos en el sistema POS.                    |
+| 4. Servir los platos y bebidas a los clientes.            |
+| 5. Verificar que los clientes estén satisfechos.          |
+| 6. Gestionar pagos y cobros (efectivo, tarjeta, Yape).   |
+| 7. Mantener la mesa limpia y ordenada.                   |
+| 8. Reportar incidencias al Jefe de Sala.                  |
++------------------------------------------------------------+
+| HORARIO DE TRABAJO:                                        |
+| Turno mañana: 11:00 AM - 7:00 PM                          |
+| Turno noche: 5:00 PM - 1:00 AM                           |
+| Días de descanso: 1 día a la semana (rotativo)           |
++------------------------------------------------------------+
+| REQUISITOS:                                                |
+| - Experiencia mínima de 1 año en restaurantes.            |
+| - Habilidades de comunicación y atención al cliente.      |
+| - Conocimiento básico de POS y sistemas de restaurante.   |
+| - Disponibilidad para trabajar en horario rotativo.       |
+| - Secundaria completa (deseable técnico en gastronomía). |
++------------------------------------------------------------+
+| COMPENSACIÓN:                                              |
+| - Sueldo base: S/ 1,200.00                               |
+| - Propinas: 70% de propinas (reparto entre mozos).       |
+| - Bono por desempeño: Hasta S/ 200.00                    |
+| - Comisiones: 2% de ventas adicionales (upselling).      |
++------------------------------------------------------------+
+```
+
+### 4.3. Matriz de responsabilidades por proceso
+
+| Proceso | Administrador | Jefe Cocina | Jefe Sala | Cocinero | Mozo | Cajero | Hostess |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Proceso 1: Ingreso y toma de pedido** | - | - | ✅ Supervisa | - | ✅ Ejecuta | - | ✅ Recibe |
+| **Proceso 2: Cocina y preparación** | - | ✅ Supervisa | - | ✅ Ejecuta | - | - | - |
+| **Proceso 3: Facturación y cierre** | ✅ Supervisa | - | - | - | ✅ Ejecuta | ✅ Ejecuta | - |
+| **Proceso 4: Postventa y clientes** | ✅ Supervisa | - | ✅ Supervisa | - | ✅ Ejecuta | - | ✅ Ejecuta |
+| **Proceso 5: Proveedores y compras** | ✅ Ejecuta | ✅ Colabora | - | - | - | - | - |
+| **Proceso 6: Personal y turnos** | ✅ Ejecuta | ✅ Colabora | ✅ Colabora | - | - | - | - |
+
+---
+
+## 5. Gestión de Horarios y Turnos
+
+### 5.1. Tipos de turnos
+
+| Turno | Horario | Responsable | Observaciones |
+| :--- | :--- | :--- | :--- |
+| **Mañana** | 11:00 AM - 7:00 PM | Mozos, cocineros, cajero | Cubre almuerzo y primera parte de la noche. |
+| **Tarde** | 2:00 PM - 10:00 PM | Mozos, cocineros | Cubre desde el final del almuerzo hasta la cena. |
+| **Noche** | 5:00 PM - 1:00 AM | Mozos, cocineros, cajero | Cubre cena y cierre del restaurante. |
+| **Part-time** | Horario variable | Hostess, ayudante de cocina | Apoyo en horas pico. |
+
+### 5.2. Calendario de turnos (ejemplo semanal)
+
+| Día | Mozo 1 | Mozo 2 | Mozo 3 | Cocinero 1 | Cocinero 2 | Cajero | Hostess |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lunes** | Mañana | Noche | Descanso | Mañana | Tarde | Mañana | Tarde |
+| **Martes** | Noche | Mañana | Noche | Noche | Mañana | Noche | Mañana |
+| **Miércoles** | Mañana | Noche | Mañana | Tarde | Noche | Mañana | Descanso |
+| **Jueves** | Noche | Descanso | Noche | Mañana | Tarde | Noche | Mañana |
+| **Viernes** | Mañana | Noche | Mañana | Noche | Mañana | Noche | Tarde |
+| **Sábado** | Noche | Mañana | Noche | Tarde | Noche | Mañana | Noche |
+| **Domingo** | Descanso | Noche | Mañana | Mañana | Descanso | Noche | Mañana |
+
+### 5.3. Asignación de turnos (flujo)
+
+```mermaid
+graph TD
+    A[Administrador define horarios] --> B[Sistema genera propuesta de turnos]
+    B --> C[Administrador revisa propuesta]
+    C --> D{¿Cumple requisitos?}
+    D -->|Sí| E[Administrador asigna turnos]
+    D -->|No| F[Administrador ajusta manualmente]
+    F --> E
+    E --> G[Sistema notifica a empleados]
+    G --> H[Empleados confirman turnos]
+    H --> I{¿Todos confirmaron?}
+    I -->|Sí| J[Turnos finalizados]
+    I -->|No| K[Administrador contacta al empleado]
+    K --> L[Empleado confirma o solicita cambio]
+    L --> M{¿Solicita cambio?}
+    M -->|Sí| N[Administrador ajusta turno]
+    N --> E
+    M -->|No| J
+```
+
+### 5.4. Control de asistencia
+
+| Empleado | Fecha | Hora entrada | Hora salida | Horas trabajadas | Horas extras | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Carlos (Mozo) | 15/01/2026 | 11:05 | 19:00 | 7h 55min | 0h 55min | Tardanza (5 min) |
+| María (Mozo) | 15/01/2026 | 11:00 | 19:30 | 8h 30min | 0h 30min | Asistió |
+| Luis (Cocinero) | 15/01/2026 | 17:00 | 01:15 | 8h 15min | 0h 15min | Asistió |
+| Ana (Cajera) | 15/01/2026 | 11:00 | 19:00 | 8h 00min | 0h 00min | Asistió |
+
+---
+
+## 6. Gestión de Ausencias y Permisos
+
+### 6.1. Tipos de ausencias
+
+| Tipo | Descripción | ¿Afecta sueldo? | ¿Requiere justificación? |
+| :--- | :--- | :--- | :--- |
+| **Vacaciones** | Días de descanso programados | No (se paga normalmente) | Sí (solicitud formal) |
+| **Descanso médico** | Enfermedad o accidente | Depende (con licencia paga) | Sí (certificado médico) |
+| **Permiso personal** | Asuntos personales | Sí (se descuenta) | Depende (puede ser sin goce) |
+| **Permiso familiar** | Emergencia familiar | Depende (puede ser pago) | Sí (justificación) |
+| **Falta injustificada** | No asistió sin avisar | Sí (se descuenta) | No (es penalizada) |
+| **Tardanza** | Llegada después de la hora | Sí (se descuenta) | Depende (si justifica) |
+
+### 6.2. Formulario de solicitud de permiso
+
+```
++------------------------------------------------------------+
+|  SOLICITUD DE PERMISO / AUSENCIA                           |
++------------------------------------------------------------+
+| Empleado: [Nombre completo]                                |
+| Cargo: [Mozo / Cocinero / Cajero]                         |
+| Fecha de solicitud: [Fecha]                                |
++------------------------------------------------------------+
+| Tipo de permiso:                                           |
+| [ ] Vacaciones                                             |
+| [ ] Descanso médico                                        |
+| [ ] Permiso personal                                       |
+| [ ] Permiso familiar                                       |
+| [ ] Otro: _______________                                 |
++------------------------------------------------------------+
+| Fecha de inicio: [Fecha]                                   |
+| Fecha de fin: [Fecha]                                     |
+| Motivo:                                                    |
+| [Explicación detallada del motivo]                        |
++------------------------------------------------------------+
+| Documentos adjuntos (opcional):                           |
+| [Certificado médico, carta, etc.]                         |
++------------------------------------------------------------+
+| Firma del empleado: ____________________                  |
+| V°B° del Administrador: ____________________              |
++------------------------------------------------------------+
+```
+
+### 6.3. Flujo de aprobación de permisos
+
+```mermaid
+graph TD
+    A[Empleado solicita permiso] --> B[Sistema registra solicitud]
+    B --> C[Administrador recibe notificación]
+    C --> D[Administrador revisa solicitud]
+    D --> E{¿Motivo válido?}
+    E -->|Sí| F[Administrador aprueba]
+    E -->|No| G[Administrador rechaza]
+    F --> H[Sistema registra ausencia]
+    H --> I[Sistema reprograma turnos si es necesario]
+    I --> J[Empleado notificado de aprobación]
+    G --> K[Empleado notificado de rechazo]
+    K --> L[Empleado debe asistir normalmente]
+```
+
+---
+
+## 7. Evaluación de Desempeño
+
+### 7.1. Formulario de evaluación de desempeño
+
+```
++------------------------------------------------------------+
+|  EVALUACIÓN DE DESEMPEÑO                                   |
++------------------------------------------------------------+
+| Empleado: [Nombre completo]                                |
+| Cargo: [Mozo / Cocinero / Cajero]                         |
+| Fecha de evaluación: [Fecha]                              |
+| Evaluador: [Administrador / Jefe directo]                 |
++------------------------------------------------------------+
+| CRITERIOS DE EVALUACIÓN (1-5)                              |
+| 1 = Insuficiente, 2 = Necesita mejorar, 3 = Cumple,       |
+| 4 = Excede, 5 = Excelente                                  |
++------------------------------------------------------------+
+| 1. CALIDAD DEL TRABAJO                                     |
+|    - Precisión en pedidos y entregas: [1-5]              |
+|    - Presentación y limpieza: [1-5]                       |
+|    - Cumplimiento de estándares: [1-5]                   |
+| SUBTOTAL: ___/15                                           |
++------------------------------------------------------------+
+| 2. ATENCIÓN AL CLIENTE                                     |
+|    - Amabilidad y cortesía: [1-5]                         |
+|    - Resolución de problemas: [1-5]                       |
+|    - Conocimiento del menú: [1-5]                        |
+| SUBTOTAL: ___/15                                           |
++------------------------------------------------------------+
+| 3. TRABAJO EN EQUIPO                                       |
+|    - Colaboración con compañeros: [1-5]                  |
+|    - Comunicación efectiva: [1-5]                        |
+|    - Apoyo en situaciones de alta demanda: [1-5]         |
+| SUBTOTAL: ___/15                                           |
++------------------------------------------------------------+
+| 4. PUNTUALIDAD Y ASISTENCIA                                |
+|    - Asistencia regular: [1-5]                           |
+|    - Puntualidad: [1-5]                                  |
+|    - Cumplimiento de horarios: [1-5]                    |
+| SUBTOTAL: ___/15                                           |
++------------------------------------------------------------+
+| 5. ACTITUD Y COMPROMISO                                    |
+|    - Iniciativa y proactividad: [1-5]                    |
+|    - Responsabilidad: [1-5]                             |
+|    - Adaptabilidad a cambios: [1-5]                    |
+| SUBTOTAL: ___/15                                           |
++------------------------------------------------------------+
+| TOTAL: ___/75                                              |
+| CALIFICACIÓN FINAL: [Aprobado / Necesita mejorar / Bajo]  |
++------------------------------------------------------------+
+| COMENTARIOS DEL EVALUADOR:                                 |
+| [Comentarios adicionales sobre el desempeño]              |
++------------------------------------------------------------+
+| PLAN DE MEJORA (si aplica):                               |
+| [Acciones a tomar para mejorar el desempeño]              |
++------------------------------------------------------------+
+| Firma del evaluador: ____________________                  |
+| Firma del empleado: ____________________                  |
++------------------------------------------------------------+
+```
+
+### 7.2. Escala de calificación
+
+| Puntuación | Calificación | Acción |
+| :--- | :--- | :--- |
+| **60 - 75** | Excelente | Reconocimiento, bono, ascenso potencial. |
+| **45 - 59** | Cumple expectativas | Mantener, reforzar áreas de oportunidad. |
+| **30 - 44** | Necesita mejorar | Plan de mejora y capacitación. |
+| **< 30** | Bajo desempeño | Plan de mejora intensivo, posible reubicación o despido. |
+
+### 7.3. Plan de mejora (ejemplo)
+
+```
++------------------------------------------------------------+
+|  PLAN DE MEJORA DE DESEMPEÑO                               |
++------------------------------------------------------------+
+| Empleado: Carlos (Mozo)                                   |
+| Fecha: 15/01/2026                                         |
+| Evaluador: Administrador                                  |
++------------------------------------------------------------+
+| ÁREA DE MEJORA: Atención al cliente                       |
+| Problema identificado: Quejas por demora en atención.     |
++------------------------------------------------------------+
+| ACCIONES A REALIZAR:                                      |
+| 1. Capacitación en técnicas de atención al cliente.       |
+| 2. Práctica de manejo de mesas múltiples.                 |
+| 3. Seguimiento semanal de quejas recibidas.               |
++------------------------------------------------------------+
+| PLAZO: 30 días (15/02/2026)                              |
++------------------------------------------------------------+
+| RESPONSABLE DEL SEGUIMIENTO: Jefe de Sala                 |
++------------------------------------------------------------+
+| Firma del evaluador: ____________________                  |
+| Firma del empleado: ____________________                  |
++------------------------------------------------------------+
+```
+
+---
+
+## 8. Gestión de Sueldos y Bonos
+
+### 8.1. Estructura de compensación
+
+| Puesto | Sueldo base | Bonos | Comisiones | Propinas | Total estimado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Mozo** | S/ 1,200 | Hasta S/ 200 | 2% de upselling | 70% de propinas | S/ 1,500 - 1,800 |
+| **Cocinero** | S/ 1,500 | Hasta S/ 300 | - | 30% de propinas | S/ 1,800 - 2,100 |
+| **Cajero** | S/ 1,300 | Hasta S/ 150 | - | - | S/ 1,300 - 1,450 |
+| **Hostess** | S/ 1,100 | Hasta S/ 100 | - | - | S/ 1,100 - 1,200 |
+| **Administrador** | S/ 2,500 | Hasta S/ 500 | 5% de utilidades | - | S/ 2,500 - 3,000 |
+| **Jefe de Cocina** | S/ 2,200 | Hasta S/ 400 | - | - | S/ 2,200 - 2,600 |
+| **Jefe de Sala** | S/ 2,000 | Hasta S/ 350 | - | - | S/ 2,000 - 2,350 |
+
+### 8.2. Cálculo de planilla (ejemplo mensual)
+
+| Empleado | Sueldo base | Horas extras | Bonos | Propinas | Descuentos | Sueldo neto |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Carlos (Mozo) | S/ 1,200 | S/ 150 | S/ 100 | S/ 300 | S/ 50 (falta) | **S/ 1,700** |
+| María (Mozo) | S/ 1,200 | S/ 50 | S/ 200 | S/ 350 | S/ 0 | **S/ 1,800** |
+| Luis (Cocinero) | S/ 1,500 | S/ 100 | S/ 150 | S/ 150 | S/ 0 | **S/ 1,900** |
+| Ana (Cajera) | S/ 1,300 | S/ 0 | S/ 100 | S/ 0 | S/ 0 | **S/ 1,400** |
+| Pedro (Administrador) | S/ 2,500 | S/ 0 | S/ 300 | S/ 0 | S/ 0 | **S/ 2,800** |
+| **TOTAL** | **S/ 7,700** | **S/ 300** | **S/ 850** | **S/ 800** | **S/ 50** | **S/ 9,600** |
+
+### 8.3. Cálculo de horas extras
+
+| Horas extras | Recargo | Ejemplo |
+| :--- | :--- | :--- |
+| **Horas normales (≤ 8h)** | - | S/ 1,200 / 30 días / 8h = S/ 5.00/h |
+| **Horas extras (≤ 2h)** | 25% | S/ 5.00 × 1.25 = S/ 6.25/h |
+| **Horas extras (> 2h)** | 35% | S/ 5.00 × 1.35 = S/ 6.75/h |
+
+### 8.4. Flujo de cálculo de planilla
+
+```mermaid
+graph TD
+    A[Fin de mes] --> B[Sistema registra asistencia del mes]
+    B --> C[Sistema calcula sueldo base]
+    C --> D[Sistema suma horas extras]
+    D --> E[Sistema suma bonos y comisiones]
+    E --> F[Sistema suma propinas]
+    F --> G[Sistema descuenta faltas y tardanzas]
+    G --> H[Sistema descuenta ESSALUD, AFP, impuestos]
+    H --> I[Sistema calcula sueldo neto]
+    I --> J[Administrador revisa planilla]
+    J --> K{¿Todo correcto?}
+    K -->|Sí| L[Sistema genera boletas de pago]
+    K -->|No| M[Administrador ajusta manualmente]
+    M --> J
+    L --> N[Administrador realiza pagos]
+    N --> O[Empleados reciben boletas y pago]
+```
+
+---
+
+## 9. Capacitación y Formación Continua
+
+### 9.1. Plan de capacitación anual
+
+| Mes | Tema | Participantes | Modalidad | Duración |
+| :--- | :--- | :--- | :--- | :--- |
+| **Enero** | Inducción general | Todos los empleados | Presencial | 2 días |
+| **Febrero** | Atención al cliente | Mozos, Hostess | Presencial | 4 horas |
+| **Marzo** | Técnicas de cocina (nuevos platos) | Cocineros | Presencial | 2 días |
+| **Abril** | Manejo de POS y sistema | Mozos, Cocineros, Cajeros | Práctica | 4 horas |
+| **Mayo** | Normas de higiene y seguridad | Todos los empleados | Presencial | 4 horas |
+| **Junio** | Técnicas de upselling | Mozos | Presencial | 4 horas |
+| **Julio** | Gestión de quejas y reclamos | Mozos, Hostess, Administrador | Presencial | 4 horas |
+| **Agosto** | Nuevas recetas y platos | Cocineros | Práctica | 2 días |
+| **Septiembre** | Trabajo en equipo y liderazgo | Todos los empleados | Presencial | 4 horas |
+| **Octubre** | Control de inventario | Administrador, Encargado almacén | Práctica | 4 horas |
+| **Noviembre** | Preparación para temporada alta | Todos los empleados | Presencial | 1 día |
+| **Diciembre** | Evaluación anual y retroalimentación | Todos los empleados | Presencial | 1 día |
+
+### 9.2. Registro de capacitaciones
+
+| Empleado | Capacitación | Fecha | Duración | Calificación | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Carlos (Mozo) | Atención al cliente | 15/02/2026 | 4h | 85% | ✅ Completado |
+| María (Mozo) | Atención al cliente | 15/02/2026 | 4h | 90% | ✅ Completado |
+| Luis (Cocinero) | Nuevos platos | 10/03/2026 | 2 días | 95% | ✅ Completado |
+| Ana (Cajera) | Manejo de POS | 05/04/2026 | 4h | 100% | ✅ Completado |
+| Pedro (Administrador) | Gestión de quejas | 20/07/2026 | 4h | 80% | ✅ Completado |
+
+### 9.3. Flujo de capacitación
+
+```mermaid
+graph TD
+    A[Administrador identifica necesidad] --> B[Programar capacitación]
+    B --> C[Notificar a empleados]
+    C --> D[Empleados asisten a capacitación]
+    D --> E[Evaluación de aprendizaje]
+    E --> F{¿Aprobó?}
+    F -->|Sí| G[Sistema registra capacitación completada]
+    F -->|No| H[Empleado recibe refuerzo]
+    H --> E
+    G --> I[Empleado aplica aprendizaje en su trabajo]
+    I --> J[Administrador evalúa mejora en desempeño]
+```
+
+---
+
+## 10. Reportes de Personal y Turnos
+
+### 10.1. Reporte de asistencia mensual
+
+| Empleado | Días trabajados | Faltas | Tardanzas | Horas extras | Horas normales | Total horas |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Carlos (Mozo) | 26 | 1 | 2 | 10h | 160h | 170h |
+| María (Mozo) | 27 | 0 | 0 | 5h | 160h | 165h |
+| Luis (Cocinero) | 26 | 0 | 1 | 8h | 160h | 168h |
+| Ana (Cajera) | 25 | 2 | 0 | 0h | 160h | 160h |
+| **TOTAL** | **104** | **3** | **3** | **23h** | **640h** | **663h** |
+
+### 10.2. Reporte de rotación de personal
+
+| Mes | Contrataciones | Renuncias | Despidos | Rotación (%) |
+| :--- | :--- | :--- | :--- | :--- |
+| Enero | 2 | 1 | 0 | 10% |
+| Febrero | 1 | 0 | 0 | 5% |
+| Marzo | 3 | 1 | 0 | 15% |
+| Abril | 0 | 2 | 1 | 15% |
+| Mayo | 2 | 0 | 0 | 10% |
+| **Total** | **8** | **4** | **1** | **55%** |
+
+### 10.3. Reporte de evaluación de desempeño
+
+| Empleado | Puntuación | Calificación | Acción |
+| :--- | :--- | :--- | :--- |
+| Carlos (Mozo) | 58/75 | Cumple expectativas | Mantener |
+| María (Mozo) | 70/75 | Excelente | Bono y reconocimiento |
+| Luis (Cocinero) | 62/75 | Cumple expectativas | Mantener |
+| Ana (Cajera) | 45/75 | Necesita mejorar | Plan de mejora |
+| Pedro (Administrador) | 72/75 | Excelente | Bono y reconocimiento |
+
+---
+
+## 11. KPIs de Personal y Turnos
+
+| KPI | ¿Qué mide? | Meta | ¿Cómo se calcula? |
+| :--- | :--- | :--- | :--- |
+| **Rotación de personal** | % de empleados que se van. | < 15% anual | (Renuncias + Despidos) / Total empleados × 100 |
+| **Tasa de ausentismo** | % de empleados que faltan. | < 5% mensual | Faltas / Días programados × 100 |
+| **Tasa de tardanza** | % de empleados que llegan tarde. | < 10% mensual | Tardanzas / Días programados × 100 |
+| **Satisfacción laboral** | % de empleados satisfechos. | > 80% | Encuesta de clima laboral |
+| **Horas extras** | N° de horas extras por empleado. | < 10h mensual | Total horas extras / N° empleados |
+| **Productividad por empleado** | Ventas generadas por empleado. | > S/ 5,000/mes | Ventas totales / N° empleados |
+| **Efectividad de capacitación** | % de empleados que mejoran después de capacitación. | > 70% | Empleados que mejoran / Total capacitados × 100 |
+| **Costo de reclutamiento** | Costo promedio por contratación. | < S/ 200 | Gasto en reclutamiento / N° contrataciones |
+
+---
+
+## 12. Resumen del Flujo (Versión Simplificada)
+
+| Paso | Responsable | Tiempo estimado |
+| :--- | :--- | :--- |
+| **RECLUTAMIENTO** |
+| 1. Definir perfil del puesto | Administrador | 1-2 horas |
+| 2. Publicar oferta | Administrador | 30 min |
+| 3. Recibir y preseleccionar | Administrador | 3-5 días |
+| 4. Entrevistar y seleccionar | Administrador | 1-2 horas por candidato |
+| 5. Contratar y registrar | Administrador | 1 hora |
+| **HORARIOS Y TURNOS** |
+| 6. Definir horarios | Administrador | 2 horas semanal |
+| 7. Asignar turnos | Administrador | 1 hora semanal |
+| 8. Registrar asistencia | Empleado | 5 min diario |
+| **AUSENCIAS** |
+| 9. Solicitar permiso | Empleado | 5 min |
+| 10. Aprobar permiso | Administrador | 5 min |
+| **EVALUACIÓN** |
+| 11. Evaluar desempeño | Administrador | 1 hora por empleado (trimestral) |
+| 12. Plan de mejora | Administrador | 30 min |
+| **SUELDOS** |
+| 13. Calcular planilla | Sistema | 1 min |
+| 14. Revisar y aprobar | Administrador | 2 horas mensual |
+| 15. Realizar pagos | Administrador | 2 horas mensual |
+| **CAPACITACIÓN** |
+| 16. Programar capacitación | Administrador | 1 hora mensual |
+| 17. Asistir a capacitación | Empleado | 4 horas mensual |
+| 18. Registrar capacitación | Administrador | 30 min |
+
+---
+
+## 13. Preguntas para validar y cerrar este proceso
+
+Antes de pasar al siguiente proceso, confírmame:
+
+1. **¿La estructura de roles y responsabilidades se ajusta a tu restaurante?** Creo que sí, sugerencias?
+
+2. **¿Qué método utilizas para el control de asistencia?** ¿Reloj biométrico, app, ficha manual? Ficha manual
+
+3. **¿Cómo manejas las propinas en tu restaurante?** ¿Se reparten entre todos, solo mozos, o incluye cocina? Entre todos y es opcional
+
+4. **¿Realizas evaluaciones de desempeño actualmente?** ¿Con qué frecuencia? No las realizo, pero si es buena idea hacerlo
+
+5. **¿Qué tipo de capacitaciones consideras más urgentes para tu equipo?** Capacitación del sistema nuevo, y de trato

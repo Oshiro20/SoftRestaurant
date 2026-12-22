@@ -1,0 +1,476 @@
+¡Excelente! Vamos con el **PROCESO 4: POSTVENTA Y GESTIÓN DE CLIENTES**. Este proceso cierra el ciclo completo del cliente, desde que llega hasta que se va, y asegura su fidelización para futuras visitas.
+
+---
+
+# PROCESO 4: POSTVENTA Y GESTIÓN DE CLIENTES
+
+## 1. Objetivo del Proceso
+Gestionar la experiencia del cliente después de que abandona el restaurante, recopilar feedback, fidelizar a través de programas de lealtad, manejar quejas y reclamos, y automatizar campañas de marketing para incentivar nuevas visitas.
+
+---
+
+## 2. Diagrama de Flujo (Completo)
+
+```mermaid
+graph TD
+    A[Cliente termina de comer y paga] --> B[Sistema registra la transacción]
+    B --> C[Sistema guarda datos del cliente: nombre, celular, correo]
+    C --> D[Sistema envía encuesta de satisfacción por WhatsApp]
+    D --> E[Cliente responde encuesta]
+    
+    E --> F{¿Calificación?}
+    F -->|4-5 estrellas| G[Sistema registra como 'Cliente Satisfecho']
+    F -->|1-3 estrellas| H[Sistema activa alerta: 'Cliente Insatisfecho']
+    
+    H --> I[Administrador recibe notificación]
+    I --> J[Administrador contacta al cliente para resolver]
+    J --> K{¿Se resolvió?}
+    K -->|Sí| L[Sistema registra como 'Queja Resuelta']
+    K -->|No| M[Se registra en Libro de Reclamaciones]
+    M --> N[Sistema envía respuesta formal por escrito]
+    
+    G --> O[Sistema acumula puntos en programa de fidelización]
+    O --> P{¿Cliente tiene suficientes puntos?}
+    P -->|Sí| Q[Sistema ofrece descuento o premio automático]
+    P -->|No| R[Sistema acumula puntos para futuros canjes]
+    
+    Q --> S[Sistema envía notificación: '¡Tienes un descuento disponible!']
+    S --> T[Cliente recibe notificación por WhatsApp]
+    
+    R --> U[Cliente acumula puntos]
+    U --> V{¿Próximo cumpleaños?}
+    V -->|Sí| W[Sistema envía oferta especial de cumpleaños]
+    V -->|No| X[Cliente sigue acumulando puntos]
+    
+    W --> Y[Sistema programa recordatorio de oferta]
+    Y --> Z[Cliente recibe oferta el día de su cumpleaños]
+    
+    T --> AA[Cliente visita nuevamente]
+    AA --> AB[Cliente usa el descuento o premio]
+    AB --> AC[Sistema registra el uso del beneficio]
+    
+    %% MARKETING AUTOMATIZADO %%
+    X --> AD[Sistema analiza historial de consumo]
+    AD --> AE[Sistema segmenta clientes por preferencias]
+    AE --> AF{¿Tiempo sin visitar?}
+    AF -->|> 30 días| AG[Sistema envía recordatorio: 'Te extrañamos, ven con descuento']
+    AF -->|> 60 días| AH[Sistema envía oferta especial personalizada]
+    AF -->|> 90 días| AI[Cliente pasa a 'Inactivo']
+    
+    AG --> AJ[Cliente recibe recordatorio]
+    AJ --> AK{¿Visita?}
+    AK -->|Sí| AL[Sistema reactiva cliente]
+    AK -->|No| AM[Sistema sigue enviando recordatorios espaciados]
+    
+    AH --> AN[Cliente recibe oferta personalizada]
+    AN --> AK
+    
+    AI --> AO[Sistema etiqueta cliente como 'Inactivo']
+    AO --> AP[Sistema deja de enviar promociones automáticas]
+    AP --> AQ{¿El cliente vuelve por iniciativa propia?}
+    AQ -->|Sí| AR[Sistema reactiva cliente automáticamente]
+    AQ -->|No| AS[Cliente sigue en estado 'Inactivo']
+    
+    %% GESTIÓN DE RESERVAS %%
+    AL --> AT[Cliente hace reserva para futura visita]
+    AT --> AU[Sistema registra reserva]
+    AU --> AV[Restaurante confirma la reserva]
+    AV --> AW[Cliente llega el día de la reserva]
+    AW --> AX[Restaurante valida la reserva]
+    AX --> AY[Cliente pasa a ser atendido normalmente]
+    AY --> AZ[FIN: Cliente feliz y fidelizado]
+```
+
+---
+
+## 3. Detalle de Actividades y Responsables
+
+| N° | Actividad | Responsable | Herramienta / Sistema |
+| :--- | :--- | :--- | :--- |
+| **ENCUESTAS Y FEEDBACK** |
+| 1 | Enviar encuesta de satisfacción | Sistema | WhatsApp / Correo |
+| 2 | Cliente responde encuesta | Cliente | - |
+| 3 | Calificar al cliente (satisfecho/insatisfecho) | Sistema | Algoritmo de análisis |
+| 4 | Notificar queja al administrador | Sistema | App / Dashboard |
+| 5 | Contactar al cliente insatisfecho | Administrador | Teléfono / WhatsApp |
+| 6 | Registrar queja en Libro de Reclamaciones | Administrador | Libro físico o digital |
+| **FIDELIZACIÓN** |
+| 7 | Acumular puntos por compras | Sistema | Base de datos |
+| 8 | Calcular puntos y ofrecer descuentos | Sistema | Algoritmo de fidelización |
+| 9 | Notificar beneficios al cliente | Sistema | WhatsApp / Correo |
+| 10 | Cliente usa beneficio en nueva visita | Cliente + Mozo | Sistema POS |
+| 11 | Registrar uso de beneficio | Sistema | POS |
+| **MARKETING AUTOMATIZADO** |
+| 12 | Segmentar clientes por preferencias | Sistema | CRM / Base de datos |
+| 13 | Enviar ofertas personalizadas | Sistema | WhatsApp / Correo |
+| 14 | Enviar recordatorios por inactividad | Sistema | WhatsApp / Correo |
+| 15 | Enviar oferta de cumpleaños | Sistema | WhatsApp / Correo |
+| 16 | Gestionar clientes inactivos | Sistema | Etiquetado automático |
+| **RESERVAS** |
+| 17 | Registrar reserva del cliente | Cliente + Sistema | Web / WhatsApp / Teléfono |
+| 18 | Confirmar reserva | Mozo / Administrador | POS / App |
+| 19 | Validar reserva al llegar | Hostess / Mozo | POS / App |
+| 20 | Atender al cliente con reserva | Mozo | POS |
+
+---
+
+## 4. Encuesta de Satisfacción (Post-Servicio)
+
+### 4.1. Modelo de encuesta (enviada por WhatsApp)
+
+```
+🍽️ RESTAURANTE "SABOR PERUANO"
+
+¡Gracias por visitarnos hoy, [Nombre del cliente]!
+
+Queremos saber cómo fue tu experiencia. Por favor, responde estas breves preguntas:
+
+1. ¿Cómo calificas la atención del mozo? 
+   ⭐ 1  ⭐ 2  ⭐ 3  ⭐ 4  ⭐ 5
+
+2. ¿Cómo calificas la calidad de la comida?
+   ⭐ 1  ⭐ 2  ⭐ 3  ⭐ 4  ⭐ 5
+
+3. ¿Cómo calificas la rapidez del servicio?
+   ⭐ 1  ⭐ 2  ⭐ 3  ⭐ 4  ⭐ 5
+
+4. ¿Recomendarías nuestro restaurante a un amigo?
+   👍 Sí  👎 No
+
+5. ¿Algún comentario adicional?
+   [Espacio para texto]
+
+¡Gracias por tu tiempo! Te esperamos pronto.
+```
+
+### 4.2. Análisis automático de respuestas
+
+| Escenario | Acción del Sistema |
+| :--- | :--- |
+| **Todas las respuestas ≥ 4** | Cliente = "Satisfecho". Se suma puntos de fidelización automáticamente. |
+| **Alguna respuesta ≤ 3** | Cliente = "Insatisfecho". El sistema envía alerta al administrador. |
+| **Respuesta en la pregunta 4 = "No"** | Cliente = "Detractor". El sistema prioriza la atención de este cliente. |
+| **Comentario con palabras clave** | Ej. "demora", "frío", "mal servicio" → Alerta prioritaria al administrador. |
+
+---
+
+## 5. Programa de Fidelización (Puntos)
+
+### 5.1. Reglas de acumulación de puntos
+
+| Acción del cliente | Puntos otorgados |
+| :--- | :--- |
+| **Visita al restaurante** | 10 puntos (base) |
+| **Gasto de S/ 10** | 1 punto adicional |
+| **Calificación ≥ 4 en encuesta** | 5 puntos extra |
+| **Recomendar a un amigo (que venga)** | 15 puntos extra |
+| **Cumpleaños (visita en el mes)** | 20 puntos extra |
+| **Reserva previa** | 5 puntos extra |
+
+### 5.2. Canje de puntos
+
+| Puntos | Beneficio |
+| :--- | :--- |
+| 50 puntos | Descuento de S/ 5 en la próxima visita |
+| 100 puntos | Postre gratis en la próxima visita |
+| 200 puntos | Descuento de 15% en la próxima visita |
+| 300 puntos | Plato principal gratis en la próxima visita |
+| 500 puntos | Cena gratis para 2 personas |
+
+### 5.3. Flujo de acumulación y canje
+
+```mermaid
+graph LR
+    A[Cliente visita] --> B[Sistema registra compra]
+    B --> C[Sistema calcula puntos]
+    C --> D[Sistema suma puntos al cliente]
+    D --> E{¿Puntos suficientes?}
+    E -->|No| F[Sistema muestra puntos acumulados]
+    E -->|Sí| G[Sistema notifica al cliente]
+    G --> H[Cliente puede canjear en próxima visita]
+    H --> I[Mozo valida puntos en POS]
+    I --> J[Sistema descuenta puntos y aplica beneficio]
+```
+
+### 5.4. Ejemplo práctico
+
+| Visita | Gasto | Puntos otorgados | Puntos acumulados | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | S/ 50 | 10 (base) + 5 (gasto) = 15 | 15 | Puede canjear en S/ 5 de descuento |
+| 2 | S/ 80 | 10 + 8 = 18 | 33 | Acumulando |
+| 3 | S/ 120 | 10 + 12 = 22 | 55 | ¡Puede canjear postre gratis! |
+| 4 | S/ 60 (usó descuento de S/ 5) | 10 + 6 = 16 | 71 | Acumulando |
+
+---
+
+## 6. Gestión de Quejas y Reclamos (Libro de Reclamaciones)
+
+### 6.1. Flujo de atención de quejas
+
+```mermaid
+graph TD
+    A[Cliente insatisfecho] --> B{¿Cómo reclama?}
+    B -->|En persona| C[Mozo o administrador atiende al cliente]
+    B -->|Por WhatsApp| D[Administrador recibe mensaje]
+    B -->|Por redes sociales| E[Community manager responde]
+    B -->|Libro de Reclamaciones| F[Cliente llena el libro físico o digital]
+    
+    C --> G[Administrador escucha al cliente]
+    G --> H{¿Se puede resolver en el momento?}
+    H -->|Sí| I[Administrador ofrece solución: descuento, postre, disculpa]
+    H -->|No| J[Se registra en el Libro de Reclamaciones]
+    
+    D --> K[Administrador responde por WhatsApp]
+    K --> L{¿Se resolvió?}
+    L -->|Sí| M[Sistema registra como 'Queja resuelta']
+    L -->|No| J
+    
+    E --> N[Community manager deriva a administrador]
+    N --> O[Administrador contacta al cliente]
+    O --> L
+    
+    F --> P[Administrador revisa el reclamo]
+    P --> Q[Administrador investiga]
+    Q --> R[Administrador responde por escrito en 24-48h]
+    R --> S[Cliente recibe respuesta]
+    S --> T{¿Acepta la solución?}
+    T -->|Sí| M
+    T -->|No| U[Se deriva a INDECOPI si corresponde]
+```
+
+### 6.2. Requisitos legales del Libro de Reclamaciones (Perú)
+
+| Obligación | Descripción |
+| :--- | :--- |
+| **Disponibilidad** | Debe estar visible y accesible para todos los clientes. |
+| **Formato físico y digital** | Ambos son válidos (el digital es obligatorio desde 2020). |
+| **Datos que debe contener** | Fecha, nombre del cliente, DNI, descripción del reclamo, pedido del cliente. |
+| **Plazo de respuesta** | Máximo 15 días hábiles (según Ley N° 29571). |
+| **Copia al cliente** | El cliente debe recibir una copia del reclamo registrado. |
+
+### 6.3. Plantilla de respuesta a reclamo
+
+```
+[Nombre del restaurante]
+[RUC]
+[Dirección]
+
+Estimado/a [Nombre del cliente]:
+
+Hemos recibido su reclamo registrado en nuestro Libro de Reclamaciones con fecha [Fecha] y código [N° de reclamo].
+
+Luego de investigar lo sucedido, hemos identificado que [explicación de lo ocurrido].
+
+Como solución, le ofrecemos [propuesta de solución: descuento, compensación, etc.].
+
+Lamentamos profundamente las molestias ocasionadas y nos comprometemos a mejorar nuestros procesos para que esto no vuelva a ocurrir.
+
+Quedamos atentos a cualquier consulta adicional.
+
+Atentamente,
+[Administrador / Gerente]
+```
+
+---
+
+## 7. Marketing Automatizado
+
+### 7.1. Campañas automáticas
+
+| Tipo de campaña | Disparador | Acción | Frecuencia |
+| :--- | :--- | :--- | :--- |
+| **Bienvenida** | Cliente se registra por primera vez | Mensaje de bienvenida + oferta de primer descuento (10%) | Única vez |
+| **Post-visita** | Cliente paga y se retira | Encuesta de satisfacción + oferta para próxima visita | Inmediato |
+| **Cumpleaños** | Fecha de cumpleaños registrada | Oferta especial: 20% de descuento + postre gratis | El día del cumpleaños |
+| **Reactivación** | Cliente inactivo > 30 días | Mensaje recordatorio + oferta personalizada | Cada 15 días (hasta 3 veces) |
+| **Promoción especial** | Fecha específica (ej. Día de la Madre) | Oferta especial por la fecha | Ocasional |
+| **Up-selling** | Cliente pide frecuentemente un plato | Oferta de un plato similar o combinado | Ocasional |
+| **Recomendación** | Cliente no visita > 60 días | Oferta personalizada basada en su historial | Única vez |
+
+### 7.2. Segmentación de clientes
+
+| Segmento | Criterio | Campaña recomendada |
+| :--- | :--- | :--- |
+| **VIP** | Gasto > S/ 1,000 en el mes | Ofertas exclusivas, invitación a eventos especiales |
+| **Frecuente** | Visita > 2 veces por semana | Descuentos por lealtad, promociones de platos nuevos |
+| **Ocasional** | Visita 1-2 veces al mes | Recordatorios, ofertas de fin de semana |
+| **Inactivo** | No visita > 30 días | Campaña de reactivación con descuento atractivo |
+| **Cumpleañero** | Mes de cumpleaños | Oferta especial de cumpleaños |
+| **Nuevo** | Registro en el último mes | Bienvenida + oferta de primer descuento |
+| **Detractor** | Calificación < 3 en encuesta | Atención personalizada, disculpa, oferta especial |
+
+### 7.3. Ejemplo de mensaje de reactivación
+
+```
+🍽️ RESTAURANTE "SABOR PERUANO"
+
+¡Hola [Nombre del cliente]!
+
+Hace tiempo que no nos visitas y te extrañamos 😢
+
+Por eso, queremos ofrecerte un **15% DE DESCUENTO** en tu próxima visita (válido hasta [Fecha]).
+
+¡Ven y disfruta de tus platos favoritos!
+
+[También puedes incluir imagen del plato favorito del cliente]
+
+Reserva tu mesa aquí: [Link de reservas]
+
+¡Te esperamos! 🙌
+```
+
+---
+
+## 8. Gestión de Reservas
+
+### 8.1. Flujo de reservas
+
+```mermaid
+graph TD
+    A[Cliente solicita reserva] --> B{¿Cómo solicita?}
+    B -->|WhatsApp| C[Administrador recibe mensaje]
+    B -->|Web / App| D[Sistema registra solicitud automática]
+    B -->|Teléfono| E[Hostess o mozo toma la solicitud]
+    
+    C --> F[Administrador verifica disponibilidad]
+    D --> F
+    E --> F
+    
+    F --> G{¿Hay mesa disponible?}
+    G -->|Sí| H[Sistema o administrador confirma reserva]
+    G -->|No| I[Se ofrecen alternativas al cliente]
+    
+    H --> J[Sistema registra reserva en la base de datos]
+    J --> K[Sistema envía confirmación al cliente]
+    K --> L[Cliente recibe confirmación]
+    L --> M[Cliente llega el día de la reserva]
+    M --> N[Hostess o mozo valida la reserva]
+    N --> O{¿Cliente está en la lista?}
+    O -->|Sí| P[Se asigna la mesa reservada]
+    O -->|No| Q[Se busca la mesa o se ofrece una alternativa]
+    P --> R[Cliente se sienta y es atendido]
+    Q --> R
+```
+
+### 8.2. Datos de reserva
+
+| Campo | ¿Obligatorio? | Descripción |
+| :--- | :--- | :--- |
+| **Nombre completo** | Sí | Para identificar al cliente. |
+| **Celular** | Sí | Para confirmación y recordatorios. |
+| **Fecha y hora** | Sí | Para asignar la mesa. |
+| **Número de personas** | Sí | Para saber qué mesa asignar. |
+| **Ocasión especial** | No | Ej. cumpleaños, aniversario. |
+| **Alergias o restricciones** | No | Para preparar platos especiales. |
+| **Platos preferidos** | No | Para anticiparse y tenerlos disponibles. |
+
+### 8.3. Reglas de reserva
+
+| Regla | Descripción |
+| :--- | :--- |
+| **Tiempo de espera** | El cliente tiene 15 minutos de tolerancia. Si no llega, la reserva se libera. |
+| **Confirmación** | Se confirma por WhatsApp 2 horas antes de la reserva. |
+| **Cancelación** | El cliente puede cancelar sin penalización hasta 1 hora antes. |
+| **Mesa garantizada** | Si el cliente confirma, la mesa se reserva exclusivamente para él. |
+| **Prioridad** | Los clientes con reserva tienen prioridad sobre los que llegan sin reserva. |
+
+---
+
+## 9. Reportes de Postventa y Marketing
+
+### 9.1. Reporte de satisfacción del cliente
+
+| Métrica | Valor | Meta | Estado |
+| :--- | :--- | :--- | :--- |
+| **Calificación promedio (1-5)** | 4.3 | > 4.5 | 🟡 En mejora |
+| **% de clientes satisfechos (4-5)** | 82% | > 85% | 🟡 En mejora |
+| **% de clientes insatisfechos (1-3)** | 8% | < 5% | 🔴 Crítico |
+| **Tasa de respuesta a encuestas** | 35% | > 40% | 🟡 En mejora |
+| **Tiempo promedio de respuesta a quejas** | 6 horas | < 4 horas | 🟢 Bueno |
+
+### 9.2. Reporte de fidelización y lealtad
+
+| Métrica | Valor | Tendencia |
+| :--- | :--- | :--- |
+| **Clientes frecuentes (> 5 visitas/mes)** | 45 | 📈 Creciente |
+| **Clientes inactivos (> 30 días)** | 120 | 📉 Debe mejorar |
+| **Puntos acumulados totales** | 15,000 | 📈 Creciente |
+| **Puntos canjeados** | 3,500 | 📈 Creciente |
+| **Tasa de retención (clientes que vuelven)** | 65% | 📈 Creciente |
+| **Clientes que recomiendan** | 55% | 🟡 En mejora |
+
+### 9.3. Reporte de reservas
+
+| Métrica | Valor | Meta |
+| :--- | :--- | :--- |
+| **Reservas registradas** | 25 | > 20 |
+| **Reservas confirmadas** | 22 | > 20 |
+| **Reservas canceladas** | 3 | < 5 |
+| **Reservas no atendidas (no show)** | 2 | < 3 |
+| **Tasa de conversión (reserva → venta)** | 88% | > 90% |
+
+### 9.4. Reporte de marketing
+
+| Campaña | Envíos | Tasa de apertura | Tasa de conversión | Ingreso generado |
+| :--- | :--- | :--- | :--- | :--- |
+| **Reactivación (30 días)** | 150 | 45% | 8% | S/ 1,200 |
+| **Cumpleaños** | 35 | 60% | 15% | S/ 420 |
+| **Promoción especial (Día de la Madre)** | 200 | 50% | 12% | S/ 2,400 |
+| **Bienvenida** | 50 | 70% | 20% | S/ 800 |
+| **Total** | **435** | **56%** | **14%** | **S/ 4,820** |
+
+---
+
+## 10. KPIs de Postventa y Marketing
+
+| KPI | ¿Qué mide? | Meta | ¿Cómo se calcula? |
+| :--- | :--- | :--- | :--- |
+| **NPS (Net Promoter Score)** | Probabilidad de que recomienden. | > 70% | (% promotores - % detractores) × 100 |
+| **Tasa de retención** | % de clientes que vuelven. | > 60% | Clientes que visitaron 2+ veces / Total clientes |
+| **Tasa de respuesta a encuestas** | % de clientes que responden. | > 40% | Encuestas respondidas / Encuestas enviadas |
+| **Tiempo de respuesta a quejas** | Tiempo promedio para resolver quejas. | < 4 horas | Suma de tiempos / N° de quejas |
+| **Valor de vida del cliente (LTV)** | Ingreso total que genera un cliente. | > S/ 500 | Gasto total / N° de clientes |
+| **Costo de adquisición (CAC)** | Cuánto cuesta atraer un nuevo cliente. | < S/ 20 | Gasto en marketing / Nuevos clientes |
+| **ROI de marketing** | Retorno de inversión en campañas. | > 200% | (Ingreso generado - Gasto) / Gasto × 100 |
+
+---
+
+## 11. Resumen del Flujo (Versión Simplificada)
+
+| Paso | Responsable | Tiempo estimado |
+| :--- | :--- | :--- |
+| **POSTVENTA** |
+| 1. Enviar encuesta de satisfacción | Sistema | 5 seg |
+| 2. Cliente responde encuesta | Cliente | 1-2 min |
+| 3. Sistema analiza respuestas | Sistema | 1 seg |
+| 4. Si es queja, administrador contacta al cliente | Administrador | 10-30 min |
+| 5. Si es satisfecho, suma puntos | Sistema | 1 seg |
+| **FIDELIZACIÓN** |
+| 6. Acumular puntos por compras | Sistema | 1 seg |
+| 7. Notificar beneficios al cliente | Sistema | 5 seg |
+| 8. Cliente usa beneficio en próxima visita | Mozo | 1 min |
+| **MARKETING** |
+| 9. Segmentar clientes | Sistema | 1 min |
+| 10. Enviar campañas automáticas | Sistema | 5 seg (por cliente) |
+| 11. Gestionar clientes inactivos | Sistema | Automático |
+| **RESERVAS** |
+| 12. Cliente solicita reserva | Cliente | 2-5 min |
+| 13. Administrador confirma reserva | Administrador | 2-5 min |
+| 14. Sistema registra y confirma | Sistema | 1 seg |
+| 15. Cliente llega el día de la reserva | Cliente | - |
+| 16. Hostess valida reserva | Hostess | 1-2 min |
+| 17. Cliente es atendido | Mozo | Normal |
+
+---
+
+## 12. Preguntas para validar y cerrar este proceso
+
+Antes de finalizar, necesito que me confirmes:
+
+¿Quieres implementar el programa de fidelización con puntos? SI
+¿Cómo manejas actualmente las reservas? Por telefono, pero si me gustaría por todos los medios.
+¿Tienes un CRM (Customer Relationship Management) actualmente o todo es manual? Todo es manual, en sí ni siquiera lo tiene, así que vamos a implementar todo..
+
+¿Quieres que las encuestas se envíen automáticamente por WhatsApp o prefieres hacerlo manualmente? De forma automatica
+¿Necesitas algún reporte adicional (ej. reporte de clientes que más gastan, reporte de platos más pedidos por cliente, etc.)?QUe otros reportes podría serme util para analizar los datos?
+¿Cómo manejas las propinas en la facturación? Son opcionales

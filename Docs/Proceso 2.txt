@@ -1,0 +1,259 @@
+¡Perfecto! Con tus respuestas el proceso queda mucho más claro y realista. Voy a **reestructurar el Proceso 2** incorporando todas tus decisiones:
+
+---
+
+# PROCESO 2: COCINA Y PREPARACIÓN DE PLATOS (VERSIÓN FINAL)
+
+## 1. Objetivo del Proceso
+Gestionar la recepción de pedidos en cocina, su preparación por orden de llegada, la entrega de platos conforme salen (sin esperar a que estén todos), el control de calidad a cargo del mismo cocinero, y la visualización en tiempo real del estado de cada pedido en un dashboard central.
+
+---
+
+## 2. Principios Operativos Clave
+
+| Principio | Descripción |
+| :--- | :--- |
+| **Orden de llegada (FIFO)** | Los pedidos se preparan en el orden en que llegan a cocina. |
+| **Entrega por salida** | Los platos se llevan al cliente **apenas estén listos**, sin esperar a que el resto del pedido termine. |
+| **Prioridad a platos ya preparados** | Si un plato está listo y el de un pedido anterior sigue cocinándose, el plato listo **se sirve inmediatamente** (no espera). |
+| **Control de calidad por cocinero** | El mismo cocinero que prepara el plato valida su presentación, temperatura y sabor antes de enviarlo a sala. |
+| **Dashboard en tiempo real** | Una pantalla grande muestra a todos (cocina, mozos, administrador) el estado de cada pedido. |
+
+---
+
+## 3. Diagrama de Flujo (Versión Final)
+
+```mermaid
+graph TD
+    A[Pedido confirmado desde Sala] --> B[Sistema recibe el pedido]
+    B --> C[Sistema verifica stock de cada ingrediente]
+    
+    C --> D{¿Hay stock suficiente?}
+    D -->|SÍ| E[Sistema descuenta inventario automáticamente]
+    D -->|NO| F[Sistema rechaza el plato y notifica a Sala]
+    F --> G[Mozo informa al cliente: 'No tenemos disponible ese plato']
+    G --> H[Cliente elige otro plato o cancela]
+    H --> C
+    
+    E --> I[Pedido se asigna a la cola FIFO por tipo de plato]
+    I --> J[Sistema asigna número de orden y prioridad por llegada]
+    J --> K[Dashboard se actualiza: 'Pedido #X en cola']
+    
+    K --> L[Cocinero toma el siguiente pedido de la cola según su especialidad]
+    L --> M[Sistema registra: 'En Preparación' y actualiza Dashboard]
+    M --> N[Cocinero prepara el plato siguiendo la receta estándar]
+    
+    N --> O[Cocinero realiza control de calidad interno]
+    O --> P{¿Aprueba calidad?}
+    P -->|No| Q[Cocinero corrige el plato y lo termina]
+    Q --> O
+    P -->|Sí| R[Plato se emplata y coloca en zona de salida]
+    
+    R --> S[Sistema registra: 'Listo para servir' y actualiza Dashboard]
+    S --> T[Sistema notifica al mozo: 'Mesa #X, Plato #Y listo']
+    T --> U[Mozo recoge el plato de la zona de salida]
+    U --> V[Mozo verifica que el plato coincida con el ticket]
+    V --> W{¿Coincide?}
+    W -->|No| X[Mozo notifica al cocinero para corregir]
+    X --> R
+    W -->|Sí| Y[Mozo lleva el plato a la mesa correspondiente]
+    
+    Y --> Z[Mozo entrega el plato al cliente]
+    Z --> AA[Cliente recibe el plato y comienza a comer]
+    AA --> AB[Mozo marca en sistema: 'Entregado']
+    AB --> AC[Sistema registra tiempo real de entrega y actualiza Dashboard]
+    AC --> AD{¿Quedan más platos pendientes para esta mesa?}
+    AD -->|Sí| AE[El sistema mantiene el pedido como 'En Proceso' en Dashboard]
+    AD -->|No| AF[Sistema cambia estado del pedido a 'Completado']
+    AF --> AG[FIN: Todos los platos de la mesa servidos]
+    
+    %% Flujo para platos que quedan listos antes que otros %%
+    T --> AH{¿Hay otros platos del mismo pedido aún cocinándose?}
+    AH -->|Sí| AI[El mozo lleva el plato listo SIN esperar a los demás]
+    AI --> AB
+    AH -->|No| Y
+```
+
+---
+
+## 4. Lógica de Cola FIFO con Prioridad a Platos Listos
+
+### 4.1. ¿Cómo funciona la cola de pedidos?
+
+| Estado | Acción del Sistema |
+| :--- | :--- |
+| **Pedido llega a cocina** | Se agrega al final de la cola FIFO (primero en llegar, primero en ser preparado). |
+| **Cocinero toma un pedido** | El sistema asigna el pedido a un cocinero y lo marca como "En Preparación". |
+| **Plato listo** | El sistema elimina ese plato de la cola y notifica a sala. |
+| **Otros platos del mismo pedido siguen en cola** | El sistema mantiene el pedido como "En Proceso" en el Dashboard. |
+| **Último plato del pedido entregado** | El sistema marca el pedido como "Completado". |
+
+### 4.2. Ejemplo práctico
+
+**Mesa #5** pide:
+- Plato A (Entrada) - 8 min de preparación
+- Plato B (Principal) - 20 min de preparación
+- Plato C (Postre) - 5 min de preparación
+
+| Tiempo | Acción |
+| :--- | :--- |
+| 0 min | Pedido llega a cocina. Se agrega a la cola FIFO. |
+| 2 min | Cocinero toma el Plato C (Postre) porque es rápido. |
+| 7 min | Plato C está listo. Se sirve a la mesa #5 (aunque el Plato A y B siguen cocinándose). |
+| 8 min | Plato A está listo. Se sirve a la mesa #5. |
+| 20 min | Plato B está listo. Se sirve a la mesa #5. |
+| 20 min | El sistema marca el pedido como "Completado". |
+
+**Resultado:** El cliente recibe el postre primero, luego la entrada, y finalmente el principal. **¿Esto es aceptable?** Normalmente, el postre debería ir al final, así que la lógica debe ajustarse para que los postres tengan **menor prioridad** o se retengan hasta que los platos principales estén listos. Te propongo una mejora:
+
+### 4.3. Lógica de prioridad mejorada (con tipos de plato)
+
+| Tipo de plato | Prioridad de preparación | ¿Se sirve apenas está listo? |
+| :--- | :--- | :--- |
+| **Bebidas / Cocteles** | Alta (se preparan primero) | Sí (inmediato) |
+| **Entradas / Ensaladas** | Media-Alta | Sí (inmediato) |
+| **Platos principales (carnes, pescados, pastas)** | Media (se preparan en orden FIFO) | Sí (inmediato) |
+| **Postres** | Baja (se preparan al final, después de los principales) | No (se retienen hasta que todos los platos principales estén listos) |
+
+**Ejemplo con prioridad mejorada:**
+- Plato A (Entrada) → Se prepara y sirve inmediato.
+- Plato B (Principal) → Se prepara y sirve inmediato.
+- Plato C (Postre) → Se prepara **después** de que el Plato B esté listo, y se sirve cuando todos los platos principales estén entregados.
+
+---
+
+## 5. Dashboard en Tiempo Real (Pantalla Grande)
+
+### 5.1. Información que debe mostrar
+
+| Columna | Descripción |
+| :--- | :--- |
+| **N° de Pedido** | Número único asignado por el sistema (ej. #1023). |
+| **Mesa** | Número de mesa. |
+| **Plato** | Nombre del plato. |
+| **Tiempo en cola** | Minutos desde que llegó a cocina. |
+| **Estado** | *En cola* → *En preparación* → *Listo* → *Entregado*. |
+| **Cocinero asignado** | Nombre del cocinero que lo está preparando. |
+| **Tiempo estimado restante** | Minutos estimados para que esté listo. |
+
+### 5.2. Esquema visual del Dashboard
+
+```
++------------------------------------------------------------------+
+|  🍽️  DASHBOARD DE COCINA - RESTAURANTE "SABOR PERUANO"          |
+|  Hora: 20:15 | Pedidos activos: 12 | Mesa ocupadas: 8/15         |
++------------------------------------------------------------------+
+| #Pedido | Mesa | Plato           | Cocinero | Estado      | ⏱️  |
+|---------|------|-----------------|----------|-------------|-----|
+| #1023   | 5    | Lomo Saltado    | Carlos   | 🟢 Listo    | 0m  |
+| #1024   | 2    | Ceviche         | María    | 🟡 Prep.    | 5m  |
+| #1025   | 7    | Aji de Gallina | Carlos   | 🔴 Cola     | 8m  |
+| #1025   | 7    | Arroz con Mar. | José     | 🔴 Cola     | 8m  |
+| #1026   | 10   | Chicha Morada  | Luis     | 🟢 Listo    | 0m  |
+| #1026   | 10   | Causa Rellena  | María    | 🟡 Prep.    | 3m  |
+| #1026   | 10   | Seco de Res    | José     | 🔴 Cola     | 12m |
++------------------------------------------------------------------+
+| 🚨 ALERTAS: Stock bajo de Limón (4 unidades)                     |
+| 🔄 Pedido #1023 completado (Mesa 5 - todos los platos servidos)  |
++------------------------------------------------------------------+
+```
+
+---
+
+## 6. Flujo de Control de Calidad (por el mismo cocinero)
+
+| Paso | Responsable | Acción |
+| :--- | :--- | :--- |
+| 1 | Cocinero | Cocina el plato siguiendo la receta estándar. |
+| 2 | Cocinero | Verifica presentación (colores, emplatado). |
+| 3 | Cocinero | Verifica temperatura (caliente/frío según corresponda). |
+| 4 | Cocinero | Prueba el sabor (con cuchara de degustación). |
+| 5 | Cocinero | Si todo está bien → emplata y envía a zona de salida. |
+| 6 | Cocinero | Si algo falla → corrige (re-cocina, re-emplata, etc.). |
+| 7 | Cocinero | Marca en sistema: "Listo para servir". |
+
+**Ventajas de este modelo:**
+- **Agilidad:** No se depende de un jefe de cocina para aprobar cada plato.
+- **Responsabilidad:** El cocinero es dueño de su plato y responde por su calidad.
+- **Ahorro de personal:** No necesitas un rol exclusivo de control de calidad.
+
+---
+
+## 7. Gestión de Incidencias en Cocina (Actualizado)
+
+| Incidencia | ¿Qué hacer? | Responsable | ¿Cómo afecta la cola? |
+| :--- | :--- | :--- | :--- |
+| **Falta de stock** | 1. Sistema bloquea el plato. <br> 2. Mozo ofrece alternativas al cliente. <br> 3. Si pagó, se reembolsa o cambia. | Sistema + Mozo | Se elimina el plato de la cola. |
+| **Cocinero comete error en preparación** | 1. Detecta en control de calidad. <br> 2. Corrige el plato o prepara uno nuevo. <br> 3. Si el plato es devuelto, se descuenta como merma. | Cocinero | El plato vuelve a la cola (como nuevo pedido). |
+| **Plato se quema o se cae** | 1. Se prepara uno nuevo. <br> 2. Sistema descuenta inventario por la pérdida. | Cocinero | Se agrega un nuevo plato a la cola (con prioridad alta). |
+| **Cliente devuelve el plato** | 1. Mozo retira el plato. <br> 2. Cocinero verifica problema. <br> 3. Si es error de cocina, se prepara uno nuevo (gratis). <br> 4. Si es gusto del cliente, se cobra igual y se ofrece otro plato. | Mozo + Cocinero | Se agrega un plato nuevo (prioridad alta) si aplica. |
+| **Demora excesiva en la preparación** | 1. Sistema alerta en Dashboard (si pasa > 20 min). <br> 2. Cocinero jefe reasigna personal. <br> 3. Mozo ofrece disculpa al cliente y un detalle. | Sistema + Jefe de cocina + Mozo | El plato mantiene su posición en la cola. |
+| **Plato entregado a mesa equivocada** | 1. Mozo retira el plato de la mesa incorrecta. <br> 2. Lo lleva a la mesa correcta. <br> 3. Si el cliente ya tocó el plato, se prepara uno nuevo. | Mozo | Se agrega un nuevo plato (prioridad alta). |
+| **Cocinero se enferma o se va** | 1. Jefe de cocina reasigna los pedidos del cocinero a otros. <br> 2. Sistema ajusta tiempos estimados. | Jefe de cocina | Los pedidos del cocinero se mueven a otros cocineros (mantienen orden FIFO). |
+
+---
+
+## 8. Integración con Sala (Comunicación Mozo-Cocina)
+
+| ¿Qué comunica el sistema? | ¿A quién? | ¿Cómo? | ¿Qué ve el mozo? |
+| :--- | :--- | :--- | :--- |
+| **Pedido confirmado** | Cocina | Dashboard + Ticket | - |
+| **Plato en preparación** | Mozo | App de mozo | *"Mesa #5 - Lomo Saltado (15 min)"* |
+| **Plato listo** | Mozo | App + Notificación push | *"Mesa #5 - Lomo Saltado LISTO"* |
+| **Plato entregado** | Sistema | Dashboard (mozo marca en app) | - |
+| **Plato devuelto** | Cocina + Mozo | App + Dashboard | *"Mesa #5 - Lomo Saltado devuelto"* |
+| **Alerta de demora** | Mozo | App | *"Mesa #5 - Lomo Saltado (demora +5 min)"* |
+| **Pedido completado** | Sistema | App + Dashboard | *"Mesa #5 - Pedido completado"* |
+
+---
+
+## 9. Indicadores Clave de Desempeño (KPIs) para Cocina
+
+| KPI | ¿Qué mide? | Meta | ¿Cómo se calcula? |
+| :--- | :--- | :--- | :--- |
+| **Tiempo promedio de preparación** | Tiempo desde que llega a cocina hasta que está listo. | < 15 min (principales) | Suma de tiempos / N° de platos |
+| **Tasa de devolución** | % de platos devueltos por clientes. | < 3% | Platos devueltos / Total platos servidos |
+| **Merma** | % de ingredientes desperdiciados. | < 5% | (Inventario inicial - Inventario final) / Ventas |
+| **Tiempo de espera del cliente** | Tiempo desde que pide hasta que recibe el **primer** plato. | < 10 min | Hora entrega - Hora pedido |
+| **Precisión de la orden** | % de pedidos entregados sin errores. | > 98% | Pedidos correctos / Total pedidos |
+| **Tiempo total de pedido** | Tiempo desde que pide hasta que recibe el **último** plato. | < 30 min | Hora último plato - Hora pedido |
+| **Uso de cocineros** | % de tiempo que los cocineros están activos. | 75-85% | Tiempo activo / Jornada laboral |
+
+---
+
+## 10. Resumen del Flujo (Versión Simplificada con tiempos)
+
+| Paso | Responsable | Tiempo estimado |
+| :--- | :--- | :--- |
+| 1. Pedido llega a cocina | Sistema | Instantáneo |
+| 2. Verificar stock | Sistema | 1 seg |
+| 3. Descontar inventario | Sistema | 1 seg |
+| 4. Asignar a cola FIFO | Sistema | 1 seg |
+| 5. Mostrar en Dashboard | Sistema | 1 seg |
+| 6. Cocinero toma pedido | Cocinero | 30 seg - 2 min |
+| 7. Preparar plato | Cocinero | 5-20 min (según tipo) |
+| 8. Control de calidad | Cocinero | 30 seg |
+| 9. Emplatar y colocar en zona de salida | Cocinero | 1-2 min |
+| 10. Notificar a mozo | Sistema | 1 seg |
+| 11. Mostrar en Dashboard "Listo" | Sistema | 1 seg |
+| 12. Mozo recoge y entrega | Mozo | 2-5 min |
+| 13. Marcar como entregado | Mozo | 10 seg |
+| 14. Actualizar Dashboard | Sistema | 1 seg |
+| 15. Si hay más platos, repetir desde paso 6 | - | - |
+| 16. Si es el último plato, marcar pedido completado | Sistema | 1 seg |
+
+---
+
+## 11. Preguntas para cerrar este proceso y validar
+
+Antes de pasar al **PROCESO 3**, confírmame:
+
+1. **¿Los postres deben servirse al final siempre?** O, como dijiste "los platos se llevan según salen", ¿un postre que se prepara rápido también se sirve antes que un plato principal? (Te recomiendo que los postres se retengan hasta que los platos principales estén listos, pero tú decides).
+
+2. **¿Cómo manejas las bebidas?** Normalmente se sirven primero (apenas estén listas). ¿Confirmas?
+
+3. **¿Qué pasa si un cliente pide un plato que toma 25 min y otro que toma 5 min?** ¿El mozo lleva el de 5 min primero y el cliente espera 20 min más por el otro, o se retiene el rápido para que lleguen juntos? (Según tu respuesta "los lleva según salen", el rápido se sirve primero).
+
+4. **El Dashboard, ¿debe tener un sonido/alarma cuando un plato está listo?** Para que el mozo sepa que tiene que ir a recogerlo.
+
+---

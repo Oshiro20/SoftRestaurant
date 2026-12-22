@@ -1,0 +1,159 @@
+# PROCESO 1: FLUJO DE INGRESO Y TOMA DE PEDIDO (VERSIÓN COMPLETA)
+
+## 1. Escenarios de entrada
+
+| Escenario | ¿Cómo ingresa? | ¿Quién gestiona? |
+| :--- | :--- | :--- |
+| **A - Cliente con QR** | Escanea el código de la mesa con su celular. | Cliente (autogestión) |
+| **B - Cliente sin QR** | No escanea (o no puede). Espera que el mozo lo atienda. | Mozo (gestión tradicional) |
+
+---
+
+## 2. Diagrama de Flujo (Versión Completa con ambas vías)
+
+```mermaid
+graph TD
+    A[Cliente llega al restaurante] --> B[Se sienta en una mesa]
+    B --> C{¿Escanea el QR de la mesa?}
+    
+    %% VÍA 1: CON QR %%
+    C -->|SÍ| D[Sistema detecta N° de mesa automáticamente]
+    D --> E[Sistema verifica: ¿Mesa está LIBRE?]
+    E -->|SÍ, libre| F[Cliente registra: Nombre y Celular]
+    F --> G[Cliente visualiza la carta digital y agrega productos]
+    G --> H[Cliente confirma pedido]
+    H --> I{¿Desea pagar ahora o después?}
+    I -->|Pagar ahora| J[Selecciona método de pago: Yape/Plin/Efectivo]
+    I -->|Pagar después| K[Pedido queda como 'Pendiente de pago']
+    K --> L[Sistema cambia mesa a OCUPADA automáticamente]
+    L --> M[Pedido va a cocina]
+    
+    J --> N{¿Método de pago?}
+    N -->|Yape/Plin| O[Sistema muestra QR o número de cuenta]
+    O --> P[Cliente realiza transferencia]
+    P --> Q[Sistema valida el pago]
+    Q -->|Correcto| R[Sistema cambia mesa a OCUPADA]
+    R --> S[Genera Boleta Electrónica en PDF]
+    S --> T[Envía boleta por WhatsApp y/o Correo]
+    T --> M
+    
+    N -->|Efectivo| U[Notificación al mozo: Mesa X desea pagar en efectivo]
+    U --> V[Mozo se acerca y cobra]
+    V --> W[Mozo confirma pago en sistema]
+    W --> R
+    R --> S
+    
+    E -->|NO, mesa ocupada| X[Mensaje en pantalla: 'Mesa ocupada, por favor espera al mozo']
+    X --> Y[Mozo se acerca a validar]
+    Y --> Z{¿Realmente está ocupada?}
+    Z -->|Sí| AA[Mozo atiende al cliente de esa mesa o reubica al nuevo]
+    Z -->|No, error del sistema| AB[Mozo libera la mesa manualmente desde su dispositivo]
+    AB --> F
+    
+    %% VÍA 2: SIN QR %%
+    C -->|NO| AC[Cliente espera al mozo]
+    AC --> AD[Mozo se acerca a la mesa]
+    AD --> AE[Mozo toma el pedido manualmente en su libreta o POS]
+    AE --> AF[Mozo ingresa el pedido en el sistema]
+    AF --> AG[Mozo asigna el N° de mesa manualmente en el POS]
+    AG --> AH[Sistema verifica: ¿Mesa está LIBRE?]
+    AH -->|SÍ| AI[Mozo cambia estado de mesa a OCUPADA manualmente]
+    AI --> AJ{¿Cliente quiere pagar ahora?}
+    AJ -->|Sí| AK[Mozo procesa el pago en el POS: Efectivo/Tarjeta/Yape/Plin]
+    AK --> AL[Sistema genera boleta y envía al cliente si tiene datos]
+    AL --> M
+    
+    AH -->|NO| AM[Mozo le dice al cliente: 'Lo siento, esta mesa está ocupada']
+    AM --> AN[Mozo reubica al cliente en otra mesa libre]
+    AN --> AE
+    
+    AJ -->|No, paga después| AO[Mozo marca pedido como 'Pendiente de pago']
+    AO --> M
+    
+    %% FLUJO POST-PEDIDO %%
+    M --> AP[Cocina recibe el pedido]
+    AP --> AQ[Cocina prepara los platos]
+    AQ --> AR[Mozo entrega los platos al cliente]
+    AR --> AS[Cliente come y disfruta]
+    AS --> AT[Cliente termina de comer]
+    AT --> AU{¿Pagó antes o después?}
+    AU -->|Pagó antes| AV[Cliente se retira libremente]
+    AU -->|Paga después| AW[Cliente solicita la cuenta al mozo]
+    AW --> AX[Mozo genera cuenta en el POS]
+    AX --> AY[Cliente paga: Efectivo/Tarjeta/Yape/Plin]
+    AY --> AZ[Sistema genera boleta y envía al cliente]
+    AZ --> AV
+    
+    AV --> BA[Mozo o sistema detecta que la mesa quedó libre]
+    BA --> BB[Sistema cambia estado de mesa a LIBRE]
+    BB --> BC[FIN: Mesa disponible para nuevo cliente]
+```
+
+---
+
+## 3. Tabla comparativa: Con QR vs. Sin QR
+
+| Paso | Con QR (Autogestión) | Sin QR (Con Mozo) |
+| :--- | :--- | :--- |
+| **Identificación de mesa** | Automática (cada QR es único). | Manual (el mozo ingresa el N° de mesa en el POS). |
+| **Registro del cliente** | El cliente ingresa su nombre y celular. | El mozo pregunta los datos y los ingresa (o los omite si el cliente no quiere). |
+| **Visualización de carta** | Digital (interactiva con fotos, precios, disponibilidad). | Física (carta impresa) o el mozo explica los platos del día. |
+| **Toma de pedido** | Cliente selecciona y confirma solo. | Mozo escribe o tipea el pedido. |
+| **Validación de mesa ocupada** | Sistema valida automáticamente al confirmar pedido. | El mozo valida visualmente y cambia el estado manualmente. |
+| **Pago adelantado** | Cliente paga por su celular (Yape/Plin) o pide efectivo al mozo. | Mozo procesa el pago en el POS. |
+| **Pago diferido** | Cliente selecciona "Pagar después". | Cliente le dice al mozo "Pago al final". |
+| **Boleta electrónica** | Se envía automáticamente al correo/WhatsApp registrado. | El mozo pide el correo o número de WhatsApp (o se omite). |
+| **Liberación de mesa** | Sistema o mozo (según flujo definido). | Mozo (siempre manual). |
+
+---
+
+## 4. Casos especiales para "Sin QR" que debes considerar
+
+| Caso | Solución propuesta |
+| :--- | :--- |
+| **Cliente no tiene celular** | El mozo toma el pedido manualmente y registra al cliente como "Anónimo" (sin datos). La boleta se imprime en físico. |
+| **Cliente tiene celular pero no datos móviles** | El mozo ofrece la carta física, pero puede pedirle que se conecte al WiFi del restaurante para usar el QR (si el restaurante ofrece WiFi). |
+| **Cliente prefiere la atención tradicional por costumbre** | El mozo lo atiende con normalidad, sin presionarlo a usar el QR. |
+| **El QR está dañado o no funciona** | El mozo debe tener un **QR genérico** (de respaldo) que asigne una mesa manualmente, o simplemente tomar el pedido en el POS. |
+| **Cliente quiere pagar con tarjeta de crédito/débito** | En el flujo sin QR, el mozo debe tener un **POS bancario** (pinpad) para pasar la tarjeta. En el flujo con QR, el cliente solo puede pagar con Yape/Plin/Efectivo (a menos que integres una pasarela como Culqi o Niubiz que permita pago con tarjeta desde el celular). |
+
+---
+
+## 5. ¿Cómo se sincroniza el estado de la mesa en ambos flujos?
+
+Aquí está la clave para que **no haya conflictos** entre clientes con QR y clientes sin QR:
+
+| Acción | Sistema | Mozo |
+| :--- | :--- | :--- |
+| **Cliente escanea QR** | El sistema **reserva** la mesa (la pone en estado *"Pre-ocupada"*). | El mozo recibe una alerta: *"Mesa #X escaneada por cliente"*. |
+| **Cliente confirma pedido por QR** | El sistema cambia la mesa a *"OCUPADA"* definitivamente. | El mozo ve en su pantalla que la mesa ya está ocupada. |
+| **Cliente sin QR llega** | - | El mozo **valida visualmente** que la mesa esté libre. Si ve gente, no la asigna. |
+| **Mozo asigna una mesa manualmente** | El sistema cambia la mesa a *"OCUPADA"* y bloquea el QR de esa mesa (si alguien lo escanea, le dice "Mesa ocupada"). | El mozo confirma que la mesa está realmente libre antes de asignarla. |
+
+---
+
+## 6. Actualización de estados de la mesa (versión final)
+
+| Estado | Descripción | ¿Cuándo ocurre? | ¿Quién lo cambia? |
+| :--- | :--- | :--- | :--- |
+| **LIBRE** | Mesa disponible. | - | - |
+| **PRE-OCUPADA** | Mesa escaneada por QR, pero aún no se confirma pedido. | Cliente escanea QR. | Sistema (automático). |
+| **OCUPADA** | Mesa con clientes sentados y pedido confirmado. | Cliente confirma pedido (QR) o mozo asigna manualmente. | Sistema o Mozo. |
+| **PENDIENTE DE PAGO** | Cliente ya comió, pero no ha pagado. | Mozo marca pedido como "Entregado" y cliente pidió pagar después. | Mozo. |
+| **MANTENIMIENTO** | Mesa fuera de servicio. | Mesa roja, sucia, o en reparación. | Mozo. |
+
+---
+
+## 7. Resumen de responsabilidades (Con QR vs. Sin QR)
+
+| Responsabilidad | Con QR | Sin QR |
+| :--- | :--- | :--- |
+| **Tomar el pedido** | Cliente | Mozo |
+| **Registrar datos del cliente** | Cliente (obligatorio) | Mozo (opcional) |
+| **Validar mesa libre** | Sistema | Mozo |
+| **Cobrar** | Sistema (Yape/Plin) o Mozo (Efectivo) | Mozo (siempre) |
+| **Generar boleta** | Sistema (automático) | Sistema (después de que el mozo cobra) |
+| **Liberar mesa** | Sistema (por tiempo) o Mozo | Mozo (siempre) |
+| **Resolver incidencias** | Mozo (si el sistema falla) | Mozo |
+
+---

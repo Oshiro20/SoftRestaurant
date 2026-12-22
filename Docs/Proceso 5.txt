@@ -1,0 +1,551 @@
+¡Perfecto! Con tus respuestas, el **Proceso 5** queda completamente definido y optimizado. Ahora integraremos todas tus decisiones: **sugerencia automática de compras**, **modificación de recetas**, **registro de ingredientes por unidad de medida**, y **registro manual de mermas**.
+
+Aquí te presento el **PROCESO 5: GESTIÓN DE PROVEEDORES, COMPRAS E INVENTARIO (VERSIÓN FINAL Y COMPLETA)** :
+
+---
+
+# PROCESO 5: GESTIÓN DE PROVEEDORES, COMPRAS E INVENTARIO (VERSIÓN FINAL)
+
+## 1. Objetivo del Proceso
+Gestionar la relación con proveedores, controlar las compras de insumos, mantener inventarios óptimos mediante el **desconto automático por recetas estándar**, **sugerir compras basadas en consumo histórico**, **permitir modificación de recetas**, **registrar ingredientes por unidad de medida**, y **gestionar mermas manualmente**.
+
+---
+
+## 2. Principios Operativos Clave
+
+| Principio | Descripción |
+| :--- | :--- |
+| **Receta estándar** | Cada plato tiene una receta con ingredientes y cantidades exactas (gramos, kg, litros, unidades). |
+| **Desconto automático** | Al vender un plato, el sistema descuenta automáticamente los ingredientes del inventario. |
+| **Sugerencia de compra** | El sistema sugiere compras basadas en stock mínimo, consumo histórico y tendencia de ventas. |
+| **Modificación de recetas** | Los administradores pueden modificar recetas en cualquier momento (cambios de proveedor, ajustes de cantidad). |
+| **Registro de mermas** | Los cocineros o encargados pueden registrar mermas manualmente (quemado, caída, vencimiento). |
+| **Unidades de medida** | Cada ingrediente se registra con su unidad de medida específica (g, kg, L, mL, unidades, etc.). |
+
+---
+
+## 3. Diagrama de Flujo (Completo)
+
+```mermaid
+graph TD
+    %% REGISTRO DE RECETAS %%
+    A[Administrador registra recetas en el sistema] --> B[Define ingredientes y cantidades]
+    B --> C[Define unidad de medida de cada ingrediente]
+    C --> D[Define stock mínimo de cada ingrediente]
+    D --> E[Receta guardada en el sistema]
+    
+    %% PROCESO DE VENTA Y DESCONTO %%
+    F[Cliente pide plato] --> G[Sistema busca la receta del plato]
+    G --> H[Sistema verifica stock de CADA ingrediente]
+    H --> I{¿Hay stock suficiente para TODOS los ingredientes?}
+    I -->|SÍ| J[Sistema descuenta los ingredientes automáticamente]
+    I -->|NO| K[Sistema identifica qué ingrediente falta]
+    K --> L[Sistema rechaza el plato y notifica a Sala]
+    L --> M[Mozo informa al cliente: 'No tenemos ese plato porque falta X ingrediente']
+    M --> N[Cliente elige otro plato o cancela]
+    N --> F
+    
+    J --> O[Sistema actualiza inventario]
+    O --> P[Plato se prepara normalmente]
+    P --> Q[Plato entregado al cliente]
+    
+    %% REGISTRO DE MERMAS %%
+    R[Ocurre merma en cocina] --> S[Cocinero o encargado registra merma manualmente]
+    S --> T[Sistema descuenta ingredientes del inventario]
+    T --> U[Sistema registra la merma en el reporte de mermas]
+    U --> V[Sistema actualiza inventario]
+    
+    %% SUGERENCIA DE COMPRAS %%
+    O --> W[Sistema monitorea inventario continuamente]
+    V --> W
+    W --> X{¿Stock mínimo alcanzado?}
+    X -->|Sí| Y[Sistema genera sugerencia de compra]
+    X -->|No| Z[Sistema sigue monitoreando]
+    
+    Y --> AA[Sistema analiza consumo histórico de los últimos 7/15/30 días]
+    AA --> AB[Sistema calcula cantidad sugerida a comprar]
+    AB --> AC[Sistema muestra sugerencia de compra al administrador]
+    AC --> AD[Sistema sugiere proveedores para el ingrediente]
+    AD --> AE{¿Administrador acepta sugerencia?}
+    AE -->|Sí| AF[Administrador genera orden de compra]
+    AE -->|No| AG[Administrador ajusta cantidad manualmente]
+    AG --> AF
+    
+    AF --> AH[Orden de compra enviada al proveedor]
+    AH --> AI[Proveedor confirma pedido]
+    AI --> AJ{¿Confirma?}
+    AJ -->|Sí| AK[Proveedor prepara y entrega pedido]
+    AJ -->|No| AL[Administrador busca otro proveedor]
+    AL --> AF
+    
+    AK --> AM[Encargado de almacén recibe pedido]
+    AM --> AN[Verifica cantidad y calidad]
+    AN --> AO{¿Todo correcto?}
+    AO -->|Sí| AP[Ingresa productos al inventario]
+    AO -->|No| AQ[Rechaza o devuelve productos]
+    AQ --> AR[Proveedor corrige o reemplaza]
+    AR --> AK
+    
+    AP --> AS[Sistema actualiza inventario]
+    AS --> AT[Registra costo de compra]
+    AT --> AU[Registra factura en cuentas por pagar]
+    AU --> AV[Programa pago según condiciones]
+    AV --> AW[Realiza pago al proveedor]
+    AW --> AX[Registra pago en sistema]
+    
+    %% EVALUACIÓN DE PROVEEDORES %%
+    AX --> AY[Sistema evalúa desempeño del proveedor]
+    AY --> AZ{¿Cumple estándares?}
+    AZ -->|Sí| BA[Proveedor calificado como 'Confiable']
+    AZ -->|No| BB[Proveedor calificado como 'Riesgo']
+    BB --> BC[Administrador busca alternativas]
+    
+    %% MODIFICACIÓN DE RECETAS %%
+    BD[Administrador o cocinero necesita modificar receta] --> BE[Sistema permite editar receta]
+    BE --> BF[Modifica ingredientes, cantidades o unidades]
+    BF --> BG[Sistema valida que los cambios sean coherentes]
+    BG --> BH{¿Cambios válidos?}
+    BH -->|Sí| BI[Receta actualizada en el sistema]
+    BH -->|No| BJ[Se notifica el error y se solicita corrección]
+    BJ --> BE
+    BI --> BK[Sistema recalcula costo de producción]
+    BK --> BL[Sistema recalcula margen de ganancia]
+    BL --> BM[Receta actualizada]
+```
+
+---
+
+## 4. Detalle de Actividades y Responsables
+
+| N° | Actividad | Responsable | Herramienta / Sistema |
+| :--- | :--- | :--- | :--- |
+| **REGISTRO DE RECETAS** |
+| 1 | Registrar recetas en el sistema | Administrador / Cocinero | Módulo de recetas |
+| 2 | Definir ingredientes y cantidades | Administrador / Cocinero | Módulo de recetas |
+| 3 | Definir unidad de medida de cada ingrediente | Administrador / Cocinero | Módulo de recetas |
+| 4 | Definir stock mínimo de cada ingrediente | Administrador | Módulo de recetas |
+| **VENTA Y DESCONTO** |
+| 5 | Verificar stock de ingredientes | Sistema | Automático |
+| 6 | Descontar ingredientes automáticamente | Sistema | Automático |
+| 7 | Actualizar inventario | Sistema | Automático |
+| 8 | Notificar falta de stock | Sistema | Dashboard / App |
+| **REGISTRO DE MERMAS** |
+| 9 | Registrar merma manualmente | Cocinero / Encargado | Botón en sistema / App |
+| 10 | Descontar ingredientes por merma | Sistema | Automático |
+| 11 | Registrar merma en reporte | Sistema | Automático |
+| **SUGERENCIA DE COMPRAS** |
+| 12 | Monitorear inventario continuamente | Sistema | Automático |
+| 13 | Analizar consumo histórico | Sistema | Automático |
+| 14 | Calcular cantidad sugerida a comprar | Sistema | Automático |
+| 15 | Mostrar sugerencia de compra al administrador | Sistema | Dashboard / Notificación |
+| 16 | Sugerir proveedores para el ingrediente | Sistema | Base de datos de proveedores |
+| 17 | Aceptar o ajustar sugerencia de compra | Administrador | Módulo de compras |
+| **COMPRAS** |
+| 18 | Generar orden de compra | Administrador | Sistema / Formulario |
+| 19 | Enviar orden al proveedor | Administrador | Correo / WhatsApp / Teléfono |
+| 20 | Recibir y verificar pedido | Encargado de almacén | Lista de verificación |
+| 21 | Ingresar productos al inventario | Encargado de almacén | Sistema / POS |
+| 22 | Registrar costo de compra | Administrador | Sistema |
+| 23 | Registrar factura en cuentas por pagar | Administrador | Sistema |
+| 24 | Programar pago | Administrador | Sistema / Calendario |
+| 25 | Realizar pago | Administrador | Transferencia / Efectivo / Cheque |
+| 26 | Registrar pago en sistema | Administrador | Sistema |
+| **EVALUACIÓN DE PROVEEDORES** |
+| 27 | Evaluar desempeño del proveedor | Sistema / Administrador | Sistema de evaluación |
+| 28 | Calificar proveedor | Administrador | Sistema |
+| **MODIFICACIÓN DE RECETAS** |
+| 29 | Modificar receta | Administrador / Cocinero | Módulo de recetas |
+| 30 | Validar cambios | Sistema | Automático |
+| 31 | Recalcular costo y margen | Sistema | Automático |
+
+---
+
+## 5. Registro de Ingredientes y Unidades de Medida
+
+### 5.1. Catálogo de unidades de medida
+
+| Unidad | Abreviatura | Uso | Ejemplo |
+| :--- | :--- | :--- | :--- |
+| **Gramos** | g | Ingredientes sólidos pequeños | Lomo, papa, cebolla |
+| **Kilogramos** | kg | Ingredientes sólidos grandes | Carnes, verduras |
+| **Mililitros** | ml | Líquidos pequeños | Aceite, sillao, limón |
+| **Litros** | L | Líquidos grandes | Agua, leche, aceite |
+| **Unidades** | unid | Productos contables | Huevos, limones, aguacates |
+| **Cucharaditas** | cdta | Especias y condimentos | Sal, pimienta, comino |
+| **Cucharadas** | cda | Condimentos | Azúcar, harina |
+
+### 5.2. Ficha de ingrediente
+
+```
++------------------------------------------------------------+
+|  FICHA DE INGREDIENTE                                      |
++------------------------------------------------------------+
+| Código: ING-001                                            |
+| Nombre: Lomo de res                                        |
+| Categoría: Carnes                                          |
+| Unidad de medida: g                                        |
+| Stock actual: 4,400 g                                      |
+| Stock mínimo: 1,000 g                                      |
+| Stock máximo: 8,000 g                                      |
+| Costo unitario: S/ 0.50 por 100 g                         |
+| Proveedor preferente: Carnes El Buen Sabor                |
+| Ubicación en almacén: Refrigerador 1 - Estante A          |
+| Vida útil: 3 días (refrigerado)                            |
++------------------------------------------------------------+
+```
+
+### 5.3. Ejemplo de receta estándar con unidades
+
+| Plato | Ingrediente | Cantidad | Unidad | Costo unitario | Costo total |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lomo Saltado** | Lomo de res | 200 | g | S/ 0.50 | S/ 1.00 |
+| | Papa | 150 | g | S/ 0.20 | S/ 0.30 |
+| | Cebolla | 50 | g | S/ 0.10 | S/ 0.10 |
+| | Ajo | 5 | g | S/ 0.05 | S/ 0.05 |
+| | Pimiento | 30 | g | S/ 0.15 | S/ 0.15 |
+| | Aceite | 20 | ml | S/ 0.20 | S/ 0.20 |
+| | Sillao | 10 | ml | S/ 0.10 | S/ 0.10 |
+| | Sal | 5 | g | S/ 0.02 | S/ 0.02 |
+| | Pimienta | 2 | g | S/ 0.03 | S/ 0.03 |
+| | **TOTAL** | - | - | - | **S/ 1.95** |
+
+---
+
+## 6. Sugerencia Automática de Compras
+
+### 6.1. Algoritmo de sugerencia de compras
+
+```mermaid
+graph TD
+    A[Sistema detecta stock mínimo] --> B[Analiza consumo histórico]
+    B --> C[Calcula consumo diario promedio]
+    C --> D[Identifica tendencia: ¿ventas en aumento o decrecimiento?]
+    D --> E[Calcula cantidad a comprar]
+    E --> F[Considera tiempo de entrega del proveedor]
+    F --> G[Agrega stock de seguridad]
+    G --> H[Genera sugerencia de compra]
+    H --> I[Presenta sugerencia al administrador]
+```
+
+### 6.2. Ejemplo de sugerencia de compra
+
+```
+📊 SUGERENCIA DE COMPRA AUTOMÁTICA
+Fecha: 15/01/2026
+Hora: 08:30 AM
+
+INGREDIENTE: Lomo de res (Código: ING-001)
+Stock actual: 1,200 g
+Stock mínimo: 1,000 g
+Consumo diario promedio (últimos 7 días): 3,500 g
+Consumo diario promedio (últimos 15 días): 3,200 g
+Consumo diario promedio (últimos 30 días): 3,000 g
+
+TENDENCIA: 📈 Aumento del 16% (consumo mayor en últimos 7 días)
+
+TIEMPO DE ENTREGA DEL PROVEEDOR: 2 días
+STOCK DE SEGURIDAD: 500 g (para imprevistos)
+
+CÁLCULO:
+- Consumo para 7 días: 3,500 g × 7 = 24,500 g
+- Stock actual: 1,200 g
+- Necesidad real: 24,500 g - 1,200 g = 23,300 g
+- + Stock de seguridad: 23,300 g + 500 g = 23,800 g
+
+CANTIDAD SUGERIDA A COMPRAR: 24,000 g (24 kg)
+
+PROVEEDORES SUGERIDOS:
+1. Carnes El Buen Sabor - S/ 25.00/kg (Calificación: ⭐⭐⭐⭐⭐)
+2. Distribuidora San Martín - S/ 27.00/kg (Calificación: ⭐⭐⭐⭐)
+3. Carnes Premium - S/ 24.50/kg (Calificación: ⭐⭐⭐)
+
+COSTO ESTIMADO DE COMPRA:
+- Proveedor 1: 24 kg × S/ 25.00 = S/ 600.00
+- Proveedor 2: 24 kg × S/ 27.00 = S/ 648.00
+- Proveedor 3: 24 kg × S/ 24.50 = S/ 588.00
+
+RECOMENDACIÓN: Carnes Premium (mejor precio) ✅
+
+¿Desea generar orden de compra?
+[SI] [NO] [AJUSTAR CANTIDAD]
+```
+
+### 6.3. Consumo histórico (dashboard visual)
+
+```
++------------------------------------------------------------------+
+|  📈 CONSUMO HISTÓRICO - LOMO DE RES (últimos 30 días)           |
++------------------------------------------------------------------+
+| Día  | Cantidad usada (g) | Ventas de Lomo Saltado               |
+|------|-------------------|---------------------------------------|
+| 01   | 2,800             | ████████████ 14                       |
+| 02   | 3,200             | ██████████████ 16                     |
+| 03   | 2,600             | ████████████ 13                       |
+| 04   | 3,800             | ██████████████████ 19                 |
+| 05   | 4,000             | ████████████████████ 20               |
+| 06   | 3,400             | ████████████████ 17                   |
+| 07   | 3,600             | ████████████████ 18                   |
+| 08   | 2,900             | ██████████████ 14.5                   |
+| ...  | ...               | ...                                   |
+| 30   | 3,500             | ████████████████ 17.5                 |
++------------------------------------------------------------------+
+| PROMEDIO DIARIO: 3,200 g (16 platos)                             |
+| TOTAL MENSUAL: 96,000 g (480 platos)                             |
+| PROYECCIÓN PRÓXIMOS 7 DÍAS: 24,500 g (122 platos)               |
++------------------------------------------------------------------+
+```
+
+---
+
+## 7. Modificación de Recetas
+
+### 7.1. Flujo de modificación de recetas
+
+```mermaid
+graph TD
+    A[Administrador o cocinero necesita modificar receta] --> B[Ingresa al módulo de recetas]
+    B --> C[Busca la receta a modificar]
+    C --> D[Selecciona 'Editar receta']
+    D --> E[Modifica ingredientes, cantidades o unidades]
+    E --> F[Sistema valida los cambios]
+    F --> G{¿Cambios válidos?}
+    G -->|Sí| H[Sistema guarda la nueva versión de la receta]
+    G -->|No| I[Sistema muestra error y solicita corrección]
+    I --> E
+    H --> J[Sistema recalcula el costo de producción]
+    J --> K[Sistema recalcula el margen de ganancia]
+    K --> L[Sistema registra el historial de cambios]
+    L --> M[Receta actualizada y aprobada]
+```
+
+### 7.2. Historial de cambios de recetas
+
+| Fecha | Plato | Ingrediente | Cambio anterior | Nuevo cambio | Motivo | Responsable |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 10/01/2026 | Lomo Saltado | Lomo de res | 200 g | 180 g | Reducir costo | Carlos (Administrador) |
+| 12/01/2026 | Ceviche | Limón | 100 ml | 120 ml | Mejorar sabor | María (Cocinera) |
+| 15/01/2026 | Chicha Morada | Azúcar | 30 g | 25 g | Reducir dulzor | Luis (Cocinero) |
+
+### 7.3. Validación de cambios
+
+Cuando se modifica una receta, el sistema **valida automáticamente**:
+
+| Validación | ¿Qué verifica? | Mensaje de error |
+| :--- | :--- | :--- |
+| **Cantidad > 0** | Que la cantidad sea mayor a 0. | "La cantidad debe ser mayor a 0." |
+| **Unidad de medida válida** | Que la unidad esté en el catálogo. | "Unidad de medida no válida." |
+| **Stock suficiente** | Si el nuevo ingrediente tiene stock. | "No hay suficiente stock de X ingrediente." |
+| **Costo coherente** | Que el costo no sea negativo. | "El costo no puede ser negativo." |
+
+---
+
+## 8. Registro de Mermas (Manual)
+
+### 8.1. Flujo de registro de mermas
+
+```mermaid
+graph TD
+    A[Ocurre una merma en cocina] --> B[Cocinero o encargado abre el sistema]
+    B --> C[Selecciona 'Registrar Merma']
+    C --> D[Selecciona el ingrediente afectado]
+    D --> E[Ingresa la cantidad perdida]
+    E --> F[Selecciona la causa de la merma]
+    F --> G[Agrega comentarios adicionales (opcional)]
+    G --> H[Confirma el registro]
+    H --> I[Sistema descuenta el ingrediente del inventario]
+    I --> J[Sistema registra la merma en el reporte]
+    J --> K[Sistema actualiza el inventario]
+    K --> L[Merma registrada exitosamente]
+```
+
+### 8.2. Formulario de registro de mermas
+
+```
++------------------------------------------------------------+
+|  🗑️ REGISTRO DE MERMA                                      |
++------------------------------------------------------------+
+| Fecha: 15/01/2026                                           |
+| Hora: 14:30                                                |
+| Responsable: Carlos (Cocinero)                             |
++------------------------------------------------------------+
+| Ingrediente: [Lomo de res]                                  |
+| Cantidad perdida: [500] g                                  |
+| Unidad: [g]                                                |
+| Causa:                                                      |
+| [x] Se quemó                                               |
+| [ ] Se cayó                                                |
+| [ ] Se venció                                              |
+| [ ] Se contaminó                                           |
+| [ ] Error en preparación                                   |
+| [ ] Otro: _________________                                |
++------------------------------------------------------------+
+| Comentarios:                                                |
+| "Se quemó el lomo al dejar la plancha demasiado tiempo."   |
++------------------------------------------------------------+
+| [REGISTRAR MERMA]  [CANCELAR]                              |
++------------------------------------------------------------+
+```
+
+### 8.3. Causas de merma (catálogo)
+
+| Código | Causa | Descripción |
+| :--- | :--- | :--- |
+| M-01 | Se quemó | El plato se quemó durante la preparación. |
+| M-02 | Se cayó | El plato o ingrediente se cayó al piso. |
+| M-03 | Se venció | El ingrediente caducó antes de usarse. |
+| M-04 | Se contaminó | El ingrediente se contaminó (moho, bacterias). |
+| M-05 | Error en preparación | Error del cocinero al preparar (ej. demasiada sal). |
+| M-06 | Cliente devolvió | El cliente devolvió el plato y no se pudo reutilizar. |
+| M-07 | Pérdida en proceso | Pérdida normal durante el proceso (ej. pelar verduras). |
+| M-08 | Otro | Cualquier otra causa. |
+
+### 8.4. Reporte de mermas
+
+```
++------------------------------------------------------------------+
+|  📋 REPORTE DE MERMAS - MES ENERO 2026                         |
++------------------------------------------------------------------+
+| FECHA  | INGREDIENTE | CANTIDAD | UNIDAD | CAUSA | COMENTARIOS |
+|--------|-------------|----------|--------|-------|-------------|
+| 05/01  | Papa        | 1,000    | g      | M-03  | Se venció   |
+| 08/01  | Pescado     | 500      | g      | M-01  | Se quemó    |
+| 10/01  | Limón       | 300      | g      | M-07  | Pérdida en proceso |
+| 12/01  | Lomo        | 500      | g      | M-01  | Se quemó    |
+| 15/01  | Papa        | 800      | g      | M-02  | Se cayó al piso |
+|--------|-------------|----------|--------|-------|-------------|
+| TOTAL  | -           | 3,100    | -      | -     | -           |
++------------------------------------------------------------------+
+| COSTO TOTAL DE MERMAS: S/ 155.00 (3,100 g × S/ 0.05/g)         |
+| % DE MERMA SOBRE VENTAS: 3.5% (Meta < 5%) ✅                    |
++------------------------------------------------------------------+
+```
+
+---
+
+## 9. Gestión de Proveedores (Actualizado)
+
+### 9.1. Catálogo de proveedores por categoría
+
+| Categoría | Proveedor | Contacto | Calificación | Condiciones de pago |
+| :--- | :--- | :--- | :--- | :--- |
+| **Carnes** | Carnes El Buen Sabor | Juan Pérez (987-654-321) | ⭐⭐⭐⭐⭐ | Contado (10% descuento) |
+| | Carnes Premium | Luis Gómez (987-123-456) | ⭐⭐⭐⭐ | 15 días |
+| **Pescados** | Pescados del Perú | María Sánchez (987-789-123) | ⭐⭐⭐⭐ | Contado |
+| **Verduras** | Distribuidora La Nueva | Carlos Torres (987-456-789) | ⭐⭐⭐⭐ | 30 días |
+| | Agroexport S.A. | Ana Díaz (987-321-654) | ⭐⭐⭐ | Contado |
+| **Lácteos** | Lácteos El Paraíso | José Ramírez (987-654-987) | ⭐⭐⭐⭐⭐ | 15 días |
+| **Bebidas** | Coca-Cola Perú | Pedro Fernández (987-789-456) | ⭐⭐⭐⭐ | 30 días |
+| | Backus | Roberto Reyes (987-456-123) | ⭐⭐⭐⭐ | 30 días |
+
+### 9.2. Evaluación de proveedores (actualizada)
+
+| Criterio | Peso | Carnes El Buen Sabor | Carnes Premium | Distribuidora La Nueva |
+| :--- | :--- | :--- | :--- | :--- |
+| **Calidad del producto** | 30% | 5 (1.5) | 4 (1.2) | 4 (1.2) |
+| **Puntualidad en entrega** | 25% | 5 (1.25) | 4 (1.0) | 3 (0.75) |
+| **Precio competitivo** | 20% | 4 (0.8) | 5 (1.0) | 4 (0.8) |
+| **Atención y servicio** | 15% | 5 (0.75) | 4 (0.6) | 3 (0.45) |
+| **Condiciones de pago** | 10% | 4 (0.4) | 5 (0.5) | 5 (0.5) |
+| **TOTAL** | 100% | **4.7** ⭐⭐⭐⭐⭐ | **4.3** ⭐⭐⭐⭐ | **3.7** ⭐⭐⭐ |
+
+---
+
+## 10. Reportes de Compras, Inventario y Rentabilidad
+
+### 10.1. Reporte de compras del mes
+
+| Proveedor | Fecha | Producto | Cantidad | Costo unitario | Costo total | Método de pago |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Carnes El Buen Sabor | 05/01 | Lomo de res | 5 kg | S/ 25.00 | S/ 125.00 | Contado |
+| Carnes El Buen Sabor | 12/01 | Lomo de res | 6 kg | S/ 25.00 | S/ 150.00 | Contado |
+| Pescados del Perú | 08/01 | Pescado | 4 kg | S/ 30.00 | S/ 120.00 | Contado |
+| Distribuidora La Nueva | 03/01 | Papa | 15 kg | S/ 3.00 | S/ 45.00 | 30 días |
+| Distribuidora La Nueva | 10/01 | Papa | 10 kg | S/ 3.00 | S/ 30.00 | 30 días |
+| ... | ... | ... | ... | ... | ... | ... |
+| **TOTAL** | - | - | - | - | **S/ 3,450.00** | - |
+
+### 10.2. Reporte de inventario actual (con alertas)
+
+| Código | Producto | Categoría | Stock actual | Stock mínimo | Estado | Días de stock | Alerta |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| ING-001 | Lomo de res | Carnes | 4,200 g | 1,000 g | 🟢 OK | 1.2 días | - |
+| ING-002 | Papa | Verduras | 9,550 g | 2,000 g | 🟢 OK | 2.1 días | - |
+| ING-003 | Pescado | Carnes | 2,800 g | 500 g | 🟢 OK | 0.9 días | 🟡 Comprar pronto |
+| ING-004 | Limón | Verduras | 800 g | 300 g | 🟢 OK | 0.8 días | 🟡 Comprar pronto |
+| ING-005 | Aceite | Líquidos | 1,200 ml | 500 ml | 🟢 OK | 2.4 días | - |
+| ING-006 | Huevos | Proteína | 120 unid | 60 unid | 🟢 OK | 2.0 días | - |
+| ING-007 | Leche | Lácteos | 2 L | 1 L | 🟢 OK | 1.0 días | 🟡 Comprar pronto |
+
+### 10.3. Reporte de rentabilidad por plato (actualizado)
+
+| Plato | Precio venta | Costo producción | Margen | % Margen | Ventas (mes) | Ingreso total | Rentabilidad |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Lomo Saltado | S/ 25.00 | S/ 12.00 | S/ 13.00 | 52% | 300 | S/ 7,500 | Alta |
+| Ceviche | S/ 30.00 | S/ 15.00 | S/ 15.00 | 50% | 240 | S/ 7,200 | Alta |
+| Aji de Gallina | S/ 22.00 | S/ 8.00 | S/ 14.00 | 64% | 200 | S/ 4,400 | Muy alta |
+| Chicha Morada | S/ 8.00 | S/ 2.50 | S/ 5.50 | 69% | 400 | S/ 3,200 | Muy alta |
+| Postre Suspiro | S/ 12.00 | S/ 6.00 | S/ 6.00 | 50% | 150 | S/ 1,800 | Alta |
+| Ensalada Mixta | S/ 15.00 | S/ 10.00 | S/ 5.00 | 33% | 80 | S/ 1,200 | Baja |
+| **TOTAL** | - | - | - | - | **1,370** | **S/ 25,300** | - |
+
+### 10.4. Reporte de mermas por ingrediente
+
+| Ingrediente | Comprado (mes) | Usado (mes) | Merma (kg) | % Merma | Causa principal | Acción |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Papa | 100 kg | 90 kg | 10 kg | 10% | Pudrición | Comprar menos y más frecuente |
+| Pescado | 50 kg | 47 kg | 3 kg | 6% | Pérdida en preparación | Mejorar técnica de corte |
+| Limón | 30 kg | 28 kg | 2 kg | 6.7% | Secado | Almacenar en refrigeración |
+| Lomo | 60 kg | 58 kg | 2 kg | 3.3% | Se quemó | Mejorar control de temperatura |
+| **Total** | **240 kg** | **223 kg** | **17 kg** | **7.1%** | - | - |
+
+---
+
+## 11. KPIs de Proveedores, Compras e Inventario
+
+| KPI | ¿Qué mide? | Meta | ¿Cómo se calcula? |
+| :--- | :--- | :--- | :--- |
+| **Rotación de inventario** | Frecuencia con que se usa el inventario. | > 6 veces al mes | Ventas / Inventario promedio |
+| **Días de inventario** | Días que dura el inventario. | < 5 días | 30 / Rotación |
+| **Merma total** | % de productos perdidos. | < 5% | (Comprado - Usado) / Comprado × 100 |
+| **Merma por ingrediente** | % de merma de cada ingrediente. | < 5% | (Comprado - Usado) / Comprado × 100 |
+| **Nivel de stock crítico** | % de productos en stock mínimo. | < 10% | Productos críticos / Total productos × 100 |
+| **Tiempo de entrega de proveedores** | Días que tarda el proveedor en entregar. | < 2 días | Fecha de pedido - Fecha de entrega |
+| **Cumplimiento de proveedores** | % de pedidos entregados correctamente. | > 95% | Pedidos correctos / Total pedidos × 100 |
+| **Costo de compras** | Gasto total en compras vs. ventas. | < 40% de ventas | Compras / Ventas × 100 |
+| **Precisión de sugerencias de compra** | % de veces que la sugerencia fue acertada. | > 90% | Sugerencias correctas / Total sugerencias |
+| **Tiempo de respuesta a alertas** | Tiempo entre alerta y orden de compra. | < 4 horas | Tiempo de respuesta promedio |
+
+---
+
+## 12. Resumen del Flujo (Versión Simplificada)
+
+| Paso | Responsable | Tiempo estimado |
+| :--- | :--- | :--- |
+| **REGISTRO DE RECETAS** |
+| 1. Registrar receta | Administrador / Cocinero | 5-10 min por receta |
+| 2. Definir ingredientes y cantidades | Administrador / Cocinero | - |
+| 3. Definir stock mínimo | Administrador | - |
+| **VENTA Y DESCONTO** |
+| 4. Sistema verifica stock | Sistema | 1 seg |
+| 5. Sistema descuenta ingredientes | Sistema | 1 seg |
+| 6. Sistema actualiza inventario | Sistema | 1 seg |
+| **REGISTRO DE MERMAS** |
+| 7. Registrar merma manualmente | Cocinero / Encargado | 1-2 min |
+| 8. Sistema descuenta ingredientes | Sistema | 1 seg |
+| **SUGERENCIA DE COMPRAS** |
+| 9. Sistema monitorea inventario | Sistema | Continuo |
+| 10. Sistema analiza consumo histórico | Sistema | Automático (diario) |
+| 11. Sistema genera sugerencia de compra | Sistema | Automático |
+| 12. Administrador revisa sugerencia | Administrador | 5-10 min |
+| **COMPRAS** |
+| 13. Generar orden de compra | Administrador | 5-10 min |
+| 14. Enviar al proveedor | Administrador | 5 min |
+| 15. Recibir y verificar pedido | Encargado almacén | 15-30 min |
+| 16. Ingresar al inventario | Encargado almacén | 5-10 min |
+| 17. Registrar pago | Administrador | 10-15 min |
+| **EVALUACIÓN Y MODIFICACIÓN** |
+| 18. Evaluar proveedor | Administrador | 10-15 min (mensual) |
+| 19. Modificar receta | Administrador / Cocinero | 5-10 min |
+
+---
+

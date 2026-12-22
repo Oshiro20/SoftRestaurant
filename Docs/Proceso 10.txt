@@ -1,0 +1,621 @@
+¡Excelente! Vamos con el **PROCESO 10: GESTIÓN DE SEGURIDAD Y SALUD EN EL TRABAJO (SST)**. Este proceso es fundamental para proteger a los empleados, clientes y el negocio, garantizando un ambiente seguro y cumpliendo con las normativas legales.
+
+---
+
+# PROCESO 10: GESTIÓN DE SEGURIDAD Y SALUD EN EL TRABAJO (SST)
+
+## 1. Objetivo del Proceso
+Garantizar un ambiente de trabajo seguro y saludable para todos los empleados del restaurante, cumpliendo con las normativas legales de seguridad y salud en el trabajo (SST), previniendo accidentes laborales, y protegiendo la integridad física y mental del personal.
+
+---
+
+## 2. Diagrama de Flujo (Completo)
+
+```mermaid
+graph TD
+    %% POLÍTICAS DE SEGURIDAD %%
+    A[Administrador define políticas de SST] --> B[Elaborar reglamento interno de SST]
+    B --> C[Capacitar a todo el personal]
+    C --> D[Colocar señalización de seguridad]
+    D --> E[Proveer equipos de protección personal EPP]
+    
+    %% PLAN DE EMERGENCIAS %%
+    F[Administrador elabora plan de emergencias] --> G[Definir rutas de evacuación]
+    G --> H[Definir puntos de encuentro]
+    H --> I[Designar brigadas de emergencia]
+    I --> J[Capacitar en primeros auxilios]
+    J --> K[Simulacros de evacuación]
+    K --> L{¿Simulacro exitoso?}
+    L -->|Sí| M[Registrar simulacro]
+    L -->|No| N[Ajustar plan de emergencias]
+    N --> F
+    
+    %% PREVENCIÓN DE ACCIDENTES %%
+    O[Identificar riesgos laborales] --> P[Clasificar riesgos]
+    P --> Q{¿Tipo de riesgo?}
+    Q -->|Físico| R[Implementar medidas de protección]
+    Q -->|Químico| S[Implementar medidas de protección]
+    Q -->|Ergonómico| T[Implementar medidas de protección]
+    Q -->|Biológico| U[Implementar medidas de protección]
+    Q -->|Psicosocial| V[Implementar medidas de protección]
+    
+    R --> W[Capacitar en uso de EPP]
+    S --> W
+    T --> W
+    U --> W
+    V --> W
+    
+    W --> X[Monitorear cumplimiento]
+    X --> Y{¿Cumple?}
+    Y -->|Sí| Z[Registrar medidas implementadas]
+    Y -->|No| AA[Reforzar capacitación]
+    AA --> W
+    
+    %% GESTIÓN DE ACCIDENTES %%
+    AB[Ocurre accidente laboral] --> AC[Brindar primeros auxilios]
+    AC --> AD{¿Gravedad?}
+    AD -->|Leve| AE[Registrar accidente en sistema]
+    AD -->|Grave| AF[Llamar a emergencias / ambulancia]
+    AF --> AG[Trasladar al centro médico]
+    AG --> AE
+    
+    AE --> AH[Administrador investiga accidente]
+    AH --> AI[Identificar causa raíz]
+    AI --> AJ[Implementar medidas correctivas]
+    AJ --> AK[Registrar medidas en sistema]
+    AK --> AL[Reportar a MTPE si corresponde]
+    
+    %% SALUD OCUPACIONAL %%
+    AM[Programar exámenes médicos] --> AN[Realizar exámenes periódicos]
+    AN --> AO{¿Apto para trabajo?}
+    AO -->|Sí| AP[Registrar aptitud]
+    AO -->|No| AQ[Reubicación o licencia médica]
+    AQ --> AP
+    
+    AP --> AR[Monitorear salud del personal]
+    AR --> AS{¿Problemas de salud?}
+    AS -->|Sí| AT[Administrador interviene]
+    AS -->|No| AU[Seguir monitoreando]
+    AT --> AV[Ofrecer apoyo o reubicación]
+    AV --> AU
+    
+    %% CAPACITACIÓN CONTINUA %%
+    AW[Programar capacitaciones de SST] --> AX[Realizar capacitaciones]
+    AX --> AY{¿Aprobó?}
+    AY -->|Sí| AZ[Registrar capacitación]
+    AY -->|No| BA[Repetir capacitación]
+    BA --> AX
+    
+    %% REPORTES Y CUMPLIMIENTO %%
+    AZ --> BB[Generar reporte de SST]
+    BB --> BC[Resumen de accidentes]
+    BC --> BD[Resumen de capacitaciones]
+    BD --> BE[Resumen de exámenes médicos]
+    BE --> BF[Resumen de inspecciones]
+    BF --> BG[Administrador revisa reporte]
+    BG --> BH{¿Cumple normativas?}
+    BH -->|Sí| BI[Archivar reporte]
+    BH -->|No| BJ[Implementar mejoras]
+    BJ --> A
+```
+
+---
+
+## 3. Detalle de Actividades y Responsables
+
+| N° | Actividad | Responsable | Herramienta / Sistema | Frecuencia |
+| :--- | :--- | :--- | :--- | :--- |
+| **POLÍTICAS DE SEGURIDAD** |
+| 1 | Definir políticas de SST | Administrador | Reglamento interno | Anual |
+| 2 | Elaborar reglamento interno de SST | Administrador | Documento formal | Anual |
+| 3 | Capacitar a todo el personal | Administrador | Capacitación | Al inicio y refuerzos |
+| 4 | Colocar señalización de seguridad | Administrador | Señales físicas | Una vez |
+| 5 | Proveer equipos de protección personal (EPP) | Administrador | EPP (guantes, etc.) | Al inicio y reposición |
+| **PLAN DE EMERGENCIAS** |
+| 6 | Elaborar plan de emergencias | Administrador | Documento formal | Anual |
+| 7 | Definir rutas de evacuación | Administrador | Mapa de evacuación | Una vez |
+| 8 | Definir puntos de encuentro | Administrador | Mapa de evacuación | Una vez |
+| 9 | Designar brigadas de emergencia | Administrador | Designación formal | Anual |
+| 10 | Capacitar en primeros auxilios | Administrador | Capacitación | Semestral |
+| 11 | Realizar simulacros de evacuación | Administrador | Simulacro | Trimestral |
+| 12 | Registrar simulacro | Administrador | Sistema | Trimestral |
+| **PREVENCIÓN DE ACCIDENTES** |
+| 13 | Identificar riesgos laborales | Administrador | Inspección | Semestral |
+| 14 | Clasificar riesgos | Administrador | Matriz de riesgos | Semestral |
+| 15 | Implementar medidas de protección | Administrador | Plan de acción | Semestral |
+| 16 | Capacitar en uso de EPP | Administrador | Capacitación | Semestral |
+| 17 | Monitorear cumplimiento | Administrador | Inspección | Mensual |
+| 18 | Registrar medidas implementadas | Administrador | Sistema | Semestral |
+| **GESTIÓN DE ACCIDENTES** |
+| 19 | Brindar primeros auxilios | Brigada de emergencia | Botiquín | Cuando ocurre |
+| 20 | Registrar accidente | Administrador | Sistema | Cuando ocurre |
+| 21 | Investigar accidente | Administrador | Investigación | Cuando ocurre |
+| 22 | Implementar medidas correctivas | Administrador | Plan de acción | Cuando ocurre |
+| 23 | Reportar a MTPE | Administrador | Formulario MTPE | Cuando corresponde |
+| **SALUD OCUPACIONAL** |
+| 24 | Programar exámenes médicos | Administrador | Centro médico | Anual |
+| 25 | Realizar exámenes periódicos | Empleado | Centro médico | Anual |
+| 26 | Registrar aptitud | Administrador | Sistema | Anual |
+| 27 | Monitorear salud del personal | Administrador | Sistema | Continuo |
+| 28 | Intervenir en problemas de salud | Administrador | Plan de acción | Cuando ocurre |
+| **CAPACITACIÓN CONTINUA** |
+| 29 | Programar capacitaciones de SST | Administrador | Calendario | Semestral |
+| 30 | Realizar capacitaciones | Administrador | Capacitación | Semestral |
+| 31 | Registrar capacitación | Administrador | Sistema | Semestral |
+| **REPORTES** |
+| 32 | Generar reporte de SST | Sistema | Dashboard | Mensual |
+| 33 | Revisar reporte | Administrador | Dashboard | Mensual |
+| 34 | Implementar mejoras | Administrador | Plan de acción | Mensual |
+
+---
+
+## 4. Políticas de Seguridad y Salud en el Trabajo
+
+### 4.1. Reglamento interno de SST (Resumen)
+
+```
++------------------------------------------------------------+
+|  REGLAMENTO INTERNO DE SEGURIDAD Y SALUD EN EL TRABAJO    |
++------------------------------------------------------------+
+| RESTAURANTE "SABOR PERUANO"                                |
++------------------------------------------------------------+
+| CAPÍTULO I: DISPOSICIONES GENERALES                        |
+| Artículo 1: El presente reglamento establece las normas   |
+| de seguridad y salud en el trabajo para todo el personal. |
+| Artículo 2: Es obligación de todo empleado cumplir con   |
+| las normas de seguridad establecidas.                     |
++------------------------------------------------------------+
+| CAPÍTULO II: OBLIGACIONES DE LOS EMPLEADOS                |
+| Artículo 3: Usar correctamente los EPP proporcionados.    |
+| Artículo 4: Reportar cualquier condición insegura.       |
+| Artículo 5: Participar en capacitaciones de SST.          |
+| Artículo 6: Mantener orden y limpieza en el área de      |
+| trabajo.                                                  |
++------------------------------------------------------------+
+| CAPÍTULO III: PROHIBICIONES                               |
+| Artículo 7: No manipular equipos sin autorización.       |
+| Artículo 8: No usar teléfono móvil mientras se manipulan |
+| equipos cortantes o calientes.                           |
+| Artículo 9: No consumir alimentos o bebidas en áreas     |
+| de trabajo sin autorización.                             |
++------------------------------------------------------------+
+| CAPÍTULO IV: EQUIPOS DE PROTECCIÓN PERSONAL (EPP)         |
+| Artículo 10: Todo personal debe usar los EPP según su    |
+| función:                                                  |
+| - Cocineros: Gorro, mandil, guantes, zapatos antidesliz. |
+| - Mozos: Zapatos antidesliz, mandil.                     |
+| - Personal de limpieza: Guantes, mascarilla, gorra.      |
++------------------------------------------------------------+
+| CAPÍTULO V: PLAN DE EMERGENCIAS                           |
+| Artículo 11: En caso de emergencia, seguir rutas de      |
+| evacuación señalizadas.                                  |
+| Artículo 12: Punto de encuentro: Estacionamiento lateral.|
++------------------------------------------------------------+
+| CAPÍTULO VI: SANCIONES                                    |
+| Artículo 13: El incumplimiento del presente reglamento   |
+| será sancionado según la gravedad de la falta.           |
++------------------------------------------------------------+
+```
+
+### 4.2. Equipos de Protección Personal (EPP)
+
+| Puesto | EPP requerido | Frecuencia de reposición | Responsable |
+| :--- | :--- | :--- | :--- |
+| **Cocinero** | Gorro desechable | Diario | Administrador |
+| | Mandil impermeable | Mensual | Administrador |
+| | Guantes de nitrilo | Por uso | Administrador |
+| | Zapatos antidesliz | Semestral | Administrador |
+| | Mascarilla | Diario | Administrador |
+| **Ayudante de cocina** | Gorro desechable | Diario | Administrador |
+| | Mandil impermeable | Mensual | Administrador |
+| | Guantes de nitrilo | Por uso | Administrador |
+| | Zapatos antidesliz | Semestral | Administrador |
+| | Mascarilla | Diario | Administrador |
+| **Mozo** | Zapatos antidesliz | Semestral | Administrador |
+| | Mandil | Mensual | Administrador |
+| **Personal de limpieza** | Guantes de látex | Por uso | Administrador |
+| | Mascarilla | Diario | Administrador |
+| | Gorro desechable | Diario | Administrador |
+| | Zapatos antidesliz | Semestral | Administrador |
+| | Delantal impermeable | Mensual | Administrador |
+| **Encargado de delivery** | Casco de seguridad | Anual | Administrador |
+| | Chaleco reflectivo | Anual | Administrador |
+| | Guantes | Mensual | Administrador |
+
+### 4.3. Señalización de seguridad
+
+| Área | Tipo de señal | Ubicación | Mensaje |
+| :--- | :--- | :--- | :--- |
+| **Cocina** | Obligación | Entrada | "Uso obligatorio de gorro y guantes" |
+| | Peligro | Cerca de cocinas | "Peligro: Superficie caliente" |
+| | Prohibición | Cerca de equipos | "Prohibido usar agua cerca de equipos eléctricos" |
+| | Obligación | Área de lavado | "Lavado obligatorio de manos" |
+| **Salón** | Evacuación | Paredes principales | "Ruta de evacuación" |
+| | Prohibición | Entrada | "Prohibido fumar" |
+| | Información | Salida | "Salida de emergencia" |
+| **Baños** | Obligación | Lavamanos | "Lavado obligatorio de manos" |
+| **Almacén** | Peligro | Entrada | "Peligro: Productos químicos" |
+| | Prohibición | Cerca de productos | "Prohibido comer o beber" |
+
+---
+
+## 5. Plan de Emergencias
+
+### 5.1. Tipos de emergencias y procedimientos
+
+| Tipo de emergencia | Procedimiento | Responsable |
+| :--- | :--- | :--- |
+| **Incendio** | 1. Activar alarma de incendios. 2. Llamar a bomberos (116). 3. Evacuar siguiendo rutas señalizadas. 4. No usar ascensores. 5. Punto de encuentro. | Brigada de incendio |
+| **Accidente laboral** | 1. Brindar primeros auxilios. 2. Llamar a emergencias (106) si es grave. 3. Registrar accidente. 4. Investigar causas. | Brigada de primeros auxilios |
+| **Sismo** | 1. Mantener la calma. 2. Ubicarse en zonas seguras (marcos de puertas, bajo mesas). 3. No usar ascensores. 4. Evacuar si es necesario. 5. Punto de encuentro. | Brigada de evacuación |
+| **Asalto / Robo** | 1. Mantener la calma. 2. No oponer resistencia. 3. Activar alarma silenciosa. 4. Llamar a policía (105). 5. Registrar incidencia. | Administrador |
+| **Emergencia médica** | 1. Brindar primeros auxilios. 2. Llamar a emergencias (106). 3. Mantener al paciente estable hasta que llegue ayuda. | Brigada de primeros auxilios |
+
+### 5.2. Mapa de evacuación (Ejemplo)
+
+```
++------------------------------------------------------------------+
+|  MAPA DE EVACUACIÓN - RESTAURANTE "SABOR PERUANO"              |
++------------------------------------------------------------------+
+|                                                                  |
+|  [BAÑOS]   [COCINA]   [ALMACÉN]   [SALIDA DE EMERGENCIA 2]    |
+|  --------   -------    ---------   --------------------------   |
+|  |    |     |    |     |       |   |                        |   |
+|  |    |     |    |     |       |   |                        |   |
+|  --------   -------    ---------   --------------------------   |
+|                                                                  |
+|  [SALÓN PRINCIPAL]                                              |
+|  ----------------------------                                   |
+|  |                          |                                   |
+|  |     [MESAS]   [MESAS]   |                                   |
+|  |     [MESAS]   [MESAS]   |                                   |
+|  |                          |                                   |
+|  ----------------------------                                   |
+|                                                                  |
+|  [ENTRADA]          [CAJA]          [SALIDA DE EMERGENCIA 1]  |
+|  ---------           -----           --------------------------   |
+|  |       |           |   |           |                        |   |
+|  |       |           |   |           |                        |   |
+|  ---------           -----           --------------------------   |
+|                                                                  |
+|  LEYENDA:                                                       |
+|  📍 Ruta de evacuación                                          |
+|  🚪 Salida de emergencia                                        |
+|  🔥 Extintor                                                    |
+|  🚨 Punto de encuentro (Estacionamiento lateral)               |
+|  🏥 Botiquín (Cocina y Caja)                                   |
++------------------------------------------------------------------+
+```
+
+### 5.3. Brigadas de emergencia
+
+| Brigada | Integrantes | Responsabilidades | Capacitación |
+| :--- | :--- | :--- | :--- |
+| **Brigada de evacuación** | Administrador, Jefe de Sala, 2 Mozos | Guiar evacuación, contar personal, punto de encuentro. | Semestral |
+| **Brigada de primeros auxilios** | Administrador, 2 Mozos | Brindar primeros auxilios, llamar a emergencias, mantener estabilidad. | Semestral |
+| **Brigada de incendio** | Jefe de Cocina, 2 Cocineros | Usar extintores, controlar fuego inicial, llamar a bomberos. | Semestral |
+
+### 5.4. Simulacros de emergencia
+
+| Fecha | Tipo de simulacro | Participantes | Duración | Evaluación | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 15/01/2026 | Incendio | Todo el personal | 15 min | 🟢 Excelente | ✅ Realizado |
+| 20/12/2025 | Sismo | Todo el personal | 10 min | 🟢 Excelente | ✅ Realizado |
+| 15/11/2025 | Accidente laboral | Brigada de primeros auxilios | 20 min | 🟡 Regular | ✅ Realizado |
+| 10/10/2025 | Asalto | Administrador, cajero | 10 min | 🟢 Excelente | ✅ Realizado |
+
+### 5.5. Registro de simulacro
+
+```
++------------------------------------------------------------+
+|  REGISTRO DE SIMULACRO DE EMERGENCIA                       |
++------------------------------------------------------------+
+| N° de registro: SIM-001                                    |
+| Fecha: 15/01/2026                                          |
+| Hora: 10:00 AM                                             |
++------------------------------------------------------------+
+| TIPO DE EMERGENCIA:                                        |
+| [x] Incendio                                               |
+| [ ] Sismo                                                  |
+| [ ] Accidente laboral                                      |
+| [ ] Asalto                                                 |
+| [ ] Otro: _______________                                 |
++------------------------------------------------------------+
+| PARTICIPANTES:                                              |
+| Total personal: 10                                         |
+| Presentes: 10                                              |
+| Ausentes: 0                                                |
++------------------------------------------------------------+
+| TIEMPOS:                                                    |
+| Hora de inicio: 10:00 AM                                   |
+| Hora de evacuación: 10:02 AM                              |
+| Hora de llegada a punto de encuentro: 10:05 AM            |
+| Hora de finalización: 10:10 AM                            |
+| Tiempo total: 10 min                                      |
++------------------------------------------------------------+
+| EVALUACIÓN:                                                 |
+| [x] Excelente                                              |
+| [ ] Bueno                                                  |
+| [ ] Regular                                                |
+| [ ] Deficiente                                             |
++------------------------------------------------------------+
+| OBSERVACIONES:                                              |
+| Todos evacuaron correctamente y llegaron al punto de      |
+| encuentro en tiempo récord. El personal demostró conocer  |
+| las rutas de evacuación.                                  |
++------------------------------------------------------------+
+| RESPONSABLE: Administrador                                 |
++------------------------------------------------------------+
+```
+
+---
+
+## 6. Identificación de Riesgos Laborales
+
+### 6.1. Matriz de riesgos
+
+| Riesgo | Área afectada | Probabilidad | Severidad | Nivel de riesgo | Medidas de control |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Caídas por resbalones** | Cocina, Salón | Alta | Media | Alto | Pisos antidesliz, señalización, limpieza inmediata |
+| **Quemaduras** | Cocina | Alta | Alta | Muy alto | EPP (guantes térmicos), señalización, capacitación |
+| **Cortes con cuchillos** | Cocina | Media | Media | Medio | EPP (guantes de malla), capacitación |
+| **Golpes con equipos** | Cocina, Almacén | Baja | Media | Bajo | Señalización, orden, capacitación |
+| **Exposición a químicos** | Cocina, Almacén | Baja | Alta | Medio | EPP (guantes, mascarilla), ventilación |
+| **Esfuerzo físico** | Cocina, Almacén | Media | Media | Medio | Capacitación en levantamiento correcto |
+| **Estrés laboral** | Todo el personal | Media | Baja | Medio | Pausas activas, ambiente laboral positivo |
+| **Agresiones (clientes)** | Salón | Baja | Media | Bajo | Capacitación en manejo de conflictos |
+| **Incendio** | Todo el restaurante | Baja | Muy alta | Alto | Extintores, señalización, capacitación |
+| **Plagas** | Cocina, Almacén | Baja | Media | Bajo | Fumigación regular, limpieza |
+
+### 6.2. Medidas de control por riesgo
+
+| Riesgo | Medidas de control | Responsable | Frecuencia |
+| :--- | :--- | :--- | :--- |
+| **Caídas** | 1. Pisos antidesliz. 2. Señalización de pisos mojados. 3. Limpieza inmediata de derrames. 4. Zapatos antidesliz. | Administrador | Continuo |
+| **Quemaduras** | 1. Guantes térmicos. 2. Señalización de superficies calientes. 3. Capacitación en manejo de equipos calientes. 4. Orden en la cocina. | Administrador | Continuo |
+| **Cortes** | 1. Guantes de malla. 2. Capacitación en uso de cuchillos. 3. Cuchillos en buen estado. | Administrador | Continuo |
+| **Exposición a químicos** | 1. Guantes. 2. Mascarilla. 3. Ventilación adecuada. 4. Almacenamiento seguro. | Administrador | Continuo |
+| **Esfuerzo físico** | 1. Capacitación en levantamiento correcto. 2. Ayuda de carros de carga. 3. Pausas activas. | Administrador | Continuo |
+| **Estrés laboral** | 1. Ambiente laboral positivo. 2. Pausas activas. 3. Apoyo psicológico. | Administrador | Continuo |
+| **Incendio** | 1. Extintores en zonas clave. 2. Señalización. 3. Capacitación en uso de extintores. 4. Simulacros. | Administrador | Continuo |
+
+---
+
+## 7. Gestión de Accidentes Laborales
+
+### 7.1. Clasificación de accidentes
+
+| Tipo de accidente | Descripción | Ejemplo |
+| :--- | :--- | :--- |
+| **Accidente leve** | Lesión que no requiere hospitalización. | Cortadura pequeña, quemadura superficial. |
+| **Accidente grave** | Lesión que requiere hospitalización. | Fractura, quemadura de segundo grado, pérdida de conciencia. |
+| **Accidente mortal** | Lesión que resulta en fallecimiento. | - |
+| **Incidente** | Suceso que pudo haber causado un accidente pero no lo hizo. | Resbalón sin caída, objeto a punto de caer. |
+
+### 7.2. Procedimiento ante accidente laboral
+
+```mermaid
+graph TD
+    A[Ocurre accidente] --> B[Brindar primeros auxilios]
+    B --> C{¿Gravedad?}
+    C -->|Leve| D[Tratar en el local]
+    C -->|Grave| E[Llamar a emergencias 106]
+    E --> F[Trasladar al centro médico]
+    D --> G[Registrar accidente]
+    F --> G
+    G --> H[Administrador investiga]
+    H --> I[Identificar causa raíz]
+    I --> J[Implementar medidas correctivas]
+    J --> K[Registrar medidas]
+    K --> L{¿Accidente grave?}
+    L -->|Sí| M[Reportar a MTPE]
+    L -->|No| N[Archivar]
+```
+
+### 7.3. Formulario de registro de accidente
+
+```
++------------------------------------------------------------+
+|  REGISTRO DE ACCIDENTE LABORAL                             |
++------------------------------------------------------------+
+| N° de registro: ACC-001                                    |
+| Fecha: 15/01/2026                                          |
+| Hora: 10:30 AM                                             |
++------------------------------------------------------------+
+| DATOS DEL EMPLEADO:                                         |
+| Nombre: Carlos Pérez                                       |
+| Cargo: Cocinero                                            |
+| Fecha de ingreso: 01/01/2025                              |
+| Área de trabajo: Cocina                                    |
++------------------------------------------------------------+
+| DESCRIPCIÓN DEL ACCIDENTE:                                  |
+| El empleado sufrió una quemadura en el antebrazo derecho  |
+| al manipular una olla de aceite caliente.                 |
++------------------------------------------------------------+
+| TIPO DE ACCIDENTE:                                          |
+| [x] Leve                                                   |
+| [ ] Grave                                                  |
+| [ ] Mortal                                                 |
++------------------------------------------------------------+
+| CAUSA INMEDIATA:                                            |
+| Aceite caliente salpicó al manipular la olla.             |
++------------------------------------------------------------+
+| CAUSA RAÍZ:                                                 |
+| Falta de guantes térmicos y capacitación en manejo de     |
+| aceite caliente.                                           |
++------------------------------------------------------------+
+| ACCIÓN TOMADA:                                              |
+| - Se brindaron primeros auxilios (lavado con agua fría,   |
+|   colocación de crema para quemaduras).                   |
+| - Se derivó al centro médico para evaluación.             |
+| - Se otorgó descanso de 2 días.                           |
++------------------------------------------------------------+
+| MEDIDAS CORRECTIVAS:                                        |
+| - Proveer guantes térmicos a todo el personal.            |
+| - Capacitar en manejo de aceite caliente.                 |
+| - Señalizar áreas de riesgo.                              |
++------------------------------------------------------------+
+| RESPONSABLE: Administrador                                 |
++------------------------------------------------------------+
+```
+
+### 7.4. Reporte a MTPE (Ministerio de Trabajo)
+
+| Requisito | Descripción | Plazo |
+| :--- | :--- | :--- |
+| **Accidente mortal o grave** | Reporte obligatorio al MTPE. | 24 horas |
+| **Accidente leve** | Registro interno (no requiere reporte). | - |
+| **Informe de investigación** | Documento detallado de la investigación. | 10 días hábiles |
+
+---
+
+## 8. Salud Ocupacional
+
+### 8.1. Exámenes médicos periódicos
+
+| Tipo de examen | Frecuencia | Responsable | Observaciones |
+| :--- | :--- | :--- | :--- |
+| **Examen médico general** | Anual | Centro médico | Para todo el personal |
+| **Examen de aptitud** | Al ingreso | Centro médico | Para nuevos empleados |
+| **Examen de reingreso** | Después de licencia | Centro médico | Para reingreso después de enfermedad |
+| **Examen especial (cocineros)** | Semestral | Centro médico | Dermatológico, respiratorio |
+| **Examen especial (mozos)** | Anual | Centro médico | Musculoesquelético |
+
+### 8.2. Registro de exámenes médicos
+
+| Empleado | Fecha de examen | Tipo de examen | Resultado | Apto | Observaciones |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Carlos (Cocinero) | 15/01/2026 | General | Apto | ✅ Sí | - |
+| María (Mozo) | 15/01/2026 | General | Apto | ✅ Sí | - |
+| Luis (Cocinero) | 15/01/2026 | General | No apto | ❌ No | Problema dermatológico. Reubicación temporal. |
+| Ana (Cajera) | 15/01/2026 | General | Apto | ✅ Sí | - |
+| Pedro (Administrador) | 15/01/2026 | General | Apto | ✅ Sí | - |
+
+---
+
+## 9. Capacitación en Seguridad y Salud
+
+### 9.1. Plan de capacitación anual
+
+| Mes | Tema | Participantes | Duración | Responsable |
+| :--- | :--- | :--- | :--- | :--- |
+| **Enero** | Reglamento interno de SST | Todo el personal | 2 horas | Administrador |
+| **Febrero** | Uso de EPP | Todo el personal | 2 horas | Administrador |
+| **Marzo** | Manejo de extintores | Todo el personal | 2 horas | Administrador |
+| **Abril** | Primeros auxilios | Brigada de emergencia | 4 horas | Entidad externa |
+| **Mayo** | Prevención de accidentes | Todo el personal | 2 horas | Administrador |
+| **Junio** | Simulacro de incendio | Todo el personal | 2 horas | Administrador |
+| **Julio** | Higiene y manipulación de alimentos | Todo el personal | 4 horas | Entidad externa |
+| **Agosto** | Manejo de productos químicos | Cocina, Almacén | 2 horas | Administrador |
+| **Septiembre** | Salud mental y estrés laboral | Todo el personal | 2 horas | Administrador |
+| **Octubre** | Simulacro de sismo | Todo el personal | 2 horas | Administrador |
+| **Noviembre** | Actualización de SST | Todo el personal | 2 horas | Administrador |
+| **Diciembre** | Evaluación anual de SST | Todo el personal | 2 horas | Administrador |
+
+### 9.2. Registro de capacitaciones
+
+| Capacitación | Fecha | Participantes | Aprobados | Evaluación | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Reglamento interno de SST | 15/01/2026 | 8 | 8 | 90% | ✅ Completado |
+| Uso de EPP | 20/02/2026 | 8 | 8 | 95% | ✅ Completado |
+| Manejo de extintores | 10/03/2026 | 8 | 7 | 88% | ✅ Completado |
+| Prevención de accidentes | 15/05/2026 | 8 | 8 | 92% | ✅ Completado |
+| Simulacro de incendio | 20/06/2026 | 8 | 8 | 95% | ✅ Completado |
+
+---
+
+## 10. Reportes de Seguridad y Salud
+
+### 10.1. Reporte mensual de SST
+
+| Métrica | Valor | Meta | Estado |
+| :--- | :--- | :--- | :--- |
+| **Accidentes laborales** | 0 | < 1 | ✅ Excelente |
+| **Incidentes reportados** | 2 | < 3 | ✅ OK |
+| **Capacitaciones realizadas** | 2 | 2 | ✅ OK |
+| **Personal capacitado** | 100% | 100% | ✅ OK |
+| **Exámenes médicos realizados** | 100% | 100% | ✅ OK |
+| **EPP entregado** | 100% | 100% | ✅ OK |
+| **Simulacros realizados** | 1 | 1 | ✅ OK |
+| **Inspecciones de seguridad** | 4 | 4 | ✅ OK |
+
+### 10.2. Reporte de accidentes e incidentes
+
+| Mes | Accidentes leves | Accidentes graves | Incidentes | Total |
+| :--- | :--- | :--- | :--- | :--- |
+| Enero | 0 | 0 | 2 | 2 |
+| Febrero | 1 | 0 | 1 | 2 |
+| Marzo | 0 | 0 | 0 | 0 |
+| Abril | 0 | 0 | 1 | 1 |
+| Mayo | 0 | 0 | 0 | 0 |
+| Junio | 0 | 0 | 2 | 2 |
+| **TOTAL** | **1** | **0** | **6** | **7** |
+
+### 10.3. Reporte de inspecciones de seguridad
+
+| Área | Fecha de inspección | Estado | Observaciones |
+| :--- | :--- | :--- | :--- |
+| Cocina | 15/01/2026 | ✅ Cumple | - |
+| Salón | 15/01/2026 | ✅ Cumple | - |
+| Baños | 15/01/2026 | ✅ Cumple | - |
+| Almacén | 15/01/2026 | ⚠️ Observación | Productos químicos mal etiquetados. |
+| Extintores | 15/01/2026 | ✅ Cumple | Todos en buen estado. |
+| Rutas de evacuación | 15/01/2026 | ✅ Cumple | - |
+
+---
+
+## 11. KPIs de Seguridad y Salud
+
+| KPI | ¿Qué mide? | Meta | ¿Cómo se calcula? |
+| :--- | :--- | :--- | :--- |
+| **Índice de accidentes** | N° de accidentes por mes. | 0 por mes | N° de accidentes / Mes |
+| **Índice de gravedad** | Días perdidos por accidentes. | < 5 días/mes | Días perdidos / Mes |
+| **Tasa de capacitación** | % de personal capacitado. | 100% | Personal capacitado / Total personal × 100 |
+| **Tasa de uso de EPP** | % de personal que usa EPP correctamente. | > 95% | Personal con EPP / Total personal × 100 |
+| **Tasa de cumplimiento de exámenes** | % de exámenes médicos realizados. | 100% | Exámenes realizados / Programados × 100 |
+| **Tasa de simulacros** | % de simulacros realizados. | 100% | Simulacros realizados / Programados × 100 |
+| **Tiempo de respuesta a emergencias** | Tiempo entre emergencia y acción. | < 5 min | Tiempo de respuesta promedio |
+| **Cumplimiento normativo** | % de requisitos legales cumplidos. | 100% | Requisitos cumplidos / Total requisitos × 100 |
+
+---
+
+## 12. Resumen del Flujo (Versión Simplificada)
+
+| Paso | Responsable | Tiempo estimado | Frecuencia |
+| :--- | :--- | :--- | :--- |
+| **POLÍTICAS Y PLANES** |
+| 1. Definir políticas de SST | Administrador | 4 horas | Anual |
+| 2. Elaborar plan de emergencias | Administrador | 4 horas | Anual |
+| 3. Proveer EPP | Administrador | 2 horas | Al inicio y reposición |
+| **PREVENCIÓN** |
+| 4. Identificar riesgos | Administrador | 4 horas | Semestral |
+| 5. Implementar medidas de control | Administrador | 4 horas | Semestral |
+| 6. Capacitar en SST | Administrador | 2 horas | Semestral |
+| **EMERGENCIAS** |
+| 7. Realizar simulacros | Administrador | 2 horas | Trimestral |
+| 8. Atender accidentes | Brigada de emergencia | Variable | Cuando ocurre |
+| 9. Investigar accidentes | Administrador | 4 horas | Cuando ocurre |
+| **SALUD** |
+| 10. Programar exámenes médicos | Administrador | 2 horas | Anual |
+| 11. Realizar exámenes | Empleado | 2 horas | Anual |
+| **REPORTES** |
+| 12. Generar reportes | Sistema | Automático | Mensual |
+| 13. Revisar reportes | Administrador | 1 hora | Mensual |
+
+---
+
+## 13. Preguntas para validar y cerrar este proceso
+
+Antes de pasar al siguiente proceso, confírmame:
+
+1. **¿Actualmente tienes un reglamento interno de SST en tu restaurante?** NO
+
+2. **¿Cuentas con un plan de emergencias y simulacros?** NO
+
+3. **¿Qué EPP proporcionas a tu personal actualmente?** Guantes, mandiles, ropa de trabajo
+
+4. **¿Has tenido accidentes laborales en el último año?** ¿Cómo los manejaste? Ninguno
+
+5. **¿Realizas exámenes médicos periódicos a tu personal?** Ninguno, pero se va a hacerlo..
+
+---

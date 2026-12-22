@@ -1,0 +1,532 @@
+¡Perfecto! Vamos con el **PROCESO 9: GESTIÓN DE MANTENIMIENTO Y LIMPIEZA**. Este proceso asegura que el restaurante opere en condiciones óptimas de higiene, seguridad y funcionalidad, protegiendo la salud de los clientes y el personal, y prolongando la vida útil de los equipos.
+
+---
+
+# PROCESO 9: GESTIÓN DE MANTENIMIENTO Y LIMPIEZA
+
+## 1. Objetivo del Proceso
+Garantizar que el restaurante mantenga estándares óptimos de limpieza, higiene y mantenimiento de equipos e instalaciones, cumpliendo con las normativas sanitarias y de seguridad, y asegurando un ambiente agradable y seguro para clientes y personal.
+
+---
+
+## 2. Diagrama de Flujo (Completo)
+
+```mermaid
+graph TD
+    %% LIMPIEZA DIARIA %%
+    A[Inicio del día] --> B[Personal de limpieza realiza limpieza inicial]
+    B --> C[Limpieza de salón: mesas, sillas, piso]
+    C --> D[Limpieza de baños: sanitarios, lavamanos, pisos]
+    D --> E[Limpieza de cocina: superficies, equipos, pisos]
+    E --> F[Limpieza de almacén: estantes, productos]
+    F --> G[Verificación de limpieza por jefe de área]
+    G --> H{¿Todo correcto?}
+    H -->|Sí| I[Registrar limpieza en sistema]
+    H -->|No| J[Corregir deficiencias]
+    J --> G
+    
+    I --> K[Durante el servicio: limpieza continua]
+    K --> L[Limpieza de mesas después de cada cliente]
+    L --> M[Limpieza de baños cada 2 horas]
+    M --> N[Limpieza de cocina durante el servicio]
+    N --> O[Verificación aleatoria por jefe de área]
+    
+    %% LIMPIEZA PROFUNDA %%
+    P[Fin del día / Semanal] --> Q[Limpieza profunda programada]
+    Q --> R[Limpieza de equipos de cocina]
+    R --> S[Limpieza de campanas y extractores]
+    S --> T[Limpieza de pisos y paredes]
+    T --> U[Limpieza de almacén y neveras]
+    U --> V[Limpieza de baños y salón]
+    V --> W[Registrar limpieza profunda en sistema]
+    
+    %% MANTENIMIENTO DE EQUIPOS %%
+    X[Sistema programa mantenimiento preventivo] --> Y[Notificar al administrador]
+    Y --> Z[Administrador agenda mantenimiento]
+    Z --> AA[Técnico realiza mantenimiento]
+    AA --> AB{¿Mantenimiento correcto?}
+    AB -->|Sí| AC[Registrar mantenimiento en sistema]
+    AB -->|No| AD[Programar nuevo mantenimiento]
+    AD --> AA
+    
+    AE[Equipo presenta falla] --> AF[Reportar falla al administrador]
+    AF --> AG[Administrador contacta a técnico]
+    AG --> AH[Técnico repara equipo]
+    AH --> AI{¿Reparación exitosa?}
+    AI -->|Sí| AJ[Registrar reparación en sistema]
+    AI -->|No| AK[Solicitar repuestos o nuevo técnico]
+    AK --> AH
+    
+    %% CONTROL DE PLAGAS %%
+    AL[Sistema programa fumigación] --> AM[Administrador agenda fumigación]
+    AM --> AN[Empresa externa realiza fumigación]
+    AN --> AO[Verificar áreas fumigadas]
+    AO --> AP{¿Todo correcto?}
+    AP -->|Sí| AQ[Registrar fumigación en sistema]
+    AP -->|No| AR[Solicitar nueva fumigación]
+    AR --> AN
+    
+    AS[Detecta plaga] --> AT[Administrador contacta a empresa de fumigación]
+    AT --> AU[Empresa realiza fumigación de emergencia]
+    AU --> AV[Cerrar área afectada]
+    AV --> AW[Realizar limpieza profunda]
+    AW --> AX[Registrar incidencia en sistema]
+    
+    %% GESTIÓN DE RESIDUOS %%
+    AY[Generación de residuos] --> AZ[Clasificar residuos]
+    AZ --> BA{¿Tipo de residuo?}
+    BA -->|Orgánico| BB[Almacenar en contenedor orgánico]
+    BA -->|Reciclable| BC[Almacenar en contenedor reciclable]
+    BA -->|Peligroso| BD[Almacenar en contenedor especial]
+    
+    BB --> BE[Recolector recoge residuos orgánicos]
+    BC --> BF[Recolector recoge residuos reciclables]
+    BD --> BG[Empresa especializada recoge residuos peligrosos]
+    
+    BE --> BH[Registrar disposición de residuos]
+    BF --> BH
+    BG --> BH
+    
+    %% REPORTES %%
+    BI[Generar reporte de limpieza y mantenimiento] --> BJ[Resumen de limpiezas diarias]
+    BJ --> BK[Resumen de mantenimientos]
+    BK --> BL[Resumen de fumigaciones]
+    BL --> BM[Resumen de residuos]
+    BM --> BN[Administrador revisa reporte]
+    BN --> BO{¿Cumple estándares?}
+    BO -->|Sí| BP[Archivar reporte]
+    BO -->|No| BQ[Implementar mejoras]
+    BQ --> BI
+```
+
+---
+
+## 3. Detalle de Actividades y Responsables
+
+| N° | Actividad | Responsable | Herramienta / Sistema | Frecuencia |
+| :--- | :--- | :--- | :--- | :--- |
+| **LIMPIEZA DIARIA** |
+| 1 | Limpieza inicial (salón, baños, cocina) | Personal de limpieza | Productos de limpieza | Diario (antes de abrir) |
+| 2 | Verificación de limpieza | Jefe de Sala / Jefe de Cocina | Lista de verificación | Diario |
+| 3 | Limpieza de mesas post-servicio | Mozo | Paños, desinfectante | Cada cliente |
+| 4 | Limpieza de baños cada 2 horas | Personal de limpieza | Productos de limpieza | Cada 2 horas |
+| 5 | Limpieza de cocina durante servicio | Ayudante de cocina | Paños, desinfectante | Continuo |
+| 6 | Registro de limpieza en sistema | Jefe de área | Sistema | Diario |
+| **LIMPIEZA PROFUNDA** |
+| 7 | Limpieza de equipos de cocina | Personal de limpieza / Cocinero | Productos especializados | Semanal / Mensual |
+| 8 | Limpieza de campanas y extractores | Personal de limpieza | Productos especializados | Semanal |
+| 9 | Limpieza de pisos y paredes | Personal de limpieza | Detergentes, desinfectantes | Semanal |
+| 10 | Limpieza de almacén y neveras | Encargado de almacén | Productos de limpieza | Quincenal |
+| 11 | Registro de limpieza profunda | Jefe de área | Sistema | Según frecuencia |
+| **MANTENIMIENTO DE EQUIPOS** |
+| 12 | Programar mantenimiento preventivo | Sistema | Módulo de mantenimiento | Automático |
+| 13 | Agenda mantenimiento | Administrador | Calendario | Según plan |
+| 14 | Realizar mantenimiento | Técnico externo | Herramientas | Según plan |
+| 15 | Registrar mantenimiento | Administrador | Sistema | Después de cada servicio |
+| 16 | Reportar falla de equipo | Cocinero / Mozo / Administrador | Sistema / WhatsApp | Cuando ocurre |
+| 17 | Contactar a técnico | Administrador | Teléfono / WhatsApp | Cuando ocurre |
+| 18 | Realizar reparación | Técnico externo | Herramientas / Repuestos | Cuando ocurre |
+| 19 | Registrar reparación | Administrador | Sistema | Después de cada servicio |
+| **CONTROL DE PLAGAS** |
+| 20 | Programar fumigación | Sistema | Módulo de mantenimiento | Mensual / Trimestral |
+| 21 | Agenda fumigación | Administrador | Calendario | Según plan |
+| 22 | Realizar fumigación | Empresa externa | Productos fumigantes | Según plan |
+| 23 | Verificar áreas fumigadas | Administrador | Lista de verificación | Después de fumigación |
+| 24 | Registrar fumigación | Administrador | Sistema | Después de cada servicio |
+| 25 | Reportar plaga | Cocinero / Mozo / Administrador | Sistema / WhatsApp | Cuando ocurre |
+| 26 | Fumigación de emergencia | Empresa externa | Productos fumigantes | Cuando ocurre |
+| 27 | Cerrar área afectada | Administrador | - | Cuando ocurre |
+| 28 | Registrar incidencia | Administrador | Sistema | Después de cada incidente |
+| **GESTIÓN DE RESIDUOS** |
+| 29 | Clasificar residuos | Personal de limpieza | Contenedores diferenciados | Diario |
+| 30 | Almacenar residuos orgánicos | Personal de limpieza | Contenedor orgánico | Diario |
+| 31 | Almacenar residuos reciclables | Personal de limpieza | Contenedor reciclable | Diario |
+| 32 | Almacenar residuos peligrosos | Personal de limpieza | Contenedor especial | Diario |
+| 33 | Recoger residuos | Recolector externo | - | Diario / Semanal |
+| 34 | Registrar disposición de residuos | Administrador | Sistema | Diario / Semanal |
+| **REPORTES** |
+| 35 | Generar reporte de limpieza | Sistema | Dashboard | Diario / Semanal |
+| 36 | Generar reporte de mantenimiento | Sistema | Dashboard | Mensual |
+| 37 | Generar reporte de fumigaciones | Sistema | Dashboard | Mensual |
+| 38 | Generar reporte de residuos | Sistema | Dashboard | Mensual |
+| 39 | Revisar reportes | Administrador | Dashboard | Semanal / Mensual |
+| 40 | Implementar mejoras | Administrador | Plan de acción | Según necesidad |
+
+---
+
+## 4. Plan de Limpieza y Mantenimiento
+
+### 4.1. Limpieza diaria (Antes de abrir)
+
+| Área | Actividad | Responsable | Productos | Tiempo estimado |
+| :--- | :--- | :--- | :--- | :--- |
+| **Salón** | Barrer y trapear piso | Personal de limpieza | Detergente, desinfectante | 30 min |
+| | Limpiar mesas y sillas | Personal de limpieza | Paños, desinfectante | 20 min |
+| | Limpiar ventanas y vidrios | Personal de limpieza | Limpiavidrios | 15 min |
+| | Ordenar decoración y menús | Personal de limpieza | - | 10 min |
+| **Baños** | Limpiar sanitarios y lavamanos | Personal de limpieza | Desinfectante, cloro | 20 min |
+| | Limpiar espejos y superficies | Personal de limpieza | Limpiavidrios | 10 min |
+| | Reponer papel higiénico y jabón | Personal de limpieza | Insumos | 5 min |
+| | Trapear piso | Personal de limpieza | Desinfectante | 10 min |
+| **Cocina** | Limpiar superficies de trabajo | Ayudante de cocina | Desinfectante | 15 min |
+| | Limpiar equipos (cocinas, freidoras) | Ayudante de cocina | Desengrasante | 20 min |
+| | Limpiar pisos | Ayudante de cocina | Desinfectante | 15 min |
+| | Verificar neveras y congeladores | Ayudante de cocina | - | 10 min |
+| **Almacén** | Organizar productos | Encargado de almacén | - | 15 min |
+| | Limpiar estantes y superficies | Encargado de almacén | Paños, desinfectante | 15 min |
+| | Verificar fechas de vencimiento | Encargado de almacén | - | 10 min |
+
+### 4.2. Limpieza durante el servicio
+
+| Área | Actividad | Responsable | Frecuencia |
+| :--- | :--- | :--- | :--- |
+| **Salón** | Limpiar mesas después de cada cliente | Mozo | Cada cliente |
+| | Barrer y trapear derrames | Personal de limpieza | Cuando ocurre |
+| | Ordenar sillas y decoración | Mozo | Continuo |
+| **Baños** | Limpiar sanitarios y lavamanos | Personal de limpieza | Cada 2 horas |
+| | Reponer papel y jabón | Personal de limpieza | Cada 2 horas |
+| | Trapear piso | Personal de limpieza | Cada 2 horas |
+| **Cocina** | Limpiar superficies de trabajo | Ayudante de cocina | Continuo |
+| | Limpiar equipos después de cada uso | Ayudante de cocina | Cada uso |
+| | Limpiar pisos | Ayudante de cocina | Continuo |
+
+### 4.3. Limpieza profunda (Semanal / Mensual)
+
+| Área | Actividad | Responsable | Frecuencia | Productos |
+| :--- | :--- | :--- | :--- | :--- |
+| **Cocina** | Limpieza de campanas y extractores | Personal de limpieza | Semanal | Desengrasante |
+| | Limpieza de hornos y freidoras | Personal de limpieza | Semanal | Desengrasante |
+| | Limpieza de pisos y paredes | Personal de limpieza | Semanal | Desinfectante, cloro |
+| | Desinfección de superficies | Personal de limpieza | Semanal | Desinfectante |
+| **Salón** | Limpieza de cortinas y tapices | Personal de limpieza | Mensual | Limpiador textil |
+| | Limpieza de pisos a fondo | Personal de limpieza | Mensual | Detergente, lustrador |
+| | Limpieza de lámparas y techos | Personal de limpieza | Mensual | Limpiavidrios |
+| **Baños** | Desinfección profunda | Personal de limpieza | Semanal | Desinfectante, cloro |
+| | Limpieza de tuberías y desagües | Personal de limpieza | Mensual | Desatascador |
+| **Almacén** | Limpieza de neveras y congeladores | Encargado de almacén | Quincenal | Desinfectante |
+| | Limpieza de estantes y productos | Encargado de almacén | Quincenal | Paños, desinfectante |
+
+### 4.4. Lista de verificación de limpieza diaria
+
+```
++------------------------------------------------------------------+
+|  ✅ LISTA DE VERIFICACIÓN DE LIMPIEZA - 15/01/2026              |
++------------------------------------------------------------------+
+| ÁREA: SALÓN                                                      |
+| [ ] Mesas y sillas limpias y ordenadas                          |
+| [ ] Pisos barridos y trapeados                                  |
+| [ ] Ventanas y vidrios limpios                                  |
+| [ ] Decoración y menús en orden                                |
+| [ ] Iluminación funcionando correctamente                     |
+| ÁREA: BAÑOS                                                     |
+| [ ] Sanitarios y lavamanos limpios                              |
+| [ ] Espejos y superficies limpias                              |
+| [ ] Papel higiénico y jabón disponibles                        |
+| [ ] Pisos limpios y secos                                      |
+| ÁREA: COCINA                                                    |
+| [ ] Superficies de trabajo limpias y desinfectadas             |
+| [ ] Equipos (cocinas, freidoras) limpios                      |
+| [ ] Pisos limpios y secos                                     |
+| [ ] Neveras y congeladores en orden                           |
+| ÁREA: ALMACÉN                                                   |
+| [ ] Productos organizados y etiquetados                       |
+| [ ] Estantes y superficies limpias                            |
+| [ ] Fechas de vencimiento verificadas                          |
++------------------------------------------------------------------+
+| RESPONSABLE: [Nombre]                                            |
+| FIRMA: ____________________                                     |
+| V°B° JEFE DE ÁREA: ____________________                        |
++------------------------------------------------------------------+
+```
+
+---
+
+## 5. Mantenimiento de Equipos
+
+### 5.1. Inventario de equipos
+
+| Equipo | Marca/Modelo | Ubicación | Estado | Último mantenimiento | Próximo mantenimiento |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Cocina industrial** | Garnica 4 quemadores | Cocina | ✅ Óptimo | 15/12/2025 | 15/03/2026 |
+| **Freidora** | Freidora X 20L | Cocina | ✅ Óptimo | 10/12/2025 | 10/03/2026 |
+| **Refrigerador** | Frigidaire 500L | Cocina | ✅ Óptimo | 05/01/2026 | 05/04/2026 |
+| **Congelador** | Frigidaire 300L | Almacén | ✅ Óptimo | 05/01/2026 | 05/04/2026 |
+| **Campana extractora** | Campana 120cm | Cocina | ⚠️ Regular | 20/12/2025 | 20/03/2026 |
+| **POS** | POS System v3 | Caja | ✅ Óptimo | 10/01/2026 | 10/04/2026 |
+| **Impresora de tickets** | Epson TM-T88 | Cocina | ✅ Óptimo | 10/01/2026 | 10/04/2026 |
+| **Lavavajillas** | Lavadora X | Cocina | ✅ Óptimo | 15/12/2025 | 15/03/2026 |
+| **Aire acondicionado** | Split 18000 BTU | Salón | ⚠️ Regular | 20/12/2025 | 20/03/2026 |
+
+### 5.2. Plan de mantenimiento preventivo
+
+| Equipo | Frecuencia | Actividad | Responsable |
+| :--- | :--- | :--- | :--- |
+| **Cocina industrial** | Trimestral | Limpieza de quemadores, verificación de válvulas. | Técnico externo |
+| **Freidora** | Trimestral | Cambio de aceite, limpieza de resistencias. | Técnico externo |
+| **Refrigerador / Congelador** | Trimestral | Verificación de temperatura, limpieza de condensadores. | Técnico externo |
+| **Campana extractora** | Bimestral | Limpieza de filtros, verificación de motor. | Técnico externo |
+| **POS** | Semestral | Actualización de software, verificación de hardware. | Proveedor de POS |
+| **Impresora de tickets** | Semestral | Limpieza de cabezales, verificación de conexiones. | Técnico externo |
+| **Lavavajillas** | Trimestral | Limpieza de filtros, verificación de bombas. | Técnico externo |
+| **Aire acondicionado** | Trimestral | Limpieza de filtros, verificación de gas refrigerante. | Técnico externo |
+
+### 5.3. Formulario de mantenimiento correctivo
+
+```
++------------------------------------------------------------+
+|  REGISTRO DE MANTENIMIENTO CORRECTIVO                      |
++------------------------------------------------------------+
+| N° de registro: MANT-001                                   |
+| Fecha: 15/01/2026                                          |
+| Hora reporte: 8:30 AM                                      |
++------------------------------------------------------------+
+| EQUIPO:                                                     |
+| Nombre: Campana extractora                                 |
+| Ubicación: Cocina                                          |
+| Marca/Modelo: Campana 120cm                                |
++------------------------------------------------------------+
+| PROBLEMA REPORTADO:                                         |
+| La campana no extrae el humo correctamente.               |
+| Se escucha un ruido inusual.                              |
++------------------------------------------------------------+
+| CAUSA PROBABLE:                                             |
+| Motor sobrecalentado, acumulación de grasa en filtros.    |
++------------------------------------------------------------+
+| SOLUCIÓN APLICADA:                                          |
+| Limpieza de filtros, revisión y reparación de motor.      |
++------------------------------------------------------------+
+| RESPONSABLE: Técnico Juan Pérez                            |
+| COSTO DE REPARACIÓN: S/ 150.00                            |
+| TIEMPO DE REPARACIÓN: 2 horas                             |
++------------------------------------------------------------+
+| ESTADO: Resuelto                                            |
+| FECHA DE FINALIZACIÓN: 15/01/2026                         |
++------------------------------------------------------------+
+```
+
+### 5.4. Flujo de mantenimiento preventivo y correctivo
+
+```mermaid
+graph TD
+    A[Equipo en operación] --> B{¿Mantenimiento programado?}
+    B -->|Sí| C[Sistema genera alerta]
+    C --> D[Administrador agenda mantenimiento]
+    D --> E[Técnico realiza mantenimiento]
+    E --> F[Registrar mantenimiento]
+    F --> G[Equipo vuelve a operación]
+    
+    B -->|No| H{¿Equipo falla?}
+    H -->|No| A
+    H -->|Sí| I[Reportar falla al administrador]
+    I --> J[Administrador contacta a técnico]
+    J --> K[Técnico repara equipo]
+    K --> L{¿Reparación exitosa?}
+    L -->|Sí| M[Registrar reparación]
+    L -->|No| N[Solicitar repuestos o nuevo técnico]
+    N --> K
+    M --> G
+```
+
+---
+
+## 6. Control de Plagas
+
+### 6.1. Plan de fumigación
+
+| Área | Frecuencia | Tipo de tratamiento | Responsable |
+| :--- | :--- | :--- | :--- |
+| **Cocina** | Mensual | Fumigación contra cucarachas, moscas, roedores | Empresa externa |
+| **Almacén** | Mensual | Fumigación contra cucarachas, roedores | Empresa externa |
+| **Salón** | Bimestral | Fumigación contra moscas, mosquitos | Empresa externa |
+| **Baños** | Mensual | Fumigación contra moscas, cucarachas | Empresa externa |
+| **Exterior** | Trimestral | Fumigación contra roedores, insectos | Empresa externa |
+
+### 6.2. Registro de fumigaciones
+
+| Fecha | Área | Empresa | Producto utilizado | Próxima fumigación | Responsable |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 15/01/2026 | Cocina, Almacén | Fumigaciones Lima | Fipronil | 15/02/2026 | Administrador |
+| 15/01/2026 | Baños, Salón | Fumigaciones Lima | Cipermetrina | 15/03/2026 | Administrador |
+| 20/12/2025 | Exterior | Fumigaciones Lima | Rodenticida | 20/03/2026 | Administrador |
+
+### 6.3. Medidas preventivas contra plagas
+
+| Medida | Descripción | Responsable | Frecuencia |
+| :--- | :--- | :--- | :--- |
+| **Sellado de grietas** | Sellar grietas y rendijas en paredes y pisos. | Administrador | Semestral |
+| **Mallas en ventanas** | Colocar mallas en ventanas para evitar ingreso de insectos. | Administrador | Una vez |
+| **Trampas para roedores** | Colocar trampas en almacén y áreas exteriores. | Administrador | Mensual |
+| **Limpieza de desagües** | Limpiar y desinfectar desagües regularmente. | Personal de limpieza | Semanal |
+| **Almacenamiento adecuado** | Almacenar alimentos en recipientes cerrados. | Encargado de almacén | Diario |
+| **Eliminación de residuos** | Retirar residuos diariamente. | Personal de limpieza | Diario |
+
+### 6.4. Formulario de detección de plagas
+
+```
++------------------------------------------------------------+
+|  REGISTRO DE DETECCIÓN DE PLAGAS                           |
++------------------------------------------------------------+
+| N° de registro: PLAGA-001                                  |
+| Fecha: 15/01/2026                                          |
+| Hora detección: 10:30 AM                                  |
++------------------------------------------------------------+
+| ÁREA AFECTADA:                                              |
+| [x] Cocina                                                 |
+| [ ] Almacén                                                |
+| [ ] Salón                                                  |
+| [ ] Baños                                                  |
+| [ ] Exterior                                               |
++------------------------------------------------------------+
+| TIPO DE PLAGA:                                              |
+| [x] Cucarachas                                             |
+| [ ] Moscas                                                 |
+| [ ] Roedores                                               |
+| [ ] Hormigas                                               |
+| [ ] Otro: _______________                                 |
++------------------------------------------------------------+
+| NIVEL DE INFESTACIÓN:                                       |
+| [ ] Leve (1-5 individuos)                                  |
+| [x] Moderado (6-20 individuos)                            |
+| [ ] Severo (>20 individuos)                                |
++------------------------------------------------------------+
+| ACCIÓN TOMADA:                                              |
+| - Se contactó a empresa de fumigación.                    |
+| - Se cerró el área afectada.                              |
+| - Se realizó limpieza profunda.                           |
++------------------------------------------------------------+
+| RESPONSABLE: Administrador                                 |
++------------------------------------------------------------+
+```
+
+---
+
+## 7. Gestión de Residuos
+
+### 7.1. Clasificación de residuos
+
+| Tipo de residuo | Ejemplos | Contenedor | Disposición final |
+| :--- | :--- | :--- | :--- |
+| **Orgánico** | Restos de comida, cáscaras, residuos de preparación | Contenedor verde | Recolector municipal (diario) |
+| **Reciclable** | Botellas de vidrio, plásticos, latas, papel, cartón | Contenedor azul | Recolector reciclable (semanal) |
+| **Peligroso** | Aceite usado, pilas, productos químicos | Contenedor rojo | Empresa especializada (mensual) |
+| **No reciclable** | Servilletas usadas, envases de plástico no reciclables | Contenedor negro | Recolector municipal (diario) |
+
+### 7.2. Registro de disposición de residuos
+
+| Fecha | Tipo de residuo | Cantidad (kg) | Empresa recolectora | Responsable |
+| :--- | :--- | :--- | :--- | :--- |
+| 15/01/2026 | Orgánico | 15 kg | Municipalidad de Lima | Personal de limpieza |
+| 15/01/2026 | Reciclable | 5 kg | Recicla Perú | Personal de limpieza |
+| 15/01/2026 | Peligroso | 2 kg | Residuos S.A. | Administrador |
+| 15/01/2026 | No reciclable | 10 kg | Municipalidad de Lima | Personal de limpieza |
+
+---
+
+## 8. Reportes de Limpieza y Mantenimiento
+
+### 8.1. Reporte de limpieza diaria
+
+| Área | Limpieza inicial | Limpieza durante servicio | Limpieza final | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| **Salón** | ✅ Realizado | ✅ Realizado | ✅ Realizado | Excelente |
+| **Baños** | ✅ Realizado | ✅ Realizado | ✅ Realizado | Excelente |
+| **Cocina** | ✅ Realizado | ✅ Realizado | ✅ Realizado | Excelente |
+| **Almacén** | ✅ Realizado | - | ✅ Realizado | Excelente |
+
+### 8.2. Reporte mensual de mantenimiento
+
+| Equipo | Mantenimiento preventivo | Mantenimiento correctivo | Estado | Próximo mantenimiento |
+| :--- | :--- | :--- | :--- | :--- |
+| Cocina industrial | 15/12/2025 | - | ✅ Óptimo | 15/03/2026 |
+| Freidora | 10/12/2025 | - | ✅ Óptimo | 10/03/2026 |
+| Refrigerador | 05/01/2026 | - | ✅ Óptimo | 05/04/2026 |
+| Congelador | 05/01/2026 | - | ✅ Óptimo | 05/04/2026 |
+| Campana extractora | 20/12/2025 | 15/01/2026 | ⚠️ Regular | 20/03/2026 |
+| POS | 10/01/2026 | - | ✅ Óptimo | 10/04/2026 |
+| Impresora de tickets | 10/01/2026 | - | ✅ Óptimo | 10/04/2026 |
+| Lavavajillas | 15/12/2025 | - | ✅ Óptimo | 15/03/2026 |
+| Aire acondicionado | 20/12/2025 | - | ⚠️ Regular | 20/03/2026 |
+
+### 8.3. Reporte de fumigaciones y plagas
+
+| Mes | Fumigaciones programadas | Fumigaciones de emergencia | Incidencias de plagas | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| Enero | 2 | 0 | 0 | ✅ Sin incidencias |
+| Diciembre | 2 | 1 | 1 (cucarachas) | ⚠️ Una incidencia |
+| Noviembre | 2 | 0 | 0 | ✅ Sin incidencias |
+| Octubre | 2 | 0 | 0 | ✅ Sin incidencias |
+
+### 8.4. Reporte de residuos
+
+| Semana | Orgánico (kg) | Reciclable (kg) | Peligroso (kg) | No reciclable (kg) | Total (kg) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Semana 1 | 105 | 35 | 4 | 70 | 214 |
+| Semana 2 | 110 | 30 | 3 | 75 | 218 |
+| Semana 3 | 98 | 28 | 4 | 65 | 195 |
+| Semana 4 | 112 | 32 | 3 | 80 | 227 |
+| **TOTAL** | **425** | **125** | **14** | **290** | **854** |
+
+---
+
+## 9. KPIs de Limpieza y Mantenimiento
+
+| KPI | ¿Qué mide? | Meta | ¿Cómo se calcula? |
+| :--- | :--- | :--- | :--- |
+| **Cumplimiento de limpieza** | % de tareas de limpieza completadas. | > 95% | Tareas completadas / Total tareas × 100 |
+| **Tiempo de inactividad de equipos** | Horas que los equipos están fuera de servicio. | < 2 horas/mes | Horas de inactividad / Mes |
+| **Tiempo de respuesta a fallas** | Tiempo entre reporte y reparación. | < 4 horas | Tiempo de respuesta promedio |
+| **Incidencias de plagas** | Número de incidencias de plagas. | 0 por mes | N° de incidencias / Mes |
+| **Cumplimiento de fumigación** | % de fumigaciones realizadas a tiempo. | 100% | Fumigaciones realizadas / Programadas × 100 |
+| **Costo de mantenimiento** | Gasto en mantenimiento vs. ingresos. | < 2% de ingresos | Gasto mantenimiento / Ingresos × 100 |
+| **Reducción de residuos** | % de reducción de residuos no reciclables. | > 5% anual | (Residuos año anterior - Residuos año actual) / Residuos año anterior × 100 |
+| **Satisfacción del cliente (limpieza)** | % de clientes satisfechos con limpieza. | > 95% | Clientes satisfechos / Total clientes encuestados × 100 |
+
+---
+
+## 10. Resumen del Flujo (Versión Simplificada)
+
+| Paso | Responsable | Tiempo estimado | Frecuencia |
+| :--- | :--- | :--- | :--- |
+| **LIMPIEZA DIARIA** |
+| 1. Limpieza inicial | Personal de limpieza | 2 horas | Diario |
+| 2. Verificación | Jefe de área | 30 min | Diario |
+| 3. Limpieza durante servicio | Mozos / Ayudantes | Continuo | Diario |
+| 4. Limpieza final | Personal de limpieza | 1 hora | Diario |
+| **LIMPIEZA PROFUNDA** |
+| 5. Limpieza de equipos | Personal de limpieza | 2 horas | Semanal |
+| 6. Limpieza de campanas | Personal de limpieza | 1 hora | Semanal |
+| 7. Limpieza de neveras | Encargado de almacén | 1 hora | Quincenal |
+| **MANTENIMIENTO** |
+| 8. Programar mantenimiento | Sistema | Automático | Según plan |
+| 9. Realizar mantenimiento | Técnico | 2-4 horas | Trimestral |
+| 10. Reportar falla | Cocinero / Mozo | 5 min | Cuando ocurre |
+| 11. Realizar reparación | Técnico | 2-4 horas | Cuando ocurre |
+| **CONTROL DE PLAGAS** |
+| 12. Programar fumigación | Sistema | Automático | Mensual |
+| 13. Realizar fumigación | Empresa externa | 2 horas | Mensual |
+| 14. Reportar plaga | Cocinero / Mozo | 5 min | Cuando ocurre |
+| **RESIDUOS** |
+| 15. Clasificar residuos | Personal de limpieza | 30 min | Diario |
+| 16. Almacenar residuos | Personal de limpieza | 15 min | Diario |
+| 17. Registrar disposición | Administrador | 15 min | Diario |
+| **REPORTES** |
+| 18. Generar reportes | Sistema | Automático | Diario / Mensual |
+| 19. Revisar reportes | Administrador | 30 min | Semanal |
+
+---
+
+## 11. Preguntas para validar y cerrar este proceso
+
+Antes de pasar al siguiente proceso, confírmame:
+
+1. **¿Actualmente tienes un plan de limpieza estructurado o es improvisado?** Improvisado
+
+2. **¿Tienes personal dedicado a limpieza o lo hacen los mozos y cocineros?** Mozos y cocineros
+
+3. **¿Realizas mantenimiento preventivo de equipos actualmente o solo correctivo?** Correctivo
+
+4. **¿Tienes contrato con una empresa de fumigación o lo manejas internamente?** Internamente
+
+5. **¿Cómo manejas los residuos y desechos en tu restaurante?** Se junta en un deposito y se vota al día siguiente
+
+---

@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  # Base de Datos PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: softrestaurant_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-soft_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-soft_password_2026}
+      POSTGRES_DB: ${DB_NAME:-soft_restaurant_db}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-soft_user} -d ${DB_NAME:-soft_restaurant_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Servidor Backend (Node.js + Express + Prisma + Socket.io)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: softrestaurant_backend
+    restart: always
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: ${PORT:-3001}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://soft_user:soft_password_2026@db:5432/soft_restaurant_db?schema=public}
+      JWT_SECRET: ${JWT_SECRET:-super_secret_jwt_key_softrestaurant_2026}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-12h}
+    ports:
+      - "${PORT:-3001}:3001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Frontend (React PWA)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: softrestaurant_frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

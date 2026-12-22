@@ -1,0 +1,669 @@
+¡Excelente! Vamos con el **PROCESO 7: GESTIÓN DE MARKETING Y COMUNICACIÓN**. Este proceso es clave para atraer nuevos clientes, fidelizar a los existentes, y mantener una buena reputación en el mercado.
+
+---
+
+# PROCESO 7: GESTIÓN DE MARKETING Y COMUNICACIÓN
+
+## 1. Objetivo del Proceso
+Gestionar todas las actividades de marketing y comunicación del restaurante para atraer nuevos clientes, fidelizar a los existentes, mantener una buena reputación online, y promocionar eventos y promociones especiales.
+
+---
+
+## 2. Diagrama de Flujo (Completo)
+
+```mermaid
+graph TD
+    %% ESTRATEGIA DE MARKETING %%
+    A[Administrador define objetivos de marketing] --> B[Define presupuesto]
+    B --> C[Define canales de comunicación]
+    C --> D[Define calendario de campañas]
+    
+    %% REDES SOCIALES %%
+    E[Community Manager programa contenido] --> F[Crear publicaciones]
+    F --> G[Publicar en redes sociales]
+    G --> H[Interactuar con seguidores]
+    H --> I[Responder comentarios y mensajes]
+    I --> J[Monitorear métricas]
+    J --> K{¿Buen rendimiento?}
+    K -->|Sí| L[Mantener estrategia]
+    K -->|No| M[Ajustar contenido y estrategia]
+    M --> E
+    
+    %% REPUTACIÓN ONLINE %%
+    N[Cliente deja reseña en Google/TripAdvisor] --> O{¿Reseña positiva?}
+    O -->|Sí| P[Community Manager agradece y responde]
+    O -->|No| Q[Community Manager responde y ofrece solución]
+    Q --> R[Administrador contacta al cliente]
+    R --> S{¿Se resolvió?}
+    S -->|Sí| T[Cliente actualiza reseña]
+    S -->|No| U[Se registra queja en sistema]
+    P --> V[Registrar reseña en sistema]
+    T --> V
+    U --> V
+    
+    %% CAMPAÑAS PROMOCIONALES %%
+    W[Administrador define promoción] --> X[Define público objetivo]
+    X --> Y[Define canales de difusión]
+    Y --> Z[Community Manager crea contenido]
+    Z --> AA[Publicar promoción en canales]
+    AA --> AB[Clientes reciben promoción]
+    AB --> AC{¿Clientes responden?}
+    AC -->|Sí| AD[Clientes visitan y usan promoción]
+    AC -->|No| AE[Administrador evalúa ajustes]
+    AE --> W
+    
+    %% WHATSAPP BUSINESS %%
+    AF[Administrador configura WhatsApp Business] --> AG[Configurar mensajes automáticos]
+    AG --> AH[Configurar catálogo de productos]
+    AH --> AI[Clientes contactan por WhatsApp]
+    AI --> AJ{¿Tipo de consulta?}
+    AJ -->|Reservas| AK[Administrador confirma reserva]
+    AJ -->|Consultas| AL[Administrador responde consulta]
+    AJ -->|Pedidos| AM[Administrador toma pedido]
+    AK --> AN[Registrar en sistema]
+    AL --> AN
+    AM --> AN
+    
+    %% EVENTOS ESPECIALES %%
+    AO[Administrador define evento] --> AP[Define fecha, lugar y temática]
+    AP --> AQ[Define presupuesto]
+    AQ --> AR[Community Manager promociona evento]
+    AR --> AS[Clientes se inscriben o confirman]
+    AS --> AT{¿Cupo lleno?}
+    AT -->|Sí| AU[Cerrar inscripciones]
+    AT -->|No| AV[Seguir promocionando]
+    AU --> AW[Realizar evento]
+    AV --> AW
+    AW --> AX[Encuesta de satisfacción post-evento]
+    AX --> AY[Registrar resultados]
+    
+    %% ALIANZAS Y CONVENIOS %%
+    AZ[Administrador identifica posibles alianzas] --> BA[Contactar empresas]
+    BA --> BB{¿Interés mutuo?}
+    BB -->|Sí| BC[Definir términos del convenio]
+    BB -->|No| BD[Buscar otras opciones]
+    BC --> BE[Firmar convenio]
+    BE --> BF[Promocionar alianza]
+    BF --> BG[Clientes de ambas empresas se benefician]
+    
+    %% REPORTES DE MARKETING %%
+    BH[Community Manager genera reporte mensual] --> BI[Resumen de redes sociales]
+    BI --> BJ[Resumen de campañas]
+    BJ --> BK[Resumen de reputación online]
+    BK --> BL[Resumen de eventos]
+    BL --> BM[Resumen de alianzas]
+    BM --> BN[Administrador revisa reporte]
+    BN --> BO{¿Cumple objetivos?}
+    BO -->|Sí| BP[Mantener estrategia]
+    BO -->|No| BQ[Ajustar estrategia]
+    BQ --> A
+```
+
+---
+
+## 3. Detalle de Actividades y Responsables
+
+| N° | Actividad | Responsable | Herramienta / Sistema |
+| :--- | :--- | :--- | :--- |
+| **ESTRATEGIA DE MARKETING** |
+| 1 | Definir objetivos de marketing | Administrador | Plan de marketing |
+| 2 | Definir presupuesto | Administrador | Sistema / Excel |
+| 3 | Definir canales de comunicación | Administrador | Plan de marketing |
+| 4 | Definir calendario de campañas | Administrador | Calendario / Sistema |
+| **REDES SOCIALES** |
+| 5 | Programar contenido | Community Manager | Redes sociales / Programador |
+| 6 | Crear publicaciones | Community Manager | Canva / Photoshop / Editor |
+| 7 | Publicar en redes sociales | Community Manager | Facebook / Instagram / TikTok |
+| 8 | Interactuar con seguidores | Community Manager | Redes sociales |
+| 9 | Responder comentarios y mensajes | Community Manager | Redes sociales |
+| 10 | Monitorear métricas | Community Manager | Meta Business Suite / Hootsuite |
+| 11 | Ajustar estrategia | Community Manager / Administrador | Plan de marketing |
+| **REPUTACIÓN ONLINE** |
+| 12 | Monitorear reseñas | Community Manager | Google Maps / TripAdvisor |
+| 13 | Responder reseñas positivas | Community Manager | Google Maps / TripAdvisor |
+| 14 | Responder reseñas negativas | Community Manager | Google Maps / TripAdvisor |
+| 15 | Contactar cliente insatisfecho | Administrador | Teléfono / WhatsApp |
+| 16 | Registrar reseñas en sistema | Community Manager | Sistema CRM |
+| **CAMPAÑAS PROMOCIONALES** |
+| 17 | Definir promoción | Administrador | Plan de marketing |
+| 18 | Definir público objetivo | Administrador | Segmentación CRM |
+| 19 | Definir canales de difusión | Administrador | Plan de marketing |
+| 20 | Crear contenido promocional | Community Manager | Canva / Editor |
+| 21 | Publicar promoción | Community Manager | Redes sociales / WhatsApp |
+| 22 | Monitorear respuesta | Community Manager | Métricas de campaña |
+| 23 | Ajustar promoción (si es necesario) | Administrador | Plan de marketing |
+| **WHATSAPP BUSINESS** |
+| 24 | Configurar WhatsApp Business | Administrador | WhatsApp Business |
+| 25 | Configurar mensajes automáticos | Administrador | WhatsApp Business |
+| 26 | Configurar catálogo de productos | Administrador | WhatsApp Business |
+| 27 | Atender consultas por WhatsApp | Administrador / Mozo | WhatsApp Business |
+| 28 | Registrar consultas en sistema | Administrador | Sistema CRM |
+| **EVENTOS ESPECIALES** |
+| 29 | Definir evento | Administrador | Plan de marketing |
+| 30 | Definir fecha, lugar y temática | Administrador | Plan de marketing |
+| 31 | Definir presupuesto | Administrador | Sistema / Excel |
+| 32 | Promocionar evento | Community Manager | Redes sociales / WhatsApp |
+| 33 | Gestionar inscripciones | Administrador | Formulario / Sistema |
+| 34 | Realizar evento | Administrador / Jefes | - |
+| 35 | Encuesta post-evento | Administrador | Formulario / WhatsApp |
+| 36 | Registrar resultados | Administrador | Sistema |
+| **ALIANZAS Y CONVENIOS** |
+| 37 | Identificar posibles alianzas | Administrador | Networking / Contactos |
+| 38 | Contactar empresas | Administrador | Correo / Teléfono |
+| 39 | Definir términos del convenio | Administrador | Documento formal |
+| 40 | Firmar convenio | Administrador | Contrato |
+| 41 | Promocionar alianza | Community Manager | Redes sociales / WhatsApp |
+| **REPORTES DE MARKETING** |
+| 42 | Generar reporte de redes sociales | Community Manager | Meta Business Suite / Hootsuite |
+| 43 | Generar reporte de campañas | Community Manager | Sistema / Excel |
+| 44 | Generar reporte de reputación online | Community Manager | Google Maps / TripAdvisor |
+| 45 | Generar reporte de eventos | Administrador | Sistema |
+| 46 | Generar reporte de alianzas | Administrador | Sistema |
+| 47 | Revisar reportes | Administrador | Dashboard / Reportes |
+| 48 | Ajustar estrategia | Administrador | Plan de marketing |
+
+---
+
+## 4. Redes Sociales: Estrategia y Contenido
+
+### 4.1. Canales de comunicación
+
+| Canal | Público objetivo | Tipo de contenido | Frecuencia de publicación |
+| :--- | :--- | :--- | :--- |
+| **Instagram** | Jóvenes y adultos (18-45 años) | Fotos de platos, videos cortos, historias, reels | Diaria (3-5 publicaciones/semana) |
+| **Facebook** | Adultos (25-60 años) | Fotos, eventos, promociones, reseñas | Diaria (3-4 publicaciones/semana) |
+| **TikTok** | Jóvenes (16-30 años) | Videos cortos, tendencias, detrás de cámaras | 2-3 veces por semana |
+| **WhatsApp Business** | Todos los clientes | Promociones, reservas, atención al cliente | Diaria |
+| **Google Maps** | Todos los clientes | Reseñas, fotos, información del negocio | Constante |
+| **TripAdvisor** | Turistas y comensales | Reseñas, fotos, información del negocio | Constante |
+| **YouTube** | Todos los públicos | Videos de recetas, tours por el restaurante | Mensual |
+
+### 4.2. Calendario de contenido (ejemplo semanal)
+
+| Día | Tema | Tipo de contenido | Canal | Objetivo |
+| :--- | :--- | :--- | :--- | :--- |
+| **Lunes** | Plato del día | Foto + descripción | Instagram, Facebook | Atraer clientes |
+| **Martes** | Promoción de la semana | Carousel + descripción | Instagram, Facebook, WhatsApp | Generar ventas |
+| **Miércoles** | Detrás de cámaras | Video corto (Reel) | Instagram, TikTok | Humanizar marca |
+| **Jueves** | Reseña de cliente | Captura de reseña + agradecimiento | Instagram, Facebook | Fomentar confianza |
+| **Viernes** | Evento especial | Post + link de inscripción | Instagram, Facebook, WhatsApp | Promocionar evento |
+| **Sábado** | Video de plato estrella | Reel con música | Instagram, TikTok | Atraer clientes |
+| **Domingo** | Frase inspiradora / Cierre | Imagen + texto | Instagram, Facebook | Engagement |
+
+### 4.3. Ejemplo de publicación en redes sociales
+
+```
+📣 ¡NUEVO PLATO EN NUESTRO MENÚ! 🍽️
+
+Presentamos nuestro nuevo **Lomo Saltado Premium**, preparado con lomo de res angus, papa nativa, y nuestra salsa secreta.
+
+✨ Acompañado de arroz graneado y papas fritas crujientes.
+
+📍 Disponible desde hoy en nuestro restaurante.
+📞 Reserva tu mesa al 987-654-321
+
+🎉 PRECIO DE LANZAMIENTO: S/ 28.00 (válido hasta el 31 de enero)
+
+#Restaurante #ComidaPeruana #LomoSaltado #NuevoPlato #Gastronomía
+
+[Imagen del plato]
+```
+
+---
+
+## 5. Reputación Online: Gestión de Reseñas
+
+### 5.1. Flujo de gestión de reseñas
+
+```mermaid
+graph TD
+    A[Cliente deja reseña] --> B{¿Plataforma?}
+    B -->|Google Maps| C[Community Manager revisa]
+    B -->|TripAdvisor| C
+    B -->|Facebook| C
+    B -->|Instagram| C
+    
+    C --> D{¿Reseña positiva?}
+    D -->|Sí| E[Community Manager agradece y responde]
+    D -->|No| F[Community Manager responde con empatía]
+    
+    F --> G[Sistema genera alerta]
+    G --> H[Administrador contacta al cliente]
+    H --> I{¿Se resolvió?}
+    I -->|Sí| J[Cliente actualiza reseña]
+    I -->|No| K[Registrar queja en sistema]
+    K --> L[Analizar causa raíz]
+    L --> M[Implementar mejora]
+    
+    E --> N[Registrar reseña en sistema]
+    J --> N
+    N --> O[Actualizar reputación del restaurante]
+```
+
+### 5.2. Plantillas de respuesta a reseñas
+
+**Respuesta a reseña positiva:**
+```
+¡Hola [Nombre del cliente]! 🌟
+
+Muchas gracias por tu increíble reseña y por tomarte el tiempo de compartir tu experiencia. Nos alegra mucho saber que disfrutaste de nuestros platos y que tuviste una excelente atención.
+
+¡Te esperamos muy pronto para seguir sorprendiéndote con nuevos sabores!
+
+Un saludo,
+El equipo de [Nombre del Restaurante] 🍽️
+```
+
+**Respuesta a reseña negativa:**
+```
+Hola [Nombre del cliente],
+
+Lamentamos mucho que tu experiencia no haya sido la esperada. Para nosotros es muy importante la opinión de nuestros clientes y queremos mejorar.
+
+Por favor, permítenos conocer más detalles de lo sucedido para poder resolverlo. Puedes contactarnos al 987-654-321 o escribirnos por WhatsApp.
+
+Esperamos tener la oportunidad de brindarte una experiencia que esté a la altura de tus expectativas.
+
+Saludos cordiales,
+El equipo de [Nombre del Restaurante] 🍽️
+```
+
+### 5.3. Dashboard de reputación online
+
+```
++------------------------------------------------------------------+
+|  📊 DASHBOARD DE REPUTACIÓN ONLINE - MES ENERO 2026            |
++------------------------------------------------------------------+
+| PLATAFORMA | CALIFICACIÓN | RESEÑAS + | RESEÑAS - | TOTAL      |
+|------------|--------------|-----------|-----------|------------|
+| Google Maps | 4.7 ⭐      | 35        | 3         | 38         |
+| TripAdvisor | 4.5 ⭐      | 28        | 5         | 33         |
+| Facebook    | 4.8 ⭐      | 20        | 2         | 22         |
+| Instagram   | 4.6 ⭐      | 15        | 1         | 16         |
+| TOTAL       | 4.65 ⭐     | 98        | 11        | 109        |
++------------------------------------------------------------------+
+| CALIFICACIÓN GENERAL: 4.65 ⭐ (Excelente)                        |
+| TASA DE RESPUESTA: 95% (respondidas 103 de 109)                 |
++------------------------------------------------------------------+
+| TEMAS MÁS MENCIONADOS:                                           |
+| 1. Atención del mozo (45%) ✅                                   |
+| 2. Calidad de la comida (30%) ✅                                |
+| 3. Ambiente del local (15%) ✅                                  |
+| 4. Tiempo de espera (10%) 🟡 Mejorar                           |
++------------------------------------------------------------------+
+```
+
+---
+
+## 6. Campañas Promocionales
+
+### 6.1. Tipos de promociones
+
+| Tipo de promoción | Descripción | Ejemplo | Frecuencia |
+| :--- | :--- | :--- | :--- |
+| **Descuento por %** | Descuento sobre el total de la cuenta. | 20% de descuento en todos los platos | Mensual |
+| **2x1** | Paga uno, llevas dos. | 2x1 en postres los jueves | Semanal |
+| **Promoción por día** | Oferta especial para un día específico. | Lunes de Lomo Saltado S/ 25.00 | Semanal |
+| **Happy Hour** | Descuento en bebidas en horario específico. | 2x1 en cervezas de 5-7 PM | Diario |
+| **Cumpleaños** | Oferta especial para el cumpleañero. | 20% de descuento en tu cumpleaños | Mensual |
+| **Temporada** | Promoción por temporada o festividad. | Menú especial por Fiestas Patrias | Anual |
+| **Referido** | Descuento por recomendar a un amigo. | 15% para ti y 15% para tu amigo | Permanente |
+| **Lanzamiento** | Promoción para nuevos platos. | Nuevo plato a S/ 28.00 (lanzamiento) | Puntual |
+
+### 6.2. Ejemplo de campaña promocional: "Lunes de Lomo Saltado"
+
+```
++------------------------------------------------------------+
+|  CAMPAÑA PROMOCIONAL: "LUNES DE LOMO SALTADO"             |
++------------------------------------------------------------+
+| Objetivo: Aumentar ventas los días lunes (baja afluencia).|
+| Duración: 1 mes (4 lunes)                                  |
+| Público objetivo: Clientes frecuentes y nuevos.           |
++------------------------------------------------------------+
+| PROMOCIÓN:                                                 |
+| - Lomo Saltado a S/ 25.00 (precio regular S/ 30.00)      |
+| - Incluye bebida gratis (chicha morada o limonada).       |
++------------------------------------------------------------+
+| CANALES DE DIFUSIÓN:                                       |
+| - Instagram: 3 posts (lunes, miércoles, viernes previos)  |
+| - Facebook: 2 posts (martes y jueves previos)             |
+| - WhatsApp Business: Envío masivo a clientes frecuentes.  |
+| - Google Maps: Actualizar promoción en el perfil.        |
++------------------------------------------------------------+
+| PRESUPUESTO:                                               |
+| - Diseño de contenido: S/ 100.00                          |
+| - Publicidad en redes: S/ 200.00                          |
+| - Descuento en platos: S/ 5.00 por plato (estimado 50)  |
+| TOTAL: S/ 550.00                                          |
++------------------------------------------------------------+
+| MÉTRICAS DE ÉXITO:                                         |
+| - Aumento de ventas: +20% los lunes.                     |
+| - Nuevos clientes: +10% de clientes nuevos.               |
+| - Engagement en redes: +50% en interacciones.             |
++------------------------------------------------------------+
+| RESPONSABLE: Community Manager + Administrador            |
++------------------------------------------------------------+
+```
+
+---
+
+## 7. WhatsApp Business
+
+### 7.1. Configuración de WhatsApp Business
+
+| Configuración | Descripción | Ejemplo |
+| :--- | :--- | :--- |
+| **Perfil de negocio** | Nombre, dirección, horario, categoría. | Restaurante "Sabor Peruano" - Av. Principal 123 |
+| **Catálogo de productos** | Platos, bebidas, postres con fotos y precios. | Ver catálogo completo |
+| **Mensajes automáticos** | Mensajes de bienvenida, ausencia, confirmación. | "Gracias por contactarnos, te atenderemos en breve." |
+| **Etiquetas de clientes** | Clasificar clientes por categoría. | Frecuente, VIP, Nuevo, Cumpleañero |
+| **Respuestas rápidas** | Mensajes predefinidos para consultas comunes. | "Nuestro horario es de 11 AM a 11 PM" |
+
+### 7.2. Mensajes automáticos
+
+**Mensaje de bienvenida:**
+```
+¡Hola! 👋 Bienvenido a [Nombre del Restaurante].
+
+Somos un restaurante de comida peruana con los mejores platos tradicionales.
+
+📍 Dirección: Av. Principal 123, Lima
+📞 Teléfono: 987-654-321
+🕒 Horario: 11:00 AM - 11:00 PM (todos los días)
+
+¿En qué podemos ayudarte?
+- Reservas
+- Consultas sobre el menú
+- Promociones
+- Delivery
+
+¡Esperamos atenderte pronto! 🍽️
+```
+
+**Mensaje de confirmación de reserva:**
+```
+¡Hola [Nombre del cliente]! ✅
+
+Tu reserva ha sido confirmada:
+📅 Fecha: [Fecha]
+🕒 Hora: [Hora]
+👥 Personas: [Número]
+📍 Mesa: [Número]
+
+Te esperamos en Av. Principal 123, Lima.
+
+Si necesitas modificar o cancelar tu reserva, contáctanos con anticipación.
+
+¡Nos vemos pronto! 🍽️
+```
+
+### 7.3. Gestión de contactos en WhatsApp
+
+| Etiqueta | Criterio | Acción |
+| :--- | :--- | :--- |
+| **VIP** | Gasto > S/ 1,000/mes o visita > 5 veces/mes | Ofertas exclusivas, invitación a eventos. |
+| **Frecuente** | Visita > 2 veces/mes | Promociones especiales, descuentos. |
+| **Ocasional** | Visita 1 vez al mes | Recordatorios, ofertas de temporada. |
+| **Inactivo** | No visita > 30 días | Campaña de reactivación. |
+| **Cumpleañero** | Mes de cumpleaños | Oferta especial de cumpleaños. |
+| **Nuevo** | Registro en el último mes | Mensaje de bienvenida + oferta. |
+
+---
+
+## 8. Eventos Especiales
+
+### 8.1. Tipos de eventos
+
+| Tipo de evento | Descripción | Ejemplo | Frecuencia |
+| :--- | :--- | :--- | :--- |
+| **Cata de vinos** | Degustación de vinos con maridaje. | Noche de vinos peruanos | Trimestral |
+| **Noche temática** | Cena con temática específica. | Noche de música criolla | Mensual |
+| **Clase de cocina** | Taller de cocina para clientes. | Clase de ceviche | Mensual |
+| **Evento de cumpleaños** | Celebración de cumpleaños de clientes. | Cumpleaños en el restaurante | Variable |
+| **Evento corporativo** | Eventos para empresas. | Cena de fin de año de empresas | Anual |
+| **Lanzamiento de menú** | Presentación de nuevos platos. | Lanzamiento de menú de verano | Semestral |
+| **Fechas especiales** | Día de la Madre, Navidad, etc. | Cena de Navidad | Anual |
+
+### 8.2. Planificación de evento: "Noche de Sabor Peruano"
+
+```
++------------------------------------------------------------+
+|  PLAN DE EVENTO: "NOCHE DE SABOR PERUANO"                 |
++------------------------------------------------------------+
+| Fecha: 15 de febrero de 2026                               |
+| Hora: 8:00 PM - 11:00 PM                                  |
+| Lugar: Restaurante "Sabor Peruano" - Salón principal      |
+| Capacidad: 50 personas                                     |
++------------------------------------------------------------+
+| TEMÁTICA:                                                  |
+| - Cena de 3 tiempos con maridaje de vinos.                |
+| - Música criolla en vivo (trío de guitarra, cajón y voz). |
+| - Degustación de pisco sour.                              |
++------------------------------------------------------------+
+| MENÚ:                                                      |
+| - Entrada: Ceviche de pescado y mariscos.                 |
+| - Principal: Lomo Saltado Premium.                        |
+| - Postre: Suspiro a la Limeña.                           |
+| - Bebida: Pisco sour de cortesía.                        |
+| - Vino: Maridaje con vinos peruanos (3 copas).           |
++------------------------------------------------------------+
+| PRECIO POR PERSONA: S/ 120.00                              |
+| PACK POR PAREJA: S/ 220.00 (incluye 2 copas extra)       |
++------------------------------------------------------------+
+| PRESUPUESTO:                                               |
+| - Alimentos y bebidas: S/ 2,500.00                        |
+| - Músicos: S/ 1,000.00                                   |
+| - Decoración: S/ 500.00                                  |
+| - Publicidad: S/ 500.00                                  |
+| TOTAL: S/ 4,500.00                                        |
++------------------------------------------------------------+
+| INGRESO ESTIMADO: 40 personas × S/ 120.00 = S/ 4,800.00 |
+| GANANCIA ESTIMADA: S/ 300.00 (sin incluir ventas extras) |
++------------------------------------------------------------+
+| PROMOCIÓN:                                                 |
+| - Redes sociales: 2 semanas antes.                        |
+| - WhatsApp: Envío a clientes frecuentes y VIP.            |
+| - Google Maps: Actualizar evento en perfil.               |
+| - Colaboración con influencers de gastronomía.            |
++------------------------------------------------------------+
+| RESPONSABLE: Administrador + Community Manager            |
++------------------------------------------------------------+
+```
+
+### 8.3. Encuesta post-evento
+
+```
++------------------------------------------------------------+
+|  ENCUESTA POST-EVENTO - "NOCHE DE SABOR PERUANO"          |
++------------------------------------------------------------+
+| 1. ¿Cómo calificas la calidad de la comida?               |
+|    ⭐ 1  ⭐ 2  ⭐ 3  ⭐ 4  ⭐ 5                            |
+|                                                           |
+| 2. ¿Cómo calificas el maridaje de vinos?                 |
+|    ⭐ 1  ⭐ 2  ⭐ 3  ⭐ 4  ⭐ 5                            |
+|                                                           |
+| 3. ¿Cómo calificas la música en vivo?                    |
+|    ⭐ 1  ⭐ 2  ⭐ 3  ⭐ 4  ️⭐ 5                            |
+|                                                           |
+| 4. ¿Recomendarías este evento a tus amigos?              |
+|    👍 Sí  👎 No                                          |
+|                                                           |
+| 5. ¿Te gustaría asistir a futuros eventos?              |
+|    👍 Sí  👎 No                                          |
+|                                                           |
+| 6. ¿Algún comentario adicional?                          |
+|    [Espacio para texto]                                  |
++------------------------------------------------------------+
+```
+
+---
+
+## 9. Alianzas y Convenios
+
+### 9.1. Tipos de alianzas
+
+| Tipo de alianza | Descripción | Ejemplo |
+| :--- | :--- | :--- |
+| **Con hoteles** | Recomendación mutua con hoteles cercanos. | Hotel XYZ recomienda el restaurante a sus huéspedes. |
+| **Con agencias de turismo** | Incluir el restaurante en tours gastronómicos. | Agencia ABC incluye el restaurante en su ruta. |
+| **Con empresas** | Descuentos para empleados de empresas. | Descuento del 10% para empleados de Empresa XYZ. |
+| **Con influencers** | Colaboración con influencers de gastronomía. | Influencer promociona el restaurante a cambio de comida. |
+| **Con proveedores** | Alianzas para obtener mejores precios. | Proveedor de vinos ofrece descuentos por volumen. |
+| **Con otros restaurantes** | Alianzas para eventos conjuntos. | Restaurante A y B organizan noche de chefs. |
+
+### 9.2. Ejemplo de convenio con hotel
+
+```
++------------------------------------------------------------+
+|  CONVENIO DE COLABORACIÓN MUTUA                            |
++------------------------------------------------------------+
+| Entre:                                                     |
+| Restaurante "Sabor Peruano" (RUC: 12345678901)            |
+| Y: Hotel "Lima Palace" (RUC: 98765432109)                 |
++------------------------------------------------------------+
+| OBJETO DEL CONVENIO:                                       |
+| Promocionar mutuamente los servicios de ambas empresas.   |
++------------------------------------------------------------+
+| CONDICIONES:                                               |
+| 1. El restaurante ofrece un 15% de descuento a los        |
+|    huéspedes del hotel que presenten su tarjeta de        |
+|    habitación.                                            |
+| 2. El hotel recomienda el restaurante a sus huéspedes     |
+|    como opción gastronómica.                              |
+| 3. El restaurante coloca material promocional en la       |
+|    recepción del hotel.                                   |
+| 4. El hotel coloca material promocional en el restaurante.|
+| 5. Ambas empresas promocionan la alianza en sus redes     |
+|    sociales.                                              |
++------------------------------------------------------------+
+| DURACIÓN: 1 año (renovable)                               |
++------------------------------------------------------------+
+| Fecha: 15 de enero de 2026                                |
+| Firma: ________________________ (Restaurante)            |
+| Firma: ________________________ (Hotel)                  |
++------------------------------------------------------------+
+```
+
+### 9.3. Seguimiento de alianzas
+
+| Alianza | Empresa | Beneficio | Clientes generados | Ingreso generado | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Hotel Lima Palace | Hotel | 15% descuento | 25 | S/ 1,500 | Activo |
+| Agencia Turismo Peru | Agencia | 10% comisión | 12 | S/ 720 | Activo |
+| Empresa Tecnología S.A. | Empresa | 10% descuento | 8 | S/ 480 | Activo |
+| Influencer @foodie_lima | Influencer | Comida gratis | 15 | S/ 900 | Finalizado |
+| **TOTAL** | - | - | **60** | **S/ 3,600** | - |
+
+---
+
+## 10. Reportes de Marketing
+
+### 10.1. Reporte mensual de redes sociales
+
+| Métrica | Instagram | Facebook | TikTok | Total |
+| :--- | :--- | :--- | :--- | :--- |
+| **Seguidores** | 1,500 | 1,200 | 800 | 3,500 |
+| **Seguidores nuevos** | 150 | 80 | 120 | 350 |
+| **Publicaciones** | 25 | 20 | 12 | 57 |
+| **Alcance** | 15,000 | 10,000 | 8,000 | 33,000 |
+| **Interacciones** | 1,200 | 800 | 600 | 2,600 |
+| **Tasa de engagement** | 8% | 8% | 7.5% | 7.8% |
+| **Visitas al perfil** | 500 | 300 | 200 | 1,000 |
+| **Reservas generadas** | 20 | 10 | 5 | 35 |
+| **Ingreso generado** | S/ 1,600 | S/ 800 | S/ 400 | S/ 2,800 |
+
+### 10.2. Reporte de campañas promocionales
+
+| Campaña | Inversión | Alcance | Interacciones | Reservas | Ingreso generado | ROI |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Lunes de Lomo | S/ 550 | 5,000 | 400 | 25 | S/ 1,250 | 127% |
+| Happy Hour | S/ 200 | 3,000 | 250 | 15 | S/ 750 | 275% |
+| 2x1 Postres | S/ 300 | 4,000 | 350 | 20 | S/ 1,000 | 233% |
+| Cumpleaños | S/ 100 | 1,000 | 100 | 10 | S/ 500 | 400% |
+| **TOTAL** | **S/ 1,150** | **13,000** | **1,100** | **70** | **S/ 3,500** | **204%** |
+
+### 10.3. Reporte de reputación online
+
+| Plataforma | Reseñas + | Reseñas - | Total | Calificación | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Google Maps | 35 | 3 | 38 | 4.7 ⭐ | Excelente |
+| TripAdvisor | 28 | 5 | 33 | 4.5 ⭐ | Bueno |
+| Facebook | 20 | 2 | 22 | 4.8 ⭐ | Excelente |
+| Instagram | 15 | 1 | 16 | 4.6 ⭐ | Bueno |
+| **TOTAL** | **98** | **11** | **109** | **4.65 ⭐** | **Excelente** |
+
+### 10.4. Reporte de eventos
+
+| Evento | Fecha | Asistentes | Ingreso | Costo | Ganancia | Satisfacción |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Noche de Sabor Peruano | 15/01/2026 | 40 | S/ 4,800 | S/ 4,500 | S/ 300 | 4.8 ⭐ |
+| Cata de Vinos | 20/01/2026 | 25 | S/ 3,750 | S/ 3,200 | S/ 550 | 4.5 ⭐ |
+| Clase de Ceviche | 25/01/2026 | 15 | S/ 1,500 | S/ 1,200 | S/ 300 | 4.9 ⭐ |
+| **TOTAL** | - | **80** | **S/ 10,050** | **S/ 8,900** | **S/ 1,150** | **4.73 ⭐** |
+
+---
+
+## 11. KPIs de Marketing y Comunicación
+
+| KPI | ¿Qué mide? | Meta | ¿Cómo se calcula? |
+| :--- | :--- | :--- | :--- |
+| **ROI de marketing** | Retorno de inversión en marketing. | > 200% | (Ingreso generado - Inversión) / Inversión × 100 |
+| **Tasa de engagement** | Interacciones en redes sociales. | > 5% | Interacciones / Alcance × 100 |
+| **Tasa de respuesta** | % de reseñas respondidas. | > 90% | Reseñas respondidas / Total reseñas × 100 |
+| **Calificación promedio** | Calificación en plataformas online. | > 4.5 ⭐ | Suma de calificaciones / N° de reseñas |
+| **Costo por adquisición** | Costo de atraer un nuevo cliente. | < S/ 20 | Gasto en marketing / Nuevos clientes |
+| **Tasa de conversión** | % de clientes que reservan por redes. | > 10% | Reservas generadas / Visitas al perfil × 100 |
+| **ROI de eventos** | Retorno de inversión en eventos. | > 150% | (Ingreso evento - Costo evento) / Costo evento × 100 |
+| **Tasa de retención (marketing)** | % de clientes que vuelven después de promoción. | > 20% | Clientes que vuelven / Clientes que usaron promoción × 100 |
+
+---
+
+## 12. Resumen del Flujo (Versión Simplificada)
+
+| Paso | Responsable | Tiempo estimado |
+| :--- | :--- | :--- |
+| **ESTRATEGIA** |
+| 1. Definir objetivos de marketing | Administrador | 2 horas (mensual) |
+| 2. Definir presupuesto | Administrador | 1 hora (mensual) |
+| 3. Definir calendario de campañas | Administrador | 2 horas (mensual) |
+| **REDES SOCIALES** |
+| 4. Programar contenido | Community Manager | 2 horas (semanal) |
+| 5. Crear publicaciones | Community Manager | 3 horas (semanal) |
+| 6. Publicar e interactuar | Community Manager | 1 hora (diario) |
+| 7. Monitorear métricas | Community Manager | 30 min (diario) |
+| **REPUTACIÓN ONLINE** |
+| 8. Monitorear reseñas | Community Manager | 30 min (diario) |
+| 9. Responder reseñas | Community Manager | 1 hora (diario) |
+| 10. Contactar clientes insatisfechos | Administrador | 30 min (según sea necesario) |
+| **CAMPAÑAS** |
+| 11. Definir promoción | Administrador | 1 hora (semanal) |
+| 12. Crear contenido promocional | Community Manager | 2 horas (semanal) |
+| 13. Publicar promoción | Community Manager | 30 min (semanal) |
+| **WHATSAPP** |
+| 14. Atender consultas | Administrador / Mozo | 1 hora (diario) |
+| 15. Gestionar contactos | Administrador | 30 min (semanal) |
+| **EVENTOS** |
+| 16. Planificar evento | Administrador | 5 horas (mensual) |
+| 17. Promocionar evento | Community Manager | 3 horas (mensual) |
+| 18. Realizar evento | Administrador / Jefes | Variable |
+| **REPORTES** |
+| 19. Generar reportes | Community Manager / Administrador | 2 horas (mensual) |
+| 20. Revisar y ajustar estrategia | Administrador | 2 horas (mensual) |
+
+---
+
+## 13. Preguntas para validar y cerrar este proceso
+
+Antes de pasar al siguiente proceso, confírmame:
+
+1. **¿Tienes actualmente un Community Manager o alguien encargado de redes sociales?** ¿O lo manejas tú mismo? Lo manejo yo
+
+2. **¿Qué canales de marketing utilizas actualmente?** (Redes sociales, WhatsApp, Google Maps, etc.) Redes Sociales
+
+3. **¿Realizas eventos especiales en tu restaurante?** ¿Con qué frecuencia? Todavía, pero se esta planteando ello
+
+4. **¿Tienes alianzas con otras empresas o hoteles actualmente?** ¿Te gustaría tenerlas? SI, ME GUSTARÍA TENERLOS
+
+5. **¿Cuál es tu mayor desafío en marketing actualmente?** (Ej. falta de tiempo, bajo engagement, pocas reseñas, etc.) TODO...
+
+---

@@ -1,0 +1,391 @@
+¡Perfecto! Vamos con el **PROCESO 3: FACTURACIÓN, CIERRE DE CAJA Y REPORTES**. Este es el proceso financiero y administrativo que cierra el ciclo operativo del restaurante.
+
+---
+
+# PROCESO 3: FACTURACIÓN, CIERRE DE CAJA Y REPORTES
+
+## 1. Objetivo del Proceso
+Gestionar el cierre financiero del día, consolidar todos los métodos de pago (Yape, Plin, Efectivo, Tarjeta), generar comprobantes electrónicos, realizar el arqueo de caja, y producir reportes gerenciales para la toma de decisiones.
+
+---
+
+## 2. Diagrama de Flujo (Completo)
+
+```mermaid
+graph TD
+    A[Cliente solicita pagar] --> B{Sistema verifica: ¿Pagó antes o después?}
+    
+    B -->|Pagó antes| C[Mozo valida que el pedido esté completado]
+    C --> D[Sistema genera Boleta Electrónica automática]
+    D --> E[Boleta enviada por WhatsApp/Correo]
+    E --> F[Cliente se retira]
+    F --> G[Mozo libera la mesa]
+    
+    B -->|Paga después| H[Mozo genera la cuenta en el POS]
+    H --> I[Sistema muestra el total a pagar]
+    I --> J{¿Qué método de pago elige?}
+    
+    J -->|Efectivo| K[Mozo recibe el efectivo]
+    K --> L[Mozo ingresa el monto en el POS]
+    L --> M[Sistema calcula el vuelto]
+    M --> N[Mozo entrega vuelto al cliente]
+    N --> O[Sistema registra pago en efectivo]
+    
+    J -->|Yape/Plin| P[Mozo muestra QR de la cuenta del restaurante]
+    P --> Q[Cliente realiza la transferencia]
+    Q --> R[Cliente muestra el comprobante al mozo]
+    R --> S[Mozo valida visualmente la transferencia]
+    S --> T[Sistema registra pago con Yape/Plin]
+    
+    J -->|Tarjeta Débito/Crédito| U[Mozo pasa la tarjeta por el POS bancario]
+    U --> V[Cliente ingresa su clave]
+    V --> W[POS bancario aprueba o rechaza]
+    W --> X{¿Aprobado?}
+    X -->|Sí| Y[POS imprime voucher]
+    Y --> Z[Sistema registra pago con tarjeta]
+    X -->|No| AA[Mozo informa al cliente y ofrece otro método]
+    AA --> J
+    
+    O --> AB[Sistema genera Boleta Electrónica]
+    T --> AB
+    Z --> AB
+    AB --> AC[Boleta enviada por WhatsApp/Correo]
+    AC --> AD[Cliente se retira]
+    AD --> AE[Mozo libera la mesa]
+    
+    %% CIERRE DE CAJA - DIARIO %%
+    AE --> AF[FIN del día]
+    AF --> AG[Cajero o administrador inicia cierre de caja]
+    AG --> AH[Sistema consolida todos los pagos del día]
+    AH --> AI[Resumen de ventas por método de pago]
+    AI --> AJ{¿Coinciden los montos?}
+    
+    AJ -->|Sí| AK[Sistema genera reporte de cierre]
+    AJ -->|No| AL[Se detecta diferencia]
+    AL --> AM[Cajero revisa transacciones manualmente]
+    AM --> AN{¿Error del sistema?}
+    AN -->|Sí| AO[Ajuste en el sistema y corrección]
+    AN -->|No| AP[Se reporta diferencia al administrador]
+    AP --> AQ[Se investigan discrepancias]
+    
+    AK --> AR[Reporte de ventas por mesa]
+    AK --> AS[Reporte de ventas por mozo]
+    AK --> AT[Reporte de ventas por plato]
+    AK --> AU[Reporte de inventario y mermas]
+    AK --> AV[Reporte de propinas]
+    AK --> AW[Reporte de clientes frecuentes]
+    
+    AR --> AX[Administrador revisa reportes]
+    AS --> AX
+    AT --> AX
+    AU --> AX
+    AV --> AX
+    AW --> AX
+    
+    AX --> AY{¿Todo correcto?}
+    AY -->|Sí| AZ[Sistema consolida cierre del día]
+    AY -->|No| BA[Ajustes necesarios]
+    BA --> AK
+    
+    AZ --> BB[Generar archivo para SUNAT]
+    BB --> BC[Cierre de caja finalizado]
+    BC --> BD[FIN - Día cerrado]
+```
+
+---
+
+## 3. Detalle de Actividades y Responsables
+
+| N° | Actividad | Responsable | Herramienta / Sistema |
+| :--- | :--- | :--- | :--- |
+| **PAGOS (durante el servicio)** |
+| 1 | Cliente solicita pagar | Cliente | - |
+| 2 | Mozo genera cuenta en el POS | Mozo | POS / App de mozo |
+| 3 | Sistema calcula total a pagar | Sistema | POS |
+| 4 | Mozo procesa pago en efectivo | Mozo | POS + Caja registradora |
+| 5 | Mozo procesa pago con Yape/Plin | Mozo | App Yape/Plin + POS |
+| 6 | Mozo procesa pago con tarjeta | Mozo | POS bancario (pinpad) |
+| 7 | Sistema registra el pago | Sistema | POS / Base de datos |
+| 8 | Sistema genera boleta electrónica | Sistema | API SUNAT |
+| 9 | Sistema envía boleta por WhatsApp/Correo | Sistema | Motor de envíos |
+| 10 | Mozo libera la mesa | Mozo | POS / App de mozo |
+| **CIERRE DE CAJA (al final del día)** |
+| 11 | Iniciar cierre de caja | Cajero / Administrador | Módulo de cierre |
+| 12 | Sistema consolida todos los pagos | Sistema | Reporte automático |
+| 13 | Verificar diferencias de caja | Cajero | Arqueo físico vs. sistema |
+| 14 | Investigar discrepancias | Administrador | Historial de transacciones |
+| 15 | Generar reportes gerenciales | Sistema | Dashboard / PDF / Excel |
+| 16 | Conciliar con proveedores | Administrador | Reporte de compras vs. ventas |
+| 17 | Generar archivo para SUNAT | Sistema | Archivo XML / TXT |
+| 18 | Cerrar turno de cajero y mozos | Administrador | Sistema |
+
+---
+
+## 4. Métodos de Pago y su Registro
+
+### 4.1. Tabla de métodos de pago
+
+| Método | ¿Cómo se procesa? | ¿Registro en sistema? | ¿Comprobante? |
+| :--- | :--- | :--- | :--- |
+| **Efectivo** | Mozo recibe el dinero, ingresa monto en POS, calcula vuelto. | Sí | Boleta electrónica |
+| **Yape** | Cliente escanea QR, paga, muestra comprobante al mozo. Mozo valida visualmente. | Sí (manual - mozo marca como "pagado") | Boleta electrónica |
+| **Plin** | Cliente escanea QR, paga, muestra comprobante al mozo. Mozo valida visualmente. | Sí (manual - mozo marca como "pagado") | Boleta electrónica |
+| **Tarjeta Débito/Crédito** | Mozo pasa tarjeta por pinpad. POS bancario procesa. | Sí (automático - integración POS-Sistema) | Boleta electrónica + Voucher bancario |
+| **Transferencia bancaria** | Cliente transfiere a cuenta del restaurante. Mozo valida en el dashboard. | Sí (manual - mozo marca como "pagado") | Boleta electrónica |
+
+### 4.2. Flujo de validación de Yape/Plin
+
+Dado que Yape y Plin **no tienen API pública**, el flujo es semiautomático:
+
+| Paso | Responsable | Acción |
+| :--- | :--- | :--- |
+| 1 | Mozo | Muestra QR de la cuenta del restaurante al cliente. |
+| 2 | Cliente | Escanea QR, realiza el pago desde su app. |
+| 3 | Cliente | Muestra la pantalla de "Pago exitoso" al mozo. |
+| 4 | Mozo | Verifica visualmente: nombre, monto, hora, y que el estado sea "Completado". |
+| 5 | Mozo | Marca en el POS como "Pagado con Yape/Plin" e ingresa el monto. |
+| 6 | Sistema | Registra el pago y genera boleta. |
+| 7 | Mozo | Guarda el comprobante (opcional: foto del pago del cliente). |
+
+**Recomendación de seguridad:** Implementar un **número de operación** que el cliente debe ingresar en el sistema o decirle al mozo para validar.
+
+---
+
+## 5. Arqueo de Caja (Cierre del Día)
+
+### 5.1. Proceso de arqueo
+
+| Paso | Responsable | Acción |
+| :--- | :--- | :--- |
+| 1 | Cajero | Cuenta el efectivo físico en la caja. |
+| 2 | Cajero | Suma los comprobantes de pago (Yape/Plin/Tarjeta). |
+| 3 | Cajero | Ingresa al sistema el "Arqueo físico" (monto contado). |
+| 4 | Sistema | Compara el arqueo físico con el "Arqueo del sistema" (ventas registradas). |
+| 5 | Sistema | Calcula la diferencia (sobrante o faltante). |
+| 6 | Cajero | Si hay diferencia, revisa transacciones manualmente. |
+| 7 | Administrador | Aprueba el cierre de caja (si todo está correcto). |
+| 8 | Sistema | Registra el cierre de caja en el historial. |
+
+### 5.2. Formato del arqueo
+
+```
++------------------------------------------------------------------+
+|  💰 ARQUEO DE CAJA - FECHA: 01/01/2026                          |
++------------------------------------------------------------------+
+| DETALLE                        | SISTEMA   | FÍSICO   | DIF.     |
+|--------------------------------|-----------|----------|----------|
+| Efectivo                       | S/ 2,500  | S/ 2,480 | -S/ 20   |
+| Yape                           | S/ 1,200  | S/ 1,200 | S/ 0     |
+| Plin                           | S/ 800    | S/ 800   | S/ 0     |
+| Tarjeta Débito                 | S/ 900    | S/ 900   | S/ 0     |
+| Tarjeta Crédito                | S/ 600    | S/ 600   | S/ 0     |
+| Transferencia                  | S/ 300    | S/ 300   | S/ 0     |
+|--------------------------------|-----------|----------|----------|
+| TOTAL                          | S/ 6,300  | S/ 6,280 | -S/ 20   |
++------------------------------------------------------------------+
+| 🚨 ALERTA: Diferencia de -S/ 20 en efectivo.                     |
+| Revisar: Vuelto mal entregado, error en registro, o robo.       |
++------------------------------------------------------------------+
+```
+
+---
+
+## 6. Reportes Gerenciales Generados al Cierre
+
+### 6.1. Reporte de Ventas por Mesa
+
+| Mesa | Total Venta | % del total | Clientes | Promedio por cliente |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | S/ 350 | 5.6% | 4 | S/ 87.50 |
+| 2 | S/ 280 | 4.4% | 2 | S/ 140.00 |
+| 3 | S/ 420 | 6.7% | 6 | S/ 70.00 |
+| ... | ... | ... | ... | ... |
+| **Total** | **S/ 6,300** | **100%** | **45** | **S/ 140.00** |
+
+**Utilidad:** Identificar qué mesas generan más ingreso (mesas grandes) y cuáles menos (mesas de 1 persona).
+
+---
+
+### 6.2. Reporte de Ventas por Mozo
+
+| Mozo | Mesas atendidas | Total Venta | Propinas | Promedio por mesa |
+| :--- | :--- | :--- | :--- | :--- |
+| Carlos | 8 | S/ 1,800 | S/ 90 | S/ 225 |
+| María | 7 | S/ 1,500 | S/ 75 | S/ 214 |
+| Luis | 6 | S/ 1,200 | S/ 60 | S/ 200 |
+| **Total** | **21** | **S/ 4,500** | **S/ 225** | **S/ 214** |
+
+**Utilidad:** Evaluar desempeño de mozos, incentivar a los mejores, y detectar si algún mozo está descuidando mesas.
+
+---
+
+### 6.3. Reporte de Ventas por Plato (Top 10)
+
+| Plato | Unidades vendidas | Ingreso total | % del total | Margen de ganancia |
+| :--- | :--- | :--- | :--- | :--- |
+| Lomo Saltado | 15 | S/ 450 | 7.1% | 55% |
+| Ceviche | 12 | S/ 480 | 7.6% | 50% |
+| Aji de Gallina | 10 | S/ 300 | 4.8% | 60% |
+| ... | ... | ... | ... | ... |
+| **Total** | **120** | **S/ 6,300** | **100%** | **52%** |
+
+**Utilidad:** Identificar los platos estrella (mayor venta) y los que deben promocionarse o retirarse del menú.
+
+---
+
+### 6.4. Reporte de Horas de Mayor Afluencia
+
+| Hora | N° de pedidos | Ingreso total | Promedio por pedido |
+| :--- | :--- | :--- | :--- |
+| 12:00 - 13:00 | 5 | S/ 250 | S/ 50 |
+| 13:00 - 14:00 | 20 | S/ 1,200 | S/ 60 |
+| 14:00 - 15:00 | 15 | S/ 900 | S/ 60 |
+| 19:00 - 20:00 | 8 | S/ 560 | S/ 70 |
+| 20:00 - 21:00 | 18 | S/ 1,260 | S/ 70 |
+| 21:00 - 22:00 | 12 | S/ 840 | S/ 70 |
+| **Total** | **78** | **S/ 5,010** | **S/ 64** |
+
+**Utilidad:** Planificar personal (cocina y sala) en las horas pico.
+
+---
+
+### 6.5. Reporte de Inventario y Mermas
+
+| Ingrediente | Stock inicial | Comprado | Usado | Merma | Stock final | % merma |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Papa | 20 kg | 5 kg | 18 kg | 0.5 kg | 6.5 kg | 2.8% |
+| Limón | 15 kg | 3 kg | 14 kg | 0.8 kg | 3.2 kg | 5.3% |
+| Pescado | 10 kg | 0 kg | 9 kg | 0.3 kg | 0.7 kg | 3.3% |
+| ... | ... | ... | ... | ... | ... | ... |
+| **Total** | **100 kg** | **20 kg** | **90 kg** | **5 kg** | **25 kg** | **5.0%** |
+
+**Utilidad:** Controlar pérdidas, ajustar compras, y detectar robos o malas prácticas.
+
+---
+
+### 6.6. Reporte de Clientes Frecuentes
+
+| Cliente | Celular | Visitas | Total gastado | Promedio por visita |
+| :--- | :--- | :--- | :--- | :--- |
+| Juan Pérez | 987654321 | 5 | S/ 450 | S/ 90 |
+| María García | 987123456 | 3 | S/ 320 | S/ 107 |
+| ... | ... | ... | ... | ... |
+
+**Utilidad:** Ofrecer descuentos o promociones a clientes leales (programa de fidelización).
+
+---
+
+## 7. Conciliación con SUNAT (Obligaciones Tributarias)
+
+### 7.1. Requisitos legales en Perú
+
+| Obligación | Frecuencia | Responsable |
+| :--- | :--- | :--- |
+| Emisión de boletas electrónicas | Cada venta | Sistema (automático) |
+| Envío de comprobantes a SUNAT | Diario (dentro de 24h) | Sistema (automático) |
+| Declaración de ventas (Renta) | Mensual | Contador |
+| Pago de IGV (18%) | Mensual | Contador |
+| Declaración de percepciones/retenciones | Mensual | Contador |
+
+### 7.2. Flujo de envío a SUNAT
+
+```mermaid
+graph LR
+    A[Sistema genera boleta] --> B[Boleta en formato XML]
+    B --> C[Sistema firma digitalmente el XML]
+    C --> D[Se envía a SUNAT vía OSE]
+    D --> E{¿Aprobado?}
+    E -->|Sí| F[SUNAT devuelve CDR]
+    F --> G[Sistema almacena el CDR]
+    G --> H[Boleta válida]
+    E -->|No| I[Sistema recibe error]
+    I --> J[Se corrige y reenvía]
+```
+
+---
+
+## 8. Gestión de Propinas
+
+| Tipo de propina | ¿Cómo se registra? | ¿Quién la recibe? | ¿Cómo se reparte? |
+| :--- | :--- | :--- | :--- |
+| **Efectivo** | Cliente deja propina en la mesa o la entrega al mozo. | Mozo | Se reparte entre mozos y cocina según política (ej. 70% mozos, 30% cocina). |
+| **Yape/Plin** | Cliente puede incluir propina al pagar (ingresa monto extra). | Mozo (en su cuenta) | Se reparte según política. |
+| **Tarjeta** | Cliente puede incluir propina en el POS bancario. | Mozo (en su cuenta) | Se reparte según política. |
+| **Propina automática** | Sistema sugiere un % (ej. 10%) al cliente al pagar. | Mozo | Se reparte según política. |
+
+**Nota:** La propina en Perú **no está gravada con IGV** y se considera ingreso del trabajador.
+
+---
+
+## 9. Cierre de Turno de Mozos y Cajeros
+
+### 9.1. Cierre de turno de mozo
+
+| Paso | Responsable | Acción |
+| :--- | :--- | :--- |
+| 1 | Mozo | Solicita cierre de turno en el sistema. |
+| 2 | Sistema | Muestra el resumen de mesas atendidas, ventas y propinas del mozo. |
+| 3 | Mozo | Confirma que los datos son correctos. |
+| 4 | Sistema | Registra el cierre de turno. |
+| 5 | Administrador | Aprueba el cierre (opcional). |
+
+### 9.2. Cierre de turno de cajero
+
+| Paso | Responsable | Acción |
+| :--- | :--- | :--- |
+| 1 | Cajero | Realiza el arqueo físico de caja. |
+| 2 | Cajero | Ingresa el arqueo en el sistema. |
+| 3 | Sistema | Compara con el arqueo del sistema. |
+| 4 | Cajero | Si hay diferencia, la investiga. |
+| 5 | Administrador | Aprueba el cierre de caja. |
+| 6 | Sistema | Genera el reporte de cierre. |
+
+---
+
+## 10. Indicadores Clave de Desempeño (KPIs) Financieros
+
+| KPI | ¿Qué mide? | Meta | ¿Cómo se calcula? |
+| :--- | :--- | :--- | :--- |
+| **Ticket promedio por cliente** | Gasto promedio por comensal. | > S/ 50 | Ingreso total / N° de clientes |
+| **Rotación de mesas** | N° de veces que se usa cada mesa en un día. | > 3 veces | N° de pedidos / N° de mesas |
+| **% de pago con QR (Yape/Plin)** | Adopción digital. | > 30% | Pagos digitales / Total pagos |
+| **Margen de ganancia bruta** | Rentabilidad del restaurante. | > 50% | (Ventas - Costo de ventas) / Ventas |
+| **Merma** | % de desperdicio de ingredientes. | < 5% | (Inventario inicial - Inventario final) / Ventas |
+| **Propina promedio** | Propina por cliente. | > S/ 5 | Total propinas / N° de clientes |
+| **Boletas electrónicas enviadas** | Cumplimiento SUNAT. | 100% | Boletas enviadas / Boletas generadas |
+
+---
+
+## 11. Resumen del Flujo (Versión Simplificada)
+
+| Paso | Responsable | Tiempo estimado |
+| :--- | :--- | :--- |
+| **Pagos durante el servicio** |
+| 1. Cliente solicita pagar | Cliente | - |
+| 2. Mozo genera cuenta en POS | Mozo | 1 min |
+| 3. Sistema muestra total | Sistema | 1 seg |
+| 4. Mozo procesa pago | Mozo | 1-3 min |
+| 5. Sistema registra pago | Sistema | 1 seg |
+| 6. Sistema genera boleta electrónica | Sistema | 5 seg |
+| 7. Sistema envía boleta al cliente | Sistema | 5 seg |
+| 8. Mozo libera mesa | Mozo | 30 seg |
+| **Cierre de caja (final del día)** |
+| 9. Cajero inicia cierre | Cajero | 1 min |
+| 10. Sistema consolida pagos | Sistema | 1 min |
+| 11. Cajero realiza arqueo físico | Cajero | 15-30 min |
+| 12. Sistema compara y genera reportes | Sistema | 2 min |
+| 13. Administrador revisa y aprueba | Administrador | 10-20 min |
+| 14. Sistema genera archivo SUNAT | Sistema | 1 min |
+| 15. Cierre finalizado | - | - |
+
+---
+
+## 12. Preguntas para validar y cerrar este proceso
+
+Antes de dar por terminado el Proceso 3, necesito que me confirmes:
+
+¿Cómo manejas las propinas? POR AHORA SE REPARTE ENTRE MOZO Y COCINA,CUANTO PORCENTAJE CREES CONVENIENTE, COMO ES PARA EMPEZAR, ALGO BAJO NO CREES?
+¿Tienes un cajero dedicado o el mismo mozo maneja el cobro? Cajero dedicado sera, aunque como es pequeño, pero con proyección a expandirse, que dices?
+¿Quieres que el sistema genere reportes en PDF o Excel para enviar al administrador/contador? SÍ
+¿Con qué frecuencia realizas el cierre de caja? Diario
+¿Necesitas algún reporte adicional no mencionado? Reporte de platos mas devueltos, de mozos con menos ventas, clientes mas frecuentes, fechas mas vendidas, metodo de pago mas usado, etc.

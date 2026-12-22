@@ -1,0 +1,61 @@
+export enum Rol {
+  ADMIN = 'ADMIN',
+  MOZO = 'MOZO',
+  COCINERO = 'COCINERO',
+  CAJERO = 'CAJERO'
+}
+
+export enum EstadoMesa {
+  LIBRE = 'LIBRE',
+  PRE_OCUPADA = 'PRE_OCUPADA',
+  OCUPADA = 'OCUPADA',
+  PENDIENTE_PAGO = 'PENDIENTE_PAGO',
+  MANTENIMIENTO = 'MANTENIMIENTO'
+}
+
+export enum OrigenPedido {
+  MOZO = 'MOZO',
+  QR_AUTOGESTION = 'QR_AUTOGESTION',
+  DELIVERY = 'DELIVERY',
+  LLEVAR = 'LLEVAR'
+}
+
+export enum EstadoPedido {
+  BORRADOR = 'BORRADOR',
+  CONFIRMADO = 'CONFIRMADO',
+  EN_PREPARACION = 'EN_PREPARACION',
+  LISTO = 'LISTO',
+  ENTREGADO = 'ENTREGADO',
+  CERRADO = 'CERRADO',
+  CANCELADO = 'CANCELADO'
+}
+
+export enum EstadoDetalle {
+  EN_COLA = 'EN_COLA',
+  PREPARANDO = 'PREPARANDO',
+  LISTO = 'LISTO',
+  ENTREGADO = 'ENTREGADO',
+  CANCELADO = 'CANCELADO'
+}
+
+export enum CategoriaPlato {
+  ENTRADAS = 'ENTRADAS',
+  FONDOS = 'FONDOS',
+  BEBIDAS = 'BEBIDAS',
+  POSTRES = 'POSTRES',
+  OTROS = 'OTROS'
+}
+
+export enum TipoMovimiento {
+  ENTRADA = 'ENTRADA',
+  SALIDA_VENTA = 'SALIDA_VENTA',
+  MERMA = 'MERMA',
+  AJUSTE = 'AJUSTE'
+}
+
+export enum MetodoPago {
+  EFECTIVO = 'EFECTIVO',
+  TARJETA = 'TARJETA',
+  YAPE = 'YAPE',
+  PLIN = 'PLIN'
+}
